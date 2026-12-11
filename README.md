@@ -6,7 +6,7 @@ Site estático do Marcic Games, publicado pelo GitHub Pages em https://marcic.te
 - `/picoorb/`, `/picoorb/privacy/` e `/picoorb/support/`: página do PicoOrb, Política de Privacidade e suporte (en, pt, es).
 - `/app-ads.txt`: autorização de vendedores do AdMob.
 
-Sem build e sem imagens: HTML e CSS puros. A fonte do texto da Política de Privacidade é `specs/operations/privacy-policy.md`, no repositório do jogo; mudanças lá precisam ser repetidas aqui.
+Sem build e sem imagens: HTML e CSS puros. Esta página é a fonte oficial da Política de Privacidade do PicoOrb. O `specs/operations/privacy-policy.md` do repositório do jogo é só o rascunho original e aponta para cá.
 
 Para ver localmente:
 
