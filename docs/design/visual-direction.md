@@ -73,7 +73,7 @@ Limitações: capturas parciais (a página da Devolver e a da Linear não termin
 Estados nunca só por cor. Todos os pares usados passam em AA (calculado em 2026-12-16; registro no design system).
 
 ## 9. Símbolos (obrigatórios no lançamento, FR-070)
-As propostas da revisão 1 foram desenhadas para as paletas antigas e **precisam ser refeitas** para esta direção. Os protótipos usam só o nome (Tech: "Marcic Tech" em serifa com ponto verde-petróleo; Games: "Marcic Games" com "Games" em amarelo). Entrega prevista: duas propostas por marca, escolha até 2026-12-24 (prazo do plano; continua valendo).
+As propostas da revisão 1 foram desenhadas para as paletas antigas e **precisam ser refeitas** para esta direção. Os protótipos usam só o nome (Tech: "Marcic Tech" em serifa com ponto verde-petróleo; Games: "Marcic Games" com "Games" em amarelo). Entrega prevista: duas propostas por marca, escolha até 2026-12-24 (prazo do plano; continua valendo). **Decidido em 2026-12-16:** variante A nas duas marcas (Tech: M da Instrument Serif com ponto verde-petróleo; Games: M adesivo amarelo com sombra rosa). Ver `docs/design/symbols/`.
 
 ## 10. Filosofia de interação
 - Todo botão e link tem foco, hover, pressionado e desativado definidos (design system).

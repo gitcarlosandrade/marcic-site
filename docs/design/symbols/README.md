@@ -1,7 +1,7 @@
 # Propostas de símbolo (R-08, 2ª rodada) — escolha até 2026-12-24
 
 A primeira rodada (formas simples desenhadas à mão) foi **recusada pelo proprietário em 2026-12-16** ("não gostei, de nenhuma"; motivo: o estilo do desenho). Esta rodada muda a abordagem: a Tech parte da **letra real da fonte dos títulos**, e a Games usa o **visual do jogo** (adesivo e orbe brilhante).
-Hoje o site usa a variante **A** das duas, só para você ver aplicada (**provisório; a escolha é sua**). Trocar é uma linha (`symbol` em `sites/<marca>/src/site.ts`) e `node tools/brand/build.mjs` regera o favicon e estes arquivos.
+**Escolha do proprietário em 2026-12-16: variante A nas duas marcas** (Tech "M com ponto", Games "M adesivo"), já aplicada no site e nos favicons. As outras ficam aqui como registro. Trocar é uma linha (`symbol` em `sites/<marca>/src/site.ts`) e `node tools/brand/build.mjs` regera o favicon e estes arquivos.
 Os desenhos nascem de `packages/ui/src/brand/symbols.mjs` (a letra M vem de `glyphs.mjs`, extraída de Instrument Serif por `tools/brand/glyph.mjs`); as cores vêm dos tokens `--symbol-*` de cada tema.
 
 ![Comparativo: 96, 32 e 16 px e junto do nome](comparativo.png)
@@ -20,4 +20,4 @@ Os desenhos nascem de `packages/ui/src/brand/symbols.mjs` (a letra M vem de `gly
 | ![Games A](games-a.svg) | ![Games B](games-b.svg) |
 | M gordo em amarelo, com contorno escuro e sombra rosa deslocada, como um adesivo; combina com o botão amarelo de sombra dura. Lê bem em 16 px. | Esfera ciano brilhante, como os orbes do jogo, com uma faísca amarela. Mais "jogo", porém é um ponto de cor: não diz "M" nem "Games" sozinho. |
 
-Recomendação: **Tech B** (se sustenta no favicon) ou **A** se preferir o traço editorial; **Games A**. Se ainda não for isso, diga o que falta (forma, peso, cor, ideia) em uma frase e eu refaço.
+Decisão: **A e A**. Os logotipos finais (arquivos de marca) podem partir destes desenhos; peça um refinamento se quiser mexer em peso ou proporção.
