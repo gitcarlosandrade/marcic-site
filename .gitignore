@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.lighthouseci/
+lhci-reports/
+*.log
+.DS_Store
+.env*
