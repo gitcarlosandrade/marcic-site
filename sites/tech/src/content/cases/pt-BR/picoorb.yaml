@@ -1,0 +1,35 @@
+status: "draft"
+title: "Caso PicoOrb: um jogo criado do começo ao fim — Marcic Tech"
+description: "Como a Marcic Tech criou o PicoOrb, um jogo para iPhone e Android com contas online, ranking e missões, em três idiomas."
+name: "PicoOrb"
+hero:
+  kicker: "Caso: PicoOrb"
+  title: "Um jogo criado *do começo ao fim*."
+  lead: "O PicoOrb é um jogo para celular que a Marcic Tech criou inteiro: o aplicativo para iPhone e Android, as contas online, o ranking da temporada e as missões diárias, em português, inglês e espanhol."
+delivered:
+  title: "O que foi entregue"
+  items:
+    - "Aplicativo para iPhone e Android, com sete chefes, cada um com ritmo e cenário próprios."
+    - "Contas online, para a pessoa continuar de onde parou."
+    - "Ranking da temporada e missões diárias."
+    - "Três idiomas: português, inglês e espanhol."
+    - "Página de lançamento com as lojas, kit de imprensa e política de privacidade."
+alts:
+  - "Duelo do PicoOrb em andamento, com orbes na tela."
+  - "Lista dos sete chefes da temporada."
+  - "Tela de vitória com o Golden Dragon derrotado."
+why:
+  title: "Por que fizemos"
+  text: "Um jogo reúne o que um cliente também precisa: aplicativo nas duas lojas, contas de usuário, dados guardados com segurança, textos em vários idiomas e atenção ao detalhe. Fazer o PicoOrb nos obrigou a resolver tudo isso na prática, e é o que mostramos como prova do nosso trabalho."
+work:
+  title: "O que a Marcic Tech fez"
+  text: "Cuidamos de todas as etapas: a ideia, o desenho das telas, a construção do aplicativo, as contas e o ranking online, a preparação para as lojas da Apple e do Google e a página de apresentação. O mesmo cuidado vale para o seu projeto, em outra escala e para outro público."
+links:
+  title: "Conheça o resultado"
+  game: "Conhecer o PicoOrb"
+  press: "Ver o kit de imprensa"
+  contact: "Falar com a Marcic Tech"
+  contactSubject: "Vi o caso do PicoOrb e quero conversar"
+breadcrumbs:
+  label: "Trilha de navegação"
+  cases: "Produtos"

@@ -332,3 +332,15 @@ html.has-consent-banner { scroll-padding-bottom: 14rem; }
 .link-button[hidden] { display: none; }
 .site-footer__privacy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .privacy-meta { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+
+/* Trilha de navegação (páginas internas da Tech) */
+.breadcrumbs { padding-top: var(--space-5); }
+.breadcrumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; max-width: none; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.breadcrumbs li { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; }
+.breadcrumbs a { color: var(--color-text-muted); }
+.breadcrumbs [aria-current="page"] { color: var(--color-text); }
+
+/* Telas de um caso (página de caso) */
+.case-shots { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-4); margin: var(--space-5) 0 0; padding: 0; max-width: none; }
+.case-shots li { margin: 0; flex: 1 1 0; min-width: 0; max-width: 12rem; }
+.case-shots img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--color-border); }

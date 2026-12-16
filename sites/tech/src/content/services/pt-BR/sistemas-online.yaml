@@ -1,0 +1,48 @@
+status: "draft"
+title: "Sistemas online sob medida para empresas — Marcic Tech"
+description: "A Marcic Tech cria sistemas online sob medida para reunir cadastros, pedidos, agendas e relatórios num só lugar, sem planilhas espalhadas."
+id: "platforms"
+name: "Sistemas online"
+hero:
+  kicker: "Sistemas online"
+  title: "Tudo o que a empresa faz, *num só lugar*."
+  lead: "Criamos sistemas online sob medida para reunir cadastros, pedidos, agendas e relatórios num só lugar, acessível pelo navegador, sem depender de planilhas espalhadas."
+  cta: "Falar sobre este serviço"
+problem:
+  title: "O problema que resolvemos"
+  text: "As informações ficam espalhadas em planilhas e ferramentas que não conversam entre si. Cada pessoa tem uma versão diferente, refazer o mesmo trabalho vira rotina e achar um dado leva tempo."
+when:
+  title: "Quando faz sentido"
+  text: "Quando a rotina da empresa depende de cadastros, pedidos, agendas ou relatórios feitos à mão, e o trabalho cresce mais rápido do que a equipe consegue acompanhar."
+steps:
+  title: "Como trabalhamos"
+  items:
+    - title: "Mapa da rotina"
+      text: "Acompanhamos como o trabalho é feito hoje e anotamos onde há retrabalho, atraso ou perda de informação."
+    - title: "Desenho do sistema"
+      text: "Combinamos com você o que o sistema vai fazer primeiro e como cada pessoa vai usá-lo."
+    - title: "Construção em etapas"
+      text: "Entregamos por partes para a equipe experimentar com dados reais e dizer o que precisa mudar."
+    - title: "Entrada em uso e acompanhamento"
+      text: "Ajudamos a passar os dados que já existem para o sistema e a equipe a começar a usar, e seguimos disponíveis para ajustes."
+faq:
+  title: "Perguntas frequentes"
+  items:
+    - q: "Preciso instalar alguma coisa nos computadores?"
+      a: "Não. O sistema é online: a equipe acessa pelo navegador, no computador ou no celular."
+    - q: "Os dados da empresa ficam seguros?"
+      a: "Cuidamos do acesso por usuário e senha e de quem pode ver cada informação. Detalhes de proteção são combinados no início do projeto."
+    - q: "Dá para aproveitar as planilhas que já temos?"
+      a: "Em geral, sim: ajudamos a levar para o sistema os dados que já existem."
+    - q: "Quanto custa e quanto tempo leva?"
+      a: "Depende do que o sistema precisa fazer. Depois de uma conversa por e-mail, enviamos uma estimativa por escrito."
+    - q: "E se a empresa crescer ou mudar o jeito de trabalhar?"
+      a: "O sistema pode receber novas funções. Combinamos como fazer isso para que você não fique parado."
+contact:
+  title: "Vamos conversar"
+  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos por e-mail, sem compromisso."
+  subject: "Quero conversar sobre um sistema online"
+breadcrumbs:
+  label: "Trilha de navegação"
+  services: "Serviços"
+allServices: "Ver os outros serviços"

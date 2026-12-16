@@ -1,0 +1,48 @@
+status: "draft"
+title: "Criação de sites para empresas — Marcic Tech"
+description: "A Marcic Tech cria sites rápidos e fáceis de atualizar para apresentar a sua empresa, mostrar seus serviços e receber contatos."
+id: "sites"
+name: "Sites"
+hero:
+  kicker: "Sites"
+  title: "Um site que *apresenta bem* a sua empresa."
+  lead: "Criamos sites rápidos, claros e fáceis de atualizar, para apresentar a empresa, mostrar o que você faz e receber contatos de quem procura por você."
+  cta: "Falar sobre este serviço"
+problem:
+  title: "O problema que resolvemos"
+  text: "A sua empresa não aparece bem na internet, ou o site atual é lento, antigo ou difícil de mudar. Quem procura por você não encontra o que precisa e desiste antes de entrar em contato."
+when:
+  title: "Quando faz sentido"
+  text: "Quando você quer um endereço na internet para apresentar a empresa, mostrar seus serviços e receber contatos, ou quando o site atual não combina mais com o seu negócio."
+steps:
+  title: "Como trabalhamos"
+  items:
+    - title: "Conversa inicial"
+      text: "Entendemos quem você quer atingir e o que as pessoas precisam encontrar no site."
+    - title: "Desenho e texto"
+      text: "Organizamos as páginas e ajudamos a escrever os textos em linguagem clara. Você aprova antes de construirmos."
+    - title: "Construção e testes"
+      text: "Construímos o site e testamos no celular, no computador e com leitores de tela, para funcionar para todo mundo."
+    - title: "Publicação e acompanhamento"
+      text: "Colocamos o site no ar no seu endereço e explicamos como manter tudo atualizado."
+faq:
+  title: "Perguntas frequentes"
+  items:
+    - q: "O site funciona bem no celular?"
+      a: "Sim. Testamos em telas pequenas e grandes, porque boa parte das visitas vem do celular."
+    - q: "Vocês escrevem os textos?"
+      a: "Ajudamos a organizar e escrever, a partir do que você conta sobre o negócio. Você aprova tudo antes de publicar."
+    - q: "O site vai aparecer no Google?"
+      a: "Construímos de forma que o Google consiga entender cada página. Nenhum site pode prometer uma posição específica na busca."
+    - q: "Consigo atualizar o site sozinho depois?"
+      a: "Combinamos isso no começo: ou ensinamos você a atualizar, ou cuidamos das mudanças por você."
+    - q: "Quanto custa e quanto tempo leva?"
+      a: "Depende do tamanho do site. Depois de uma conversa por e-mail, enviamos uma estimativa por escrito."
+contact:
+  title: "Vamos conversar"
+  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos por e-mail, sem compromisso."
+  subject: "Quero conversar sobre um site"
+breadcrumbs:
+  label: "Trilha de navegação"
+  services: "Serviços"
+allServices: "Ver os outros serviços"

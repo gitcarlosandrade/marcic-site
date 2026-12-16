@@ -1,0 +1,48 @@
+status: "draft"
+title: "Aplicaciones para móvil a medida — Marcic Tech"
+description: "Marcic Tech crea aplicaciones para iPhone y Android a medida de tu empresa: del diseño a la publicación en las tiendas."
+id: "apps"
+name: "Aplicaciones para el móvil"
+hero:
+  kicker: "Aplicaciones para el móvil"
+  title: "Tu negocio *en el bolsillo* de clientes y equipo."
+  lead: "Creamos aplicaciones para iPhone y Android, del diseño a la publicación en las tiendas, para que clientes y equipo hagan desde el móvil lo que hoy hacen con hojas de cálculo, mensajes o papel."
+  cta: "Hablar de este servicio"
+problem:
+  title: "El problema que resolvemos"
+  text: "Tus clientes o tu equipo necesitan algo en el bolsillo, y hoy eso se resuelve con hojas de cálculo, mensajes o papel. Los pedidos se pierden, la información queda dispersa y cada atención tarda más de lo debido."
+when:
+  title: "Cuándo tiene sentido"
+  text: "Cuando quieres que los clientes hagan pedidos, reserven o sigan algo directamente desde el móvil, o cuando el equipo en campo necesita registrar y consultar información sin volver a la oficina."
+steps:
+  title: "Cómo trabajamos"
+  items:
+    - title: "Primera conversación"
+      text: "Conocemos tu negocio, quién usará la aplicación y qué debe resolver primero."
+    - title: "Diseño de las pantallas"
+      text: "Mostramos cómo funcionará la aplicación, pantalla por pantalla, antes de construirla. Tú apruebas o pides cambios."
+    - title: "Construcción por etapas"
+      text: "Entregamos por partes que puedes probar en tu propio móvil, para corregir el rumbo pronto."
+    - title: "Publicación y seguimiento"
+      text: "Nos encargamos de la publicación en las tiendas de Apple y Google y seguimos disponibles para ajustes después del lanzamiento."
+faq:
+  title: "Preguntas frecuentes"
+  items:
+    - q: "¿La aplicación funciona en iPhone y en Android?"
+      a: "Sí. La creamos para los dos sistemas, para que clientes y equipo usen el móvil que ya tienen."
+    - q: "¿Ustedes publican la aplicación en las tiendas?"
+      a: "Sí. Preparamos el material y nos encargamos del proceso de publicación en las tiendas de Apple y Google."
+    - q: "¿Necesito saber de tecnología para contratar?"
+      a: "No. Explicamos cada decisión en lenguaje sencillo y solo pedimos lo que ya sabes: cómo funciona tu negocio."
+    - q: "¿Cuánto cuesta y cuánto tarda?"
+      a: "Depende de lo que la aplicación deba hacer. Después de una conversación por correo, enviamos una estimación por escrito."
+    - q: "¿Y si necesito cambiar algo después de publicada?"
+      a: "Se puede ajustar y publicar nuevas versiones. Acordamos el seguimiento posterior al lanzamiento junto con el proyecto."
+contact:
+  title: "Conversemos"
+  text: "Cuéntanos en pocas palabras lo que necesitas. Leemos y respondemos por correo, sin compromiso."
+  subject: "Quiero hablar sobre una aplicación"
+breadcrumbs:
+  label: "Ruta de navegación"
+  services: "Servicios"
+allServices: "Ver los otros servicios"

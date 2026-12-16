@@ -1,0 +1,48 @@
+status: "draft"
+title: "Sistemas en línea a medida para empresas — Marcic Tech"
+description: "Marcic Tech crea sistemas en línea a medida que reúnen registros, pedidos, agendas e informes en un solo lugar, sin hojas de cálculo dispersas."
+id: "platforms"
+name: "Sistemas en línea"
+hero:
+  kicker: "Sistemas en línea"
+  title: "Todo lo que hace la empresa, *en un solo lugar*."
+  lead: "Creamos sistemas en línea a medida que reúnen registros, pedidos, agendas e informes en un solo lugar, accesibles desde el navegador, sin depender de hojas de cálculo dispersas."
+  cta: "Hablar de este servicio"
+problem:
+  title: "El problema que resolvemos"
+  text: "La información queda dispersa en hojas de cálculo y herramientas que no se comunican entre sí. Cada persona tiene una versión distinta, rehacer el mismo trabajo se vuelve rutina y encontrar un dato lleva tiempo."
+when:
+  title: "Cuándo tiene sentido"
+  text: "Cuando la rutina de la empresa depende de registros, pedidos, agendas o informes hechos a mano, y el trabajo crece más rápido de lo que el equipo puede seguir."
+steps:
+  title: "Cómo trabajamos"
+  items:
+    - title: "Mapa de la rutina"
+      text: "Acompañamos cómo se hace el trabajo hoy y anotamos dónde hay repetición, retrasos o pérdida de información."
+    - title: "Diseño del sistema"
+      text: "Acordamos contigo qué hará primero el sistema y cómo lo usará cada persona."
+    - title: "Construcción por etapas"
+      text: "Entregamos por partes para que el equipo las pruebe con datos reales y diga qué debe cambiar."
+    - title: "Puesta en marcha y seguimiento"
+      text: "Ayudamos a pasar los datos que ya existen al sistema y a que el equipo empiece a usarlo, y seguimos disponibles para ajustes."
+faq:
+  title: "Preguntas frecuentes"
+  items:
+    - q: "¿Necesito instalar algo en los computadores?"
+      a: "No. El sistema es en línea: el equipo entra por el navegador, desde un computador o un móvil."
+    - q: "¿Los datos de la empresa están seguros?"
+      a: "Cuidamos el acceso por usuario y contraseña y quién puede ver cada información. Los detalles de protección se acuerdan al inicio del proyecto."
+    - q: "¿Se pueden aprovechar las hojas de cálculo que ya tenemos?"
+      a: "En general, sí: ayudamos a llevar al sistema los datos que ya existen."
+    - q: "¿Cuánto cuesta y cuánto tarda?"
+      a: "Depende de lo que el sistema deba hacer. Después de una conversación por correo, enviamos una estimación por escrito."
+    - q: "¿Y si la empresa crece o cambia su forma de trabajar?"
+      a: "El sistema puede recibir nuevas funciones. Acordamos cómo hacerlo para que no te quedes parado."
+contact:
+  title: "Conversemos"
+  text: "Cuéntanos en pocas palabras lo que necesitas. Leemos y respondemos por correo, sin compromiso."
+  subject: "Quiero hablar sobre un sistema en línea"
+breadcrumbs:
+  label: "Ruta de navegación"
+  services: "Servicios"
+allServices: "Ver los otros servicios"

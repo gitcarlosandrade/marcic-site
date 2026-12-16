@@ -1,0 +1,35 @@
+status: "draft"
+title: "Caso PicoOrb: un juego creado por completo — Marcic Tech"
+description: "Cómo Marcic Tech creó PicoOrb, un juego para iPhone y Android con cuentas en línea, ranking y misiones, en tres idiomas."
+name: "PicoOrb"
+hero:
+  kicker: "Caso: PicoOrb"
+  title: "Un juego creado *de principio a fin*."
+  lead: "PicoOrb es un juego para el móvil que Marcic Tech creó por completo: la aplicación para iPhone y Android, las cuentas en línea, el ranking de la temporada y las misiones diarias, en portugués, inglés y español."
+delivered:
+  title: "Lo que se entregó"
+  items:
+    - "Aplicación para iPhone y Android, con siete jefes, cada uno con ritmo y escenario propios."
+    - "Cuentas en línea, para que cada persona continúe donde se quedó."
+    - "Ranking de la temporada y misiones diarias."
+    - "Tres idiomas: portugués, inglés y español."
+    - "Página de lanzamiento con las tiendas, kit de prensa y política de privacidad."
+alts:
+  - "Un duelo de PicoOrb en curso, con orbes en la pantalla."
+  - "Lista de los siete jefes de la temporada."
+  - "Pantalla de victoria con el Golden Dragon derrotado."
+why:
+  title: "Por qué lo hicimos"
+  text: "Un juego reúne lo que un cliente también necesita: aplicación en las dos tiendas, cuentas de usuario, datos guardados con seguridad, textos en varios idiomas y atención al detalle. Hacer PicoOrb nos obligó a resolver todo eso en la práctica, y es lo que mostramos como prueba de nuestro trabajo."
+work:
+  title: "Lo que hizo Marcic Tech"
+  text: "Nos encargamos de todas las etapas: la idea, el diseño de las pantallas, la construcción de la aplicación, las cuentas y el ranking en línea, la preparación para las tiendas de Apple y Google y la página de presentación. El mismo cuidado vale para tu proyecto, en otra escala y para otro público."
+links:
+  title: "Conoce el resultado"
+  game: "Conocer PicoOrb"
+  press: "Ver el kit de prensa"
+  contact: "Hablar con Marcic Tech"
+  contactSubject: "Vi el caso de PicoOrb y quiero conversar"
+breadcrumbs:
+  label: "Ruta de navegación"
+  cases: "Productos"

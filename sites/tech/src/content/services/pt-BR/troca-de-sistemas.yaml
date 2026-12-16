@@ -1,0 +1,48 @@
+status: "draft"
+title: "Troca de sistemas antigos por modernos — Marcic Tech"
+description: "A Marcic Tech troca o sistema antigo da sua empresa por um moderno, sem parar a operação e levando os dados que já existem."
+id: "migration"
+name: "Troca de sistemas antigos"
+hero:
+  kicker: "Troca de sistemas antigos"
+  title: "Do sistema antigo ao moderno, *sem parar a empresa*."
+  lead: "Trocamos o sistema antigo da sua empresa por um moderno, levando os dados que já existem e sem parar a operação durante a mudança."
+  cta: "Falar sobre este serviço"
+problem:
+  title: "O problema que resolvemos"
+  text: "O sistema atual é antigo, poucas pessoas sabem mexer nele e ninguém quer arriscar mudar. Cada ajuste demora, custa caro e o risco de parar a empresa faz a troca ser adiada ano após ano."
+when:
+  title: "Quando faz sentido"
+  text: "Quando o sistema ainda funciona, mas está ficando caro de manter, lento ou difícil de adaptar. O objetivo é trocar o antigo por um moderno sem parar a empresa."
+steps:
+  title: "Como trabalhamos"
+  items:
+    - title: "Entender o sistema atual"
+      text: "Estudamos o que o sistema faz hoje, quem usa e quais dados precisam ser preservados."
+    - title: "Plano da troca"
+      text: "Combinamos o que muda, o que continua igual e em que ordem, para a empresa seguir funcionando."
+    - title: "Construção e conferência"
+      text: "Construímos o novo sistema e conferimos os dados levados do antigo, comparando um com o outro."
+    - title: "Virada com acompanhamento"
+      text: "Passamos a equipe para o novo sistema no momento combinado e acompanhamos de perto os primeiros dias."
+faq:
+  title: "Perguntas frequentes"
+  items:
+    - q: "Vocês perdem os dados do sistema antigo?"
+      a: "O plano existe justamente para levar os dados que já existem e conferi-los antes da troca."
+    - q: "A empresa precisa parar durante a troca?"
+      a: "O objetivo é que não. Planejamos a mudança em etapas, e o sistema antigo segue de pé até o novo estar conferido."
+    - q: "E se ninguém mais souber como o sistema antigo funciona?"
+      a: "Estudamos o sistema, conversamos com quem o usa e documentamos o que ele faz antes de construir o novo."
+    - q: "A equipe vai ter que aprender tudo de novo?"
+      a: "Procuramos manter o que já funciona bem e explicamos o que muda, para a adaptação ser tranquila."
+    - q: "Quanto custa e quanto tempo leva?"
+      a: "Depende do tamanho do sistema atual. Depois de uma conversa por e-mail, enviamos uma estimativa por escrito."
+contact:
+  title: "Vamos conversar"
+  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos por e-mail, sem compromisso."
+  subject: "Quero conversar sobre trocar um sistema antigo"
+breadcrumbs:
+  label: "Trilha de navegação"
+  services: "Serviços"
+allServices: "Ver os outros serviços"

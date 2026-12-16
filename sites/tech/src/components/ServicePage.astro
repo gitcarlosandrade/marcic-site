@@ -1,0 +1,62 @@
+---
+// Página de um serviço (FR-089). Um serviço novo precisa só dos três arquivos de conteúdo (NFR-026).
+import { getEntry } from "astro:content";
+import Base from "@marcic/ui/layouts/Base.astro";
+import Hero from "@marcic/ui/components/Hero.astro";
+import Section from "@marcic/ui/components/Section.astro";
+import Button from "@marcic/ui/components/Button.astro";
+import FaqList from "@marcic/ui/components/FaqList.astro";
+import Breadcrumbs from "@marcic/ui/components/Breadcrumbs.astro";
+import { trackAttrs } from "@marcic/ui/lib/track-attrs.ts";
+import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
+import { localizedPath, type Lang } from "@marcic/ui/i18n/lang.ts";
+import { breadcrumbs, faqPage } from "@marcic/ui/seo/jsonld.ts";
+import "../styles/theme.css";
+import { site } from "../site.ts";
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const id = contentId(lang, slug);
+const page = requireEntry(await getEntry("services", id), id).data;
+const path = `/servicos/${slug}/`;
+const url = (p: string) => new URL(localizedPath(lang, p), site.origin).href;
+const mail = `mailto:${site.email}?subject=${encodeURIComponent(page.contact.subject)}`;
+const trail = [
+  { name: site.name, href: localizedPath(lang, "/") },
+  { name: page.breadcrumbs.services, href: localizedPath(lang, "/#servicos") },
+  { name: page.name },
+];
+const jsonLd = [
+  breadcrumbs([{ name: site.name, url: url("/") }, { name: page.breadcrumbs.services, url: url("/#servicos") }, { name: page.name, url: url(path) }]),
+  faqPage(page.faq.items),
+];
+---
+<Base site={site} lang={lang} title={page.title} description={page.description} path={path} jsonLd={jsonLd}>
+  <div class="container">
+    <Breadcrumbs label={page.breadcrumbs.label} items={trail} />
+    <Hero split kicker={page.hero.kicker} title={page.hero.title} lead={page.hero.lead}>
+      <Button href={mail} variant="primary" track={trackAttrs("contact_email_click", { service: page.id })}>{page.hero.cta}</Button>
+    </Hero>
+  </div>
+  <Section id="problema" title={page.problem.title}>
+    <div class="prose"><p>{page.problem.text}</p></div>
+  </Section>
+  <Section id="quando" title={page.when.title} tone="sunken">
+    <div class="prose"><p>{page.when.text}</p></div>
+  </Section>
+  <Section id="como-trabalhamos" title={page.steps.title}>
+    <ol class="steps">
+      {page.steps.items.map((s) => <li><strong>{s.title}.</strong> {s.text}</li>)}
+    </ol>
+  </Section>
+  <Section id="perguntas" title={page.faq.title} tone="sunken">
+    <FaqList items={page.faq.items} />
+  </Section>
+  <Section id="contato" title={page.contact.title}>
+    <div class="prose"><p>{page.contact.text}</p></div>
+    <p class="hero__actions">
+      <Button href={mail} variant="primary" track={trackAttrs("contact_email_click", { service: page.id })}>{page.hero.cta}</Button>
+      <Button href={localizedPath(lang, "/#servicos")} variant="secondary">{page.allServices}</Button>
+    </p>
+  </Section>
+</Base>

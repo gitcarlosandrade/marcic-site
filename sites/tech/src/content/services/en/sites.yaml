@@ -1,0 +1,48 @@
+status: "draft"
+title: "Websites for businesses — Marcic Tech"
+description: "Marcic Tech builds fast, easy-to-update websites to present your company, show your services and receive inquiries."
+id: "sites"
+name: "Websites"
+hero:
+  kicker: "Websites"
+  title: "A website that *presents* your company well."
+  lead: "We build fast, clear websites that are easy to update, to present your company, show what you do and receive inquiries from people looking for you."
+  cta: "Talk about this service"
+problem:
+  title: "The problem we solve"
+  text: "Your company does not show up well online, or the current website is slow, outdated or hard to change. People looking for you do not find what they need and give up before getting in touch."
+when:
+  title: "When it makes sense"
+  text: "When you want an address on the internet to present your company, show your services and receive inquiries, or when the current website no longer matches your business."
+steps:
+  title: "How we work"
+  items:
+    - title: "First conversation"
+      text: "We learn who you want to reach and what people need to find on the website."
+    - title: "Design and copy"
+      text: "We organize the pages and help write the text in clear language. You approve before we build."
+    - title: "Building and testing"
+      text: "We build the website and test it on phones, computers and screen readers, so it works for everyone."
+    - title: "Publishing and follow-up"
+      text: "We put the website live at your address and explain how to keep everything up to date."
+faq:
+  title: "Frequently asked questions"
+  items:
+    - q: "Does the website work well on phones?"
+      a: "Yes. We test on small and large screens, because much of the traffic comes from phones."
+    - q: "Do you write the text?"
+      a: "We help organize and write it, from what you tell us about the business. You approve everything before it goes live."
+    - q: "Will the website show up on Google?"
+      a: "We build it so Google can understand each page. No website can promise a specific position in search results."
+    - q: "Can I update the website myself later?"
+      a: "We agree on that at the start: either we teach you to update it, or we handle the changes for you."
+    - q: "How much does it cost and how long does it take?"
+      a: "It depends on the size of the website. After a conversation by email, we send a written estimate."
+contact:
+  title: "Let's talk"
+  text: "Tell us in a few words what you need. We read every message and answer by email, no strings attached."
+  subject: "I would like to talk about a website"
+breadcrumbs:
+  label: "Breadcrumb"
+  services: "Services"
+allServices: "See the other services"

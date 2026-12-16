@@ -1,0 +1,12 @@
+---
+// Trilha de navegação visível; o JSON-LD BreadcrumbList repete exatamente estes itens (FR-086).
+interface Props { label: string; items: { name: string; href?: string }[] }
+const { label, items } = Astro.props;
+---
+<nav class="breadcrumbs" aria-label={label}>
+  <ol>
+    {items.map((i, n) => (
+      <li>{i.href ? <a href={i.href}>{i.name}</a> : <span aria-current="page">{i.name}</span>}{n < items.length - 1 && <span class="breadcrumbs__sep" aria-hidden="true">›</span>}</li>
+    ))}
+  </ol>
+</nav>

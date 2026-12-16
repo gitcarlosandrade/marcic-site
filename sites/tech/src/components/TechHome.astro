@@ -1,5 +1,5 @@
 ---
-import { getEntry } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import Base from "@marcic/ui/layouts/Base.astro";
 import Hero from "@marcic/ui/components/Hero.astro";
 import Section from "@marcic/ui/components/Section.astro";
@@ -18,7 +18,14 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const id = contentId(lang, "home");
 const page = requireEntry(await getEntry("home", id), id).data;
-const mail = (subject?: string) => `mailto:${site.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
+const mail = () => `mailto:${site.email}`;
+// A linha de cada serviço leva à página dele: o nome do arquivo de conteúdo (igual nos três idiomas) é o endereço.
+const serviceSlug = new Map((await getCollection("services")).filter((e) => e.id.startsWith(`${lang.toLowerCase()}/`)).map((e) => [e.data.id, e.id.split("/")[1]]));
+const servicePath = (serviceId: string) => {
+  const slug = serviceSlug.get(serviceId);
+  if (!slug) throw new Error(`Falta a página do serviço "${serviceId}" (services/${lang}/).`);
+  return localizedPath(lang, `/servicos/${slug}/`);
+};
 // A Marcic Games é outro site: o idioma segue o do visitante.
 // Com medição ligada, "sem cookies nem análise" deixa de ser verdade: vale o resumo da nota de privacidade (FR-079).
 const noteId = contentId(lang, "privacy");
@@ -49,12 +56,13 @@ const shots = ["01_duelo", "02_chefes", "05_vitoria"].map((scene, i) => ({
     <p data-reveal>{page.services.intro}</p>
     <ol class="service-list">
       {page.services.items.map((s) => (
-        <ServiceItem name={s.name} service={s.id} href={mail(s.subject)} problemLabel={page.services.problemLabel} problem={s.problem} whenLabel={page.services.whenLabel} when={s.when} />
+        <ServiceItem name={s.name} href={servicePath(s.id)} problemLabel={page.services.problemLabel} problem={s.problem} whenLabel={page.services.whenLabel} when={s.when} />
       ))}
     </ol>
   </Section>
   <CaseBand id="produtos" eyebrow={page.products.eyebrow} title={page.products.caseTitle} facts={page.products.facts}>
     <p slot="text">{page.products.intro}</p>
+    <Button slot="actions" href={localizedPath(lang, "/casos/picoorb/")} variant="secondary">{page.products.caseLabel}</Button>
     <Button slot="actions" href={gamesUrl} variant="accent" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.products.linkLabel}</Button>
     <PhoneFan shots={shots} sizes="(min-width: 600px) 15.5rem, 42vw" />
   </CaseBand>

@@ -1,0 +1,48 @@
+status: "draft"
+title: "Custom mobile apps — Marcic Tech"
+description: "Marcic Tech builds custom iPhone and Android apps for your business, from design to publishing in the app stores."
+id: "apps"
+name: "Mobile apps"
+hero:
+  kicker: "Mobile apps"
+  title: "Your business *in the pocket* of customers and team."
+  lead: "We build iPhone and Android apps, from design to publishing in the stores, so customers and team can do on their phones what they now do with spreadsheets, messages or paper."
+  cta: "Talk about this service"
+problem:
+  title: "The problem we solve"
+  text: "Your customers or your team need something in their pocket, and today that is handled with spreadsheets, messages or paper. Orders get lost, information is scattered and every service takes longer than it should."
+when:
+  title: "When it makes sense"
+  text: "When you want customers to place orders, book or track something straight from their phone, or when a field team needs to record and look up information without going back to the office."
+steps:
+  title: "How we work"
+  items:
+    - title: "First conversation"
+      text: "We learn about your business, who will use the app and what it must solve first."
+    - title: "Screen design"
+      text: "We show how the app will work, screen by screen, before building it. You approve or ask for changes."
+    - title: "Built in stages"
+      text: "We deliver in parts you can try on your own phone, so we can correct course early."
+    - title: "Publishing and follow-up"
+      text: "We handle publishing in the Apple and Google stores and stay available for adjustments after launch."
+faq:
+  title: "Frequently asked questions"
+  items:
+    - q: "Does the app work on iPhone and Android?"
+      a: "Yes. We build for both, so customers and team can use the phone they already have."
+    - q: "Do you publish the app in the stores?"
+      a: "Yes. We prepare the material and handle the publishing process in the Apple and Google stores."
+    - q: "Do I need to know about technology to hire you?"
+      a: "No. We explain every decision in plain language and only ask for what you already know: how your business works."
+    - q: "How much does it cost and how long does it take?"
+      a: "It depends on what the app must do. After a conversation by email, we send a written estimate."
+    - q: "What if I need to change something after it is published?"
+      a: "We can adjust it and publish new versions. We agree on follow-up after launch as part of the project."
+contact:
+  title: "Let's talk"
+  text: "Tell us in a few words what you need. We read every message and answer by email, no strings attached."
+  subject: "I would like to talk about an app"
+breadcrumbs:
+  label: "Breadcrumb"
+  services: "Services"
+allServices: "See the other services"

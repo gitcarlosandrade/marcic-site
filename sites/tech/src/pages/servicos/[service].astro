@@ -1,0 +1,10 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+import { slugsOf } from "../../lib/slugs.ts";
+
+export async function getStaticPaths() {
+  return (await slugsOf("services")).map((service) => ({ params: { service } }));
+}
+const { service } = Astro.params;
+---
+<ServicePage lang="pt-BR" slug={service!} />

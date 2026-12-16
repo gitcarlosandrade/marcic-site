@@ -1,0 +1,10 @@
+---
+import CasePage from "../../../components/CasePage.astro";
+import { slugsOf } from "../../../lib/slugs.ts";
+
+export async function getStaticPaths() {
+  return (await slugsOf("cases")).map((caso) => ({ params: { case: caso } }));
+}
+const { case: slug } = Astro.params;
+---
+<CasePage lang="en" slug={slug!} />

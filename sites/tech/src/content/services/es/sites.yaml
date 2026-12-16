@@ -1,0 +1,48 @@
+status: "draft"
+title: "Creación de sitios web para empresas — Marcic Tech"
+description: "Marcic Tech crea sitios web rápidos y fáciles de actualizar para presentar tu empresa, mostrar tus servicios y recibir contactos."
+id: "sites"
+name: "Sitios web"
+hero:
+  kicker: "Sitios web"
+  title: "Un sitio que *presenta bien* tu empresa."
+  lead: "Creamos sitios web rápidos, claros y fáciles de actualizar, para presentar la empresa, mostrar lo que haces y recibir contactos de quienes te buscan."
+  cta: "Hablar de este servicio"
+problem:
+  title: "El problema que resolvemos"
+  text: "Tu empresa no se ve bien en internet, o el sitio actual es lento, antiguo o difícil de cambiar. Quien te busca no encuentra lo que necesita y desiste antes de contactarte."
+when:
+  title: "Cuándo tiene sentido"
+  text: "Cuando quieres una dirección en internet para presentar la empresa, mostrar tus servicios y recibir contactos, o cuando el sitio actual ya no corresponde a tu negocio."
+steps:
+  title: "Cómo trabajamos"
+  items:
+    - title: "Primera conversación"
+      text: "Conocemos a quién quieres llegar y qué necesitan encontrar las personas en el sitio."
+    - title: "Diseño y textos"
+      text: "Organizamos las páginas y ayudamos a escribir los textos en lenguaje claro. Tú apruebas antes de construir."
+    - title: "Construcción y pruebas"
+      text: "Construimos el sitio y lo probamos en móvil, en computador y con lectores de pantalla, para que funcione para todos."
+    - title: "Publicación y seguimiento"
+      text: "Ponemos el sitio en línea en tu dirección y explicamos cómo mantener todo actualizado."
+faq:
+  title: "Preguntas frecuentes"
+  items:
+    - q: "¿El sitio funciona bien en el móvil?"
+      a: "Sí. Lo probamos en pantallas pequeñas y grandes, porque buena parte de las visitas llega desde el móvil."
+    - q: "¿Ustedes escriben los textos?"
+      a: "Ayudamos a organizarlos y escribirlos, a partir de lo que nos cuentas del negocio. Tú apruebas todo antes de publicar."
+    - q: "¿El sitio aparecerá en Google?"
+      a: "Lo construimos para que Google pueda entender cada página. Ningún sitio puede prometer una posición concreta en la búsqueda."
+    - q: "¿Puedo actualizar el sitio yo mismo después?"
+      a: "Lo acordamos al inicio: o te enseñamos a actualizarlo, o nos encargamos de los cambios por ti."
+    - q: "¿Cuánto cuesta y cuánto tarda?"
+      a: "Depende del tamaño del sitio. Después de una conversación por correo, enviamos una estimación por escrito."
+contact:
+  title: "Conversemos"
+  text: "Cuéntanos en pocas palabras lo que necesitas. Leemos y respondemos por correo, sin compromiso."
+  subject: "Quiero hablar sobre un sitio web"
+breadcrumbs:
+  label: "Ruta de navegación"
+  services: "Servicios"
+allServices: "Ver los otros servicios"

@@ -24,12 +24,14 @@ export const techHomeSchema = z.object({
     problemLabel: text,
     whenLabel: text,
     /** Exatamente quatro serviços (FR-021). */
-    items: z.array(z.object({ id: text, name: text, problem: text, when: text, subject: text })).length(4),
+    items: z.array(z.object({ id: text, name: text, problem: text, when: text })).length(4),
   }),
   /** Faixa do caso (PicoOrb como produto entregue); `alts` descreve as três telas, na ordem da faixa. */
   products: z.object({
     intro: text,
     linkLabel: text,
+    /** Link para a página do caso (/casos/...). */
+    caseLabel: text,
     eyebrow: text,
     caseTitle: text,
     facts: z.array(text).min(1),
@@ -38,6 +40,39 @@ export const techHomeSchema = z.object({
   about: z.object({ title: text, text }),
   privacy: z.object({ title: text, text }),
   contact: z.object({ title: text, intro: text }),
+});
+
+/** Página de um serviço da Tech (FR-089): o arquivo `services/<idioma>/<nome>.yaml` define a rota `/servicos/<nome>/`. */
+export const serviceSchema = z.object({
+  ...base,
+  /** Mesmo `id` da linha de serviço da home; é o valor do parâmetro `service` na medição. */
+  id: text,
+  name: text,
+  hero: hero.extend({ kicker: text, cta: text }),
+  problem: z.object({ title: text, text }),
+  when: z.object({ title: text, text }),
+  /** Como trabalhamos: de 3 a 4 passos. */
+  steps: z.object({ title: text, items: z.array(z.object({ title: text, text })).min(3).max(4) }),
+  /** Perguntas frequentes: de 4 a 6, todas visíveis (o JSON-LD repete exatamente estas). */
+  faq: z.object({ title: text, items: z.array(z.object({ q: text, a: text })).min(4).max(6) }),
+  contact: z.object({ title: text, text, subject: text }),
+  breadcrumbs: z.object({ label: text, services: text }),
+  /** Rótulo do link "ver os outros serviços" que leva à lista da home. */
+  allServices: text,
+});
+
+/** Página de caso (FR-090): modelo reutilizável; `/casos/<nome>/`. */
+export const caseSchema = z.object({
+  ...base,
+  name: text,
+  hero: hero.extend({ kicker: text }),
+  delivered: z.object({ title: text, items: z.array(text).min(3) }),
+  why: z.object({ title: text, text }),
+  work: z.object({ title: text, text }),
+  /** Telas do caso: um texto alternativo por imagem informada na página. */
+  alts: z.array(text).length(3),
+  links: z.object({ title: text, game: text, press: text, contact: text, contactSubject: text }),
+  breadcrumbs: z.object({ label: text, cases: text }),
 });
 
 /** Página inicial da Marcic Games (FR-040). */

@@ -1,0 +1,48 @@
+status: "draft"
+title: "Replace old systems with modern ones — Marcic Tech"
+description: "Marcic Tech replaces your company's old system with a modern one, without stopping operations and keeping the data you already have."
+id: "migration"
+name: "Replacing old systems"
+hero:
+  kicker: "Replacing old systems"
+  title: "From the old system to the new one, *without stopping the company*."
+  lead: "We replace your company's old system with a modern one, carrying over the data you already have and without stopping operations during the change."
+  cta: "Talk about this service"
+problem:
+  title: "The problem we solve"
+  text: "The current system is old, few people know how to work on it and nobody wants to risk changing it. Every adjustment is slow and expensive, and the risk of stopping the company keeps the switch postponed year after year."
+when:
+  title: "When it makes sense"
+  text: "When the system still works but is getting expensive to maintain, slow or hard to adapt. The goal is to replace the old one with a modern one without stopping the company."
+steps:
+  title: "How we work"
+  items:
+    - title: "Understanding the current system"
+      text: "We study what the system does today, who uses it and which data must be preserved."
+    - title: "Switch plan"
+      text: "We agree on what changes, what stays the same and in what order, so the company keeps running."
+    - title: "Building and checking"
+      text: "We build the new system and check the data carried over from the old one by comparing the two."
+    - title: "Switching over, with support"
+      text: "We move the team to the new system at the agreed moment and follow the first days closely."
+faq:
+  title: "Frequently asked questions"
+  items:
+    - q: "Will you lose the old system's data?"
+      a: "The plan exists precisely to carry over the data you already have and check it before the switch."
+    - q: "Does the company have to stop during the switch?"
+      a: "The goal is that it does not. We plan the change in stages, and the old system stays up until the new one is checked."
+    - q: "What if nobody knows how the old system works anymore?"
+      a: "We study the system, talk to the people who use it and write down what it does before building the new one."
+    - q: "Will the team have to learn everything again?"
+      a: "We try to keep what already works well and explain what changes, so adapting is smooth."
+    - q: "How much does it cost and how long does it take?"
+      a: "It depends on the size of the current system. After a conversation by email, we send a written estimate."
+contact:
+  title: "Let's talk"
+  text: "Tell us in a few words what you need. We read every message and answer by email, no strings attached."
+  subject: "I would like to talk about replacing an old system"
+breadcrumbs:
+  label: "Breadcrumb"
+  services: "Services"
+allServices: "See the other services"

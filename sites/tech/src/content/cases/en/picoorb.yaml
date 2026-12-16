@@ -1,0 +1,35 @@
+status: "draft"
+title: "PicoOrb case: a game built end to end — Marcic Tech"
+description: "How Marcic Tech built PicoOrb, an iPhone and Android game with online accounts, leaderboard and missions, in three languages."
+name: "PicoOrb"
+hero:
+  kicker: "Case: PicoOrb"
+  title: "A game built *end to end*."
+  lead: "PicoOrb is a mobile game that Marcic Tech built entirely: the iPhone and Android app, the online accounts, the season leaderboard and the daily missions, in Portuguese, English and Spanish."
+delivered:
+  title: "What was delivered"
+  items:
+    - "An iPhone and Android app, with seven bosses, each with its own rhythm and setting."
+    - "Online accounts, so players can pick up where they left off."
+    - "A season leaderboard and daily missions."
+    - "Three languages: Portuguese, English and Spanish."
+    - "A launch page with the stores, a press kit and a privacy policy."
+alts:
+  - "A PicoOrb duel in progress, with orbs on the screen."
+  - "List of the season's seven bosses."
+  - "Victory screen with the Golden Dragon defeated."
+why:
+  title: "Why we did it"
+  text: "A game brings together what a client also needs: an app in both stores, user accounts, safely stored data, text in several languages and attention to detail. Building PicoOrb forced us to solve all of that in practice, and it is what we show as proof of our work."
+work:
+  title: "What Marcic Tech did"
+  text: "We took care of every stage: the idea, the screen design, building the app, the online accounts and leaderboard, preparing for the Apple and Google stores and the presentation page. The same care applies to your project, at a different scale and for a different audience."
+links:
+  title: "See the result"
+  game: "Discover PicoOrb"
+  press: "See the press kit"
+  contact: "Talk to Marcic Tech"
+  contactSubject: "I saw the PicoOrb case and would like to talk"
+breadcrumbs:
+  label: "Breadcrumb"
+  cases: "Products"
