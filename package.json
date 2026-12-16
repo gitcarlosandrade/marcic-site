@@ -17,10 +17,15 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "verify": "npm run verify --workspaces --if-present",
     "verify:browser": "npm run verify:browser --workspaces --if-present",
-    "smoke": "npm run smoke --workspaces --if-present --"
+    "smoke": "npm run smoke --workspaces --if-present --",
+    "test": "npm test --workspaces --if-present",
+    "lint:html": "html-validate \"sites/*/dist/**/*.html\"",
+    "lighthouse": "lhci autorun --config=lighthouserc.tech.json && lhci autorun --config=lighthouserc.games.json"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@lhci/cli": "0.17.0",
+    "html-validate": "11.29.0",
     "typescript": "6.0.3"
   }
 }

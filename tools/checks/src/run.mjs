@@ -1,30 +1,40 @@
-// Ponto de entrada de `npm run verify`: executa as verificações próprias, uma por arquivo.
-// Cada verificação devolve { name, ok, details }; o processo sai com código 1 se alguma falhar.
-import { readFileSync } from "node:fs";
+// Ponto de entrada de `npm run verify`. Com `--publish`, rascunhos e verificações pendentes reprovam.
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { readFileSync } from "node:fs";
 import { checkTheme } from "./contrast.mjs";
+import { checkContent, loadSiteContent } from "./checks/content.mjs";
+import { checkDist } from "./checks/dist.mjs";
+import { checkImageBudget, imagesIn } from "./checks/assets.mjs";
+import { checkAppAds, checkGamesPublishFiles, checkLegalLock, checkRedirects } from "./checks/files.mjs";
+import { ok, fail } from "./result.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
-let failed = false;
+const publish = process.argv.includes("--publish");
+const sites = { tech: "https://marcic.tech", games: "https://games.marcic.tech" };
+const dist = (s) => join(root, "sites", s, "dist");
 
-for (const site of ["tech", "games"]) {
+const results = [];
+for (const site of Object.keys(sites)) {
   const css = readFileSync(join(root, "sites", site, "src", "styles", "theme.css"), "utf8");
-  const { missing, failures, results, ok } = checkTheme(css, site);
-  console.log(`\n[contraste] ${site}: ${results.length} pares avaliados`);
-  for (const r of results) {
-    const tag = r.min === 0 ? "info" : r.pass ? " ok " : "FALHA";
-    console.log(`  ${tag}  ${r.ratio.toFixed(2).padStart(5)}:1  (mín. ${r.min || "-"})  ${r.fg} sobre ${r.bg}: ${r.label}`);
-  }
-  if (missing.length) console.log(`  FALTAM tokens de cor: ${missing.join(", ")}`);
-  if (!ok) {
-    failed = true;
-    console.log(`  => ${site}: ${failures.length} par(es) abaixo do mínimo, ${missing.length} token(s) ausente(s)`);
-  }
+  const t = checkTheme(css, site);
+  results.push(t.ok ? ok(`contraste (${site})`, [`${t.results.length} pares`]) : fail(`contraste (${site})`, [...t.missing.map((m) => `falta token ${m}`), ...t.failures.map((f) => `${f.fg}/${f.bg} ${f.ratio.toFixed(2)}:1 < ${f.min}`)]));
+  results.push(checkContent(site, loadSiteContent(join(root, "sites", site, "src", "content", "pages")), { publish }));
+  results.push(checkDist(site, dist(site), sites[site]));
+  results.push(checkImageBudget(site, imagesIn(dist(site))));
 }
+results.push(checkGamesPublishFiles(dist("games")));
+results.push(checkAppAds(dist("tech"), dist("games")));
+results.push(checkLegalLock(root));
+results.push(checkRedirects(root));
 
-if (failed) {
-  console.error("\nVerificação de contraste FALHOU.");
-  process.exit(1);
+let blocked = false;
+for (const r of results) {
+  const tag = { ok: " ok ", fail: "FALHA", pending: "pend." }[r.status];
+  console.log(`[${tag}] ${r.name}${r.notes.length ? ` — ${r.notes.join("; ")}` : ""}`);
+  for (const p of r.problems) console.log(`        · ${p}`);
+  if (r.status === "fail" || (publish && r.status === "pending")) blocked = true;
 }
-console.log("\nVerificação de contraste passou.");
+const count = (s) => results.filter((r) => r.status === s).length;
+console.log(`\n${count("ok")} ok, ${count("pending")} pendentes, ${count("fail")} com falha${publish ? " (modo de publicação: pendentes e rascunhos bloqueiam)" : ""}.`);
+if (blocked) { console.error("Verificação FALHOU."); process.exit(1); }

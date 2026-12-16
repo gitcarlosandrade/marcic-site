@@ -1,0 +1,163 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { checkContent, unexplainedTerms } from "../src/checks/content.mjs";
+import { auditPage, checkDist } from "../src/checks/dist.mjs";
+import { checkImageBudget } from "../src/checks/assets.mjs";
+import { checkAppAds, checkGamesPublishFiles, checkLegalLock, checkRetiredRoutes, sha256 } from "../src/checks/files.mjs";
+
+const tmp = () => mkdtempSync(join(tmpdir(), "marcic-checks-"));
+const put = (dir, rel, text) => { const f = join(dir, rel); mkdirSync(join(f, ".."), { recursive: true }); writeFileSync(f, text); };
+
+/* ---------- conteúdo ---------- */
+const page = (extra = {}) => ({ status: "approved", title: "T", hero: { title: "a", lead: "b" }, ...extra });
+const trio = (o = {}) => ({ "pt-BR": { "home.yaml": page() }, en: { "home.yaml": page() }, es: { "home.yaml": page() }, ...o });
+
+test("conteúdo completo e aprovado passa (AC-002)", () => {
+  assert.equal(checkContent("x", trio(), { publish: true }).status, "ok");
+});
+test("falha de propósito: chave ausente em es", () => {
+  const r = checkContent("x", trio({ es: { "home.yaml": { status: "approved", title: "T", hero: { title: "a" } } } }));
+  assert.equal(r.status, "fail");
+  assert.match(r.problems.join("\n"), /es\/home.yaml: faltam chaves: hero\.lead/);
+});
+test("falha de propósito: arquivo ausente em en", () => {
+  const r = checkContent("x", trio({ en: {} }));
+  assert.match(r.problems.join("\n"), /en\/home.yaml: arquivo ausente/);
+});
+test("rascunho só bloqueia no modo de publicação (NFR-011)", () => {
+  const d = trio({ es: { "home.yaml": page({ status: "draft" }) } });
+  assert.equal(checkContent("x", d).status, "ok");
+  const r = checkContent("x", d, { publish: true });
+  assert.equal(r.status, "fail");
+  assert.match(r.problems[0], /es\/home.yaml: status draft/);
+});
+test("termo de controle sem explicação reprova; com explicação passa (AC-021)", () => {
+  assert.equal(unexplainedTerms("Criamos o seu aplicativo com uma API moderna.").length, 1);
+  assert.equal(unexplainedTerms("Usamos uma API (a ponte entre dois sistemas).").length, 0);
+  assert.equal(unexplainedTerms("Mexemos no código-fonte, ou seja, nas instruções do programa.").length, 0);
+  assert.equal(unexplainedTerms("Falamos de APIs modernas.").length, 1, "plural também é detectado");
+  assert.equal(unexplainedTerms("Hospedamos em servidores seguros.").length, 1);
+  const r = checkContent("x", trio({ en: { "home.yaml": page({ title: "We host it in the cloud." }) } }));
+  assert.equal(r.status, "fail");
+});
+test("palavra que apenas contém o termo não dispara ('rapidamente' contém 'api')", () => {
+  assert.equal(unexplainedTerms("Fazemos rapidamente.").length, 0);
+});
+
+/* ---------- HTML gerado ---------- */
+const ORIGIN = "https://marcic.tech";
+const good = (extra = "", lang = "pt-BR", route = "/") => `<!doctype html><html lang="${lang}"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'"><title>Oi</title><meta name="description" content="d"><link rel="canonical" href="${ORIGIN}${route}"><link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/"><link rel="alternate" hreflang="en" href="${ORIGIN}/en/"><link rel="alternate" hreflang="es" href="${ORIGIN}/es/"><link rel="alternate" hreflang="x-default" href="${ORIGIN}/"></head><body><a href="#main">p</a><main id="main">${extra}</main></body></html>`;
+
+test("página correta não tem problemas (AC-009)", () => {
+  assert.deepEqual(auditPage("index.html", good(), ORIGIN), []);
+  assert.deepEqual(auditPage("en/index.html", good("", "en", "/en/"), ORIGIN), []);
+});
+test("falha de propósito: lang errado para o caminho", () => {
+  assert.match(auditPage("en/index.html", good("", "pt-BR", "/en/"), ORIGIN).join("\n"), /lang="pt-BR" mas o caminho pede "en"/);
+});
+test("falha de propósito: sem canonical, hreflang e descrição", () => {
+  const html = `<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="script-src 'self'"><title>Oi</title></head><body></body></html>`;
+  const p = auditPage("index.html", html, ORIGIN).join("\n");
+  assert.match(p, /falta meta description/);
+  assert.match(p, /falta link canonical/);
+  assert.match(p, /falta hreflang="x-default"/);
+});
+test("falha de propósito: script, estilo e atributo style em linha; recurso de terceiro", () => {
+  const html = good(`<script>alert(1)</script><style>a{}</style><p style="color:red">x</p><img src="https://cdn.exemplo.com/a.png"><button onclick="x()">b</button>`);
+  const p = auditPage("index.html", html, ORIGIN).join("\n");
+  assert.match(p, /<script> em linha/);
+  assert.match(p, /<style> em linha/);
+  assert.match(p, /atributo style em linha/);
+  assert.match(p, /recurso externo carregado automaticamente: https:\/\/cdn\.exemplo\.com\/a\.png/);
+  assert.match(p, /manipulador de evento em linha/);
+});
+test("falha de propósito: CSP ausente ou permissiva", () => {
+  const sem = good().replace(/<meta http-equiv[^>]*>/, "");
+  assert.match(auditPage("index.html", sem, ORIGIN).join("\n"), /falta a política CSP/);
+  const frouxa = good().replace("script-src 'self'", "script-src 'self' 'unsafe-inline'");
+  assert.match(auditPage("index.html", frouxa, ORIGIN).join("\n"), /permite código em linha/);
+});
+test("404 trilíngue é isento de lang por caminho e de canonical", () => {
+  const html = `<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="script-src 'self'"><title>x</title><meta name="description" content="d"></head><body></body></html>`;
+  assert.deepEqual(auditPage("404.html", html, ORIGIN), []);
+});
+test("link interno quebrado e âncora inexistente reprovam (AC-054)", () => {
+  const d = tmp();
+  try {
+    put(d, "index.html", good(`<a href="/nao-existe/">x</a><a href="/en/#contato">ok</a><a href="/en/#fantasma">y</a><a href="mailto:a@b.c">m</a><a href="https://outro.site/">fora</a>`));
+    put(d, "en/index.html", good(`<h2 id="contato">c</h2>`, "en", "/en/"));
+    const r = checkDist("t", d, ORIGIN);
+    assert.equal(r.status, "fail");
+    const p = r.problems.join("\n");
+    assert.match(p, /link quebrado "\/nao-existe\/"/);
+    assert.match(p, /âncora "#fantasma" não existe em en\/index\.html/);
+    assert.doesNotMatch(p, /contato/);
+    assert.doesNotMatch(p, /outro\.site|mailto/);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+test("dist ausente falha com instrução, não passa em silêncio", () => {
+  const r = checkDist("t", join(tmpdir(), "nao-existe-marcic"), ORIGIN);
+  assert.equal(r.status, "fail");
+  assert.match(r.problems[0], /rode o build/);
+});
+
+/* ---------- imagens ---------- */
+test("orçamento de imagens: passa, e falha por imagem grande e por total (NFR-005)", () => {
+  assert.equal(checkImageBudget("x", [{ path: "a.avif", bytes: 100 * 1024 }]).status, "ok");
+  const big = checkImageBudget("x", [{ path: "a.png", bytes: 201 * 1024 }]);
+  assert.equal(big.status, "fail");
+  assert.match(big.problems[0], /a\.png: 201 KB/);
+  const many = checkImageBudget("x", Array.from({ length: 70 }, (_, i) => ({ path: `i${i}.avif`, bytes: 190 * 1024 })));
+  assert.match(many.problems.join("\n"), /total 13\.0 MB/);
+});
+
+/* ---------- arquivos de publicação e continuidade ---------- */
+test("app-ads.txt: pendente, igual passa e diferente falha (AC-036)", () => {
+  const a = tmp(), b = tmp();
+  try {
+    assert.equal(checkAppAds(a, b).status, "pending");
+    put(a, "app-ads.txt", "google.com, pub-1, DIRECT, f0\n");
+    put(b, "app-ads.txt", "google.com, pub-1, DIRECT, f0\n");
+    assert.equal(checkAppAds(a, b).status, "ok");
+    put(b, "app-ads.txt", "google.com, pub-2, DIRECT, f0\n");
+    assert.equal(checkAppAds(a, b).status, "fail");
+    rmSync(join(b, "app-ads.txt"));
+    assert.match(checkAppAds(a, b).problems[0], /falta em games/);
+  } finally { rmSync(a, { recursive: true, force: true }); rmSync(b, { recursive: true, force: true }); }
+});
+test("CNAME e .nojekyll: presentes passam; ausentes ou com host errado falham (ADR-0003)", () => {
+  const d = tmp();
+  try {
+    assert.equal(checkGamesPublishFiles(d).status, "fail");
+    put(d, "CNAME", "games.marcic.tech\n"); put(d, ".nojekyll", "");
+    assert.equal(checkGamesPublishFiles(d).status, "ok");
+    put(d, "CNAME", "outro.exemplo\n");
+    assert.match(checkGamesPublishFiles(d).problems[0], /deve conter "games\.marcic\.tech"/);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+test("textos legais: pendente sem lock; passa com hash; falha ao mudar o texto", () => {
+  const d = tmp();
+  try {
+    assert.equal(checkLegalLock(d).status, "pending");
+    put(d, "politica.md", "texto original\n");
+    put(d, "legal.lock.json", JSON.stringify({ "politica.md": sha256("texto original\n") }));
+    assert.equal(checkLegalLock(d).status, "ok");
+    put(d, "politica.md", "texto alterado\n");
+    const r = checkLegalLock(d);
+    assert.equal(r.status, "fail");
+    assert.match(r.problems[0], /hash mudou/);
+    put(d, "politica.md", "texto original\r\n");
+    assert.equal(checkLegalLock(d).status, "ok", "fim de linha do Windows não conta como mudança");
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+test("URLs antigas: remover uma rota sem retirement.json bloqueia (AC-041, AC-059)", () => {
+  const antigas = ["/picoorb/privacy/", "/picoorb/support/", "/picoorb/"];
+  assert.equal(checkRetiredRoutes(antigas, antigas).status, "ok");
+  const r = checkRetiredRoutes(antigas, ["/picoorb/privacy/", "/picoorb/"]);
+  assert.equal(r.status, "fail");
+  assert.match(r.problems[0], /\/picoorb\/support\/: removida sem registro/);
+  assert.equal(checkRetiredRoutes(antigas, ["/picoorb/privacy/", "/picoorb/"], [{ path: "/picoorb/support/" }]).status, "ok");
+});

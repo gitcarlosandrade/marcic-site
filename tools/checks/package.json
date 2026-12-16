@@ -5,6 +5,10 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/",
-    "verify": "node src/run.mjs"
+    "verify": "node src/run.mjs",
+    "verify:publish": "node src/run.mjs --publish"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
   }
 }
