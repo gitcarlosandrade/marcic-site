@@ -15,6 +15,8 @@ export interface SiteConfig {
   origin: string;
   email: string;
   nav: NavItem[];
+  /** URLs (já com hash, vindas de `?url`) das fontes usadas acima da dobra, pré-carregadas para evitar salto de layout. */
+  preloadFonts: string[];
   /** Ano inicial do "©" (fixo, para o build ser determinístico). */
   copyrightYear: number;
   /** Linha legal depois do ano (ex.: "Marcic Tech"). */

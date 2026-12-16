@@ -44,3 +44,11 @@ jobs:
         run: npm run lint:html
       - name: Acessibilidade, SEO e desempenho (Lighthouse, com orçamentos)
         run: npm run lighthouse
+      - name: Guardar os relatórios do Lighthouse (para diagnóstico)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse
+          path: lhci-reports
+          retention-days: 7
+          if-no-files-found: ignore
