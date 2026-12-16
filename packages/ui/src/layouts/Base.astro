@@ -5,12 +5,13 @@
 import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/components.css";
+import "../styles/motion.css";
 import type { SiteConfig } from "../config.ts";
 import { alternatesFor, type Lang } from "../i18n/lang.ts";
 import { ui } from "../i18n/ui.ts";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import LanguageSuggestion from "../components/LanguageSuggestion.astro";
+import ScrollProgress from "../components/ScrollProgress.astro";
 
 interface Props {
   site: SiteConfig;
@@ -57,10 +58,10 @@ const csp =
   </head>
   <body>
     <a class="skip-link" href="#main">{ui[lang].skipToContent}</a>
+    {site.scrollProgress && <ScrollProgress />}
     <Header site={site} lang={lang} alternates={alternates} hideSwitcher={singleUrl} />
     <main id="main"><slot /></main>
     <Footer site={site} lang={lang} />
-    {!singleUrl && <LanguageSuggestion current={lang} alternates={alternates} />}
-    <script src="../scripts/lang.js"></script>
+    <script src="../scripts/motion.js"></script>
   </body>
 </html>

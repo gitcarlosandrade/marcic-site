@@ -5,6 +5,10 @@ name: "PicoOrb: Duelo de Chefes"
 hero:
   title: "PicoOrb"
   lead: "Toque nos orbes e derrote 7 chefes! Duelos arcade de reflexo rápido a 60 fps."
+bosses:
+  title: "Sete chefes. Um Pico."
+  lead: "Cada chefe tem ritmo, orbes e arena próprios. Dá para enfrentar todos, de Orrix a Golden Dragon."
+  label: "Os sete chefes do PicoOrb"
 state:
   label: "Em breve para iOS e Android"
   text: "O PicoOrb é gratuito e tem anúncios. Não há compras com dinheiro real."

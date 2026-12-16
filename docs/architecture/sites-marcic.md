@@ -170,7 +170,7 @@ Nenhum SDK nem API em tempo de execução: não há adaptadores de código. A "t
 | Camada | O que cobre | Critérios |
 |---|---|---|
 | Tipos e esquemas (build) | Paridade de idiomas, conteúdo, configuração | AC-001, AC-002, AC-005 a AC-009 |
-| Unidade (poucos) | Funções do script de sugestão de idioma, do mapa de redirecionamento e do cálculo de contraste | AC-010, AC-035, AC-045 |
+| Unidade (poucos) | Funções do mapa de redirecionamento e do cálculo de contraste | AC-010, AC-035, AC-045 |
 | Verificações sobre `dist` | HTML válido, links, URLs antigas, `app-ads.txt`, textos legais, tamanhos de imagem, termos de controle | AC-021, AC-036 a AC-041, AC-054 |
 | Navegador (automático) | axe nos modelos; ausência de requisições a terceiros e de cookies; sem JS | AC-017, AC-047, AC-049 |
 | Desempenho | Lighthouse (móvel) por modelo | AC-048 |

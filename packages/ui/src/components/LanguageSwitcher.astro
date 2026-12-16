@@ -17,7 +17,6 @@ const { current, alternates } = Astro.props;
           href={alternates[l]}
           lang={l}
           hreflang={l}
-          data-choose={l}
           aria-current={l === current ? "page" : undefined}
         >{LANG_LABEL[l]}</a>
       </li>

@@ -56,6 +56,8 @@
   --color-band: #15140f;
   --color-on-band: #f3efe6;
   --color-band-accent: #7fd8cf;
+  --color-on-band-muted: #cfcaba;
+  --color-on-band-subtle: #9c9784;
   --color-success: #1e7b3a;
   --color-warning: #8a5a00;
   --color-error: #b3261e;
@@ -72,5 +74,7 @@
   --shadow-raised: 0 8px 24px rgb(21 20 15 / 0.1);
   --shadow-press: none;
   --shadow-glow: none;
+  --shadow-device: 0 30px 70px rgb(0 0 0 / 0.55);
+  --press-offset: 0.0625rem;
   --container-wide: 68rem;
 }

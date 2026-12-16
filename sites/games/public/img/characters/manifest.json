@@ -12,96 +12,112 @@
       "id": "pico",
       "file": "pico-256.webp",
       "width": 256,
+      "height": 256,
       "bytes": 12852
     },
     {
       "id": "pico",
       "file": "pico-512.webp",
       "width": 512,
+      "height": 512,
       "bytes": 29612
     },
     {
       "id": "orrix",
       "file": "orrix-256.webp",
       "width": 256,
+      "height": 256,
       "bytes": 16840
     },
     {
       "id": "orrix",
       "file": "orrix-512.webp",
       "width": 512,
+      "height": 512,
       "bytes": 48946
     },
     {
       "id": "pixel-cat",
       "file": "pixel-cat-256.webp",
       "width": 256,
+      "height": 256,
       "bytes": 11336
     },
     {
       "id": "pixel-cat",
       "file": "pixel-cat-512.webp",
       "width": 512,
+      "height": 512,
       "bytes": 25584
     },
     {
       "id": "neon-owl",
       "file": "neon-owl-256.webp",
       "width": 256,
+      "height": 256,
       "bytes": 12876
     },
     {
       "id": "neon-owl",
       "file": "neon-owl-512.webp",
       "width": 512,
+      "height": 512,
       "bytes": 28454
     },
     {
       "id": "frost-yeti",
       "file": "frost-yeti-256.webp",
       "width": 256,
+      "height": 256,
       "bytes": 13170
     },
     {
       "id": "frost-yeti",
       "file": "frost-yeti-512.webp",
       "width": 512,
+      "height": 512,
       "bytes": 28896
     },
     {
       "id": "shadow-ninja",
       "file": "shadow-ninja-256.webp",
       "width": 256,
+      "height": 256,
       "bytes": 10356
     },
     {
       "id": "shadow-ninja",
       "file": "shadow-ninja-512.webp",
       "width": 512,
+      "height": 512,
       "bytes": 24862
     },
     {
       "id": "mecha-knight",
       "file": "mecha-knight-256.webp",
       "width": 256,
+      "height": 256,
       "bytes": 15918
     },
     {
       "id": "mecha-knight",
       "file": "mecha-knight-512.webp",
       "width": 512,
+      "height": 512,
       "bytes": 39970
     },
     {
       "id": "golden-dragon",
       "file": "golden-dragon-256.webp",
       "width": 256,
+      "height": 256,
       "bytes": 16912
     },
     {
       "id": "golden-dragon",
       "file": "golden-dragon-512.webp",
       "width": 512,
+      "height": 512,
       "bytes": 41008
     }
   ],

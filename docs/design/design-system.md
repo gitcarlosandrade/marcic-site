@@ -23,10 +23,10 @@ Fonte de verdade (a criar): `packages/ui/src/styles/tokens.css` (estrutura e val
 | Tipografia | `--font-heading`, `--font-body`, `--font-size-0` a `--font-size-6`, `--font-weight-regular/medium/bold/heavy`, `--line-height-tight/normal`, `--measure` | Escala fluida (§5) |
 | Espaçamento | `--space-1` (4 px) a `--space-10` (128 px) | §6 |
 | Raio e borda | `--radius-sm/md/lg/pill`, `--border-width` | Tech 8/14/30/999 px, borda 1 px; Games 12/22/32/999 px, borda 2 px |
-| Sombra e elevação | `--shadow-none`, `--shadow-raised`, `--shadow-press`, `--shadow-glow` | Tech quase plana (`raised` só em telas e menu fixo); Games usa `press` (sombra inferior sólida do botão amarelo, `0 6px 0 #B98A00`) e `glow` (brilho do orbe) |
+| Sombra e elevação | `--shadow-none`, `--shadow-raised`, `--shadow-press`, `--shadow-glow`, `--shadow-device` (telas do jogo), `--press-offset` (quanto o botão afunda: 1 px na Tech, 6 px na Games) | Tech quase plana (`raised` só em telas e menu fixo); Games usa `press` (sombra inferior sólida do botão amarelo, `0 6px 0 #B98A00`) e `glow` (brilho do orbe) |
 | Pontos de quebra e contêineres | `--bp-sm` 600, `--bp-md` 900, `--bp-lg` 1200, `--container-text` 42rem, `--container-wide` 68rem (Tech) / 72rem (Games) | Consultas de mídia mobile-first |
 | Camadas (z-index) | `--z-base` 0, `--z-sticky` 100, `--z-skip-link` 1000 | Sem outros |
-| Movimento | `--duration-fast` 80ms, `--duration-normal` 200ms, `--duration-slow` 500ms, `--duration-reveal` 800ms, `--ease-standard` `cubic-bezier(.2,.7,.2,1)`, `--ease-spring` `cubic-bezier(.3,1.6,.5,1)` (só Games) | Com `prefers-reduced-motion`, durações vão a 0 e o movimento automático não inicia |
+| Movimento | `--duration-fast` 80ms, `--duration-normal` 200ms, `--duration-slow` 500ms, `--duration-reveal` 800ms, `--duration-loop` 3400ms (laço de respirar da Games), `--ease-standard` `cubic-bezier(.2,.7,.2,1)`, `--ease-spring` `cubic-bezier(.3,1.6,.5,1)` (só Games) | Com `prefers-reduced-motion`, durações vão a 0 e o movimento automático não inicia |
 
 ### 3.1 Valores de cor por site
 | Token | Tech (claro) | Games (escuro) |
@@ -43,13 +43,14 @@ Fonte de verdade (a criar): `packages/ui/src/styles/tokens.css` (estrutura e val
 | `--color-primary` / hover / on | `#15140F` / `#34322B` / `#F3EFE6` | `#FFC72C` / `#FFD557` / `#1A1033` |
 | `--color-accent` / on | `#7FD8CF` (só sobre a faixa) / `#15140F` | `#38D5FF` / `#120A33` |
 | `--color-band` / on / accent | `#15140F` / `#F3EFE6` / `#7FD8CF` | `#1B0F4F` / `#FFFFFF` / `#FFC72C` |
+| `--color-on-band-muted` / `-subtle` | `#CFCABA` / `#9C9784` | `#CFC4FF` / `#BDB1F2` |
 | `--color-success` / `warning` / `error` | `#1E7B3A` / `#8A5A00` / `#B3261E` | `#4ADE80` / `#FFC72C` / `#FF7A7A` (medidas em 4) |
 | `--color-info` | `#0B5F63` | `#38D5FF` |
 | `--color-focus` | `#15140F` (anel 3 px, afastamento 2 px) | `#FFC72C` (anel 3 px, afastamento 2 px) |
 O laranja da revisão 1 foi removido da Tech. Os valores de sucesso, aviso e erro do Games escuro foram medidos em 2026-12-16 (§4); o `Notice` de erro da página 404 depende deles. O Games também declara `--color-primary-edge` (`#B98A00`), a cor da sombra inferior do botão amarelo, e `--color-accent-hover` (`#6FE0FF`); a Tech declara `--color-accent-hover` (`#A0E6DE`).
 
 ## 4. Registro de contraste
-Valores calculados com a fórmula de luminância relativa do WCAG 2.2 (script em Python executado em 2026-12-16). Texto precisa de ≥ 4,5:1 e elementos de interface de ≥ 3:1. Desde R-03 o mesmo cálculo roda em `tools/checks/src/contrast.mjs` (`npm run verify` e `npm test -w tools/checks`): 24 pares na Tech e 27 na Games são conferidos a cada mudança de tema; o quadro abaixo é o registro humano.
+Valores calculados com a fórmula de luminância relativa do WCAG 2.2 (script em Python executado em 2026-12-16). Texto precisa de ≥ 4,5:1 e elementos de interface de ≥ 3:1. Desde R-03 o mesmo cálculo roda em `tools/checks/src/contrast.mjs` (`npm run verify` e `npm test -w tools/checks`): 26 pares na Tech e 29 na Games são conferidos a cada mudança de tema; o quadro abaixo é o registro humano.
 
 **Marcic Tech**
 | Par | Razão | Texto ≥ 4,5 | UI ≥ 3 |
@@ -117,20 +118,21 @@ Só o que o escopo exige (sem formulários: não há campos de entrada). Localiz
 |---|---|---|---|
 | `SkipLink` | — | foco visível; padrão oculto fora da tela | Primeiro foco da página; leva a `#main` |
 | `Header` + `Nav` | Tech, Games | link: padrão, hover (sublinhado), foco, atual (`aria-current`) | `nav` com `aria-label`; 3–4 itens quebram em 2 linhas; sem hambúrguer |
-| `Logo` | claro, sobre faixa escura | padrão, foco (é link) | Símbolo em SVG com `aria-hidden`; nome em texto; link com nome acessível "Marcic Tech — início" |
+| `Logo` | claro, sobre faixa escura | padrão, foco (é link) | Símbolo em SVG com `aria-hidden`; nome em texto; a última palavra do nome usa `--logo-accent` quando o tema define (amarelo na Games) |
 | `LanguageSwitcher` | cabeçalho, fixo (páginas legais) | padrão, hover, foco, atual | Links `<a lang hreflang>`; `aria-current="true"` no atual; funciona por teclado |
-| `LanguageSuggestion` | — | visível/oculto; botão de dispensar com foco | `role="region"` com nome; não rouba o foco; some se houver escolha |
 | `Button` | primary, accent, quiet | padrão, hover, foco, ativo ("afunda" na Games), desativado | `a` ou `button`; alvo ≥ 44 px; desativado só para `button` real e com texto explicando |
 | `TextLink` | — | padrão (sublinhado), hover, foco, visitado | Sublinhado sempre; sem cor como único sinal |
 | `Section` + `SectionTitle` | claro, sunken, faixa | — | Uma `h1` por página; títulos em ordem; `aria-labelledby` |
-| `Hero` | Tech, Games | — | Título e texto no HTML inicial |
-| `ServiceItem` (Tech) | — | padrão, hover e foco (a linha se preenche de verde-petróleo e o texto inverte), ativo | Lista `ol` com número visível; texto ≤ 60 palavras; o preenchimento não pode ser o único sinal de foco (anel de 3 px também) |
+| `Hero` | `plain` (Tech), `stage` (Games: centrado, palco com brilho e raios) | — | Título e texto no HTML inicial; `split` divide o título em palavras no build (`*trecho*` vira ênfase em itálico) |
+| `SplitText` | h1, h2, h3 | — | Palavras em `span.w > span`; o texto segue inteiro e legível sem script |
+| `ServiceItem` (Tech) | — | padrão, hover e foco (a linha se preenche de verde-petróleo e o texto inverte), ativo | Item de `ol` com número visível; o nome é um link esticado sobre a linha (um único link por item); texto ≤ 60 palavras; o preenchimento não é o único sinal de foco: a linha ganha anel de 3 px |
 | `ProductPanel` (Games e Tech) | — | link do painel: padrão, hover, foco | Um único link por painel (sem links aninhados) |
 | `CaseBand` (Tech) | — | — | Faixa escura com o PicoOrb como caso: texto + `PhoneFan`; telas com `alt` por idioma |
 | `PhoneFan` (Tech, também usado na Games como `PhoneRow`) | — | posição guiada pela rolagem (variável `--p`); sem script as telas ficam abertas | Só `transform`; imagens com `width`/`height`; parado com `prefers-reduced-motion` |
 | `OrbDuel` (Games) | — | orbe: padrão, foco, ativo; personagem: reação a cada batida | O orbe é um `button` com nome acessível; contador decorativo (`aria-hidden`); laço de animação só enquanto visível; parado com `prefers-reduced-motion` |
 | `MotionToggle` (Games) | — | pausado / animando | `button` com `aria-pressed`; atende WCAG 2.2.2; lembra a escolha só no navegador, se disponível |
-| `BossLine` (Games) | — | entrada em sequência (uma vez), hover com balanço, foco | Sete itens com nome em texto; imagens decorativas com `alt` do nome |
+| `BossLine` (Games) | — | entrada em sequência (uma vez), hover com balanço | Sete itens com o nome em texto; as imagens são decorativas (`alt` vazio, para o leitor de tela não repetir o nome); imagens com `loading="lazy"` e largura e altura |
+| `ScrollProgress` (Tech) | — | — | Decorativa (`aria-hidden`); `transform: scaleX` guiado pela rolagem |
 | `StoreBadge` | disponível (link), em breve (texto) | padrão, hover, foco; "em breve" sem hover | "Em breve" é texto estático com data; nunca botão desativado |
 | `ScreenshotGallery` | — | imagem: carregando (espaço reservado), falha (texto alternativo) | Grade 2/3/4 colunas, sem carrossel; `alt` por idioma; `width`/`height` declarados |
 | `LegalDocument` | — | âncora ativa (`:target`) | Três `section` com `lang`; `scroll-margin-top` por causa do seletor fixo |
@@ -161,6 +163,13 @@ Sem rolagem horizontal de 320 a 1920 px; reflow a 320 px com zoom de 400 % sem p
 - **Técnica:** só `transform`, `opacity`, `translate`, `scale`; ouvintes de rolagem `passive`; um único laço de animação por página, parado fora da tela e com a aba em segundo plano; divisão do título em palavras no build (sem deslocamento de layout); o conteúdo nunca depende do movimento para aparecer.
 - **Controle do usuário:** `@media (prefers-reduced-motion: reduce)` desliga transições, laços e deslocamentos (a página aparece completa e parada); a Games oferece o `MotionToggle` (WCAG 2.2.2).
 - **Orçamento:** o movimento não pode piorar o orçamento de CLS (≤ 0,1) nem a interação (INP); medido no `/visual-qa`.
+
+### 10.1 Como foi implementado (R-05)
+- **Script:** `packages/ui/src/scripts/motion.js` (contas puras em `src/lib/motion.js`, com testes). O Astro o empacota como arquivo do próprio domínio em `/_astro/…js`, em vez do caminho `/assets/motion.js` do plano; para a CSP é igual (`script-src 'self'`). Peso medido: 1,7 KB comprimido (limite 20 KB).
+- **Estilos sem `style=""`:** o script só usa o CSSOM (`style.setProperty`, `style.transform`), que a CSP permite; nada em linha no HTML.
+- **Nada fica escondido à espera do script:** os estados "escondido" (`[data-reveal]`, palavras do título, fileira dos chefes) existem só em `@media (scripting: enabled) and (prefers-reduced-motion: no-preference)` e cada um tem uma animação de segurança (`reveal-safety`, 4 s) que os revela se o script não rodar. Sem JavaScript ou com movimento reduzido, a página já nasce completa.
+- **Laços** (respirar do Pico e do chefe, raios do palco) vivem na mesma condição de mídia e a classe `.motion-paused`, ligada pelo botão, os congela. O laço do orbe em JavaScript roda só com a cena visível, a aba ativa e sem pausa (`requestAnimationFrame` é cancelado, não fica girando em vazio).
+- **Botão de pausa:** nasce `hidden`; o script o mostra só quando há movimento (sem `reduce`, com a cena do orbe). A escolha fica em `localStorage` (`marcic-motion`), só depois do clique, sem cookies.
 
 ## 11. Requisitos de acessibilidade (WCAG 2.2 AA)
 - Estrutura: uma `h1`, títulos em ordem, marcos (`header`, `nav`, `main`, `footer`), `lang` na página e em cada trecho em outro idioma.

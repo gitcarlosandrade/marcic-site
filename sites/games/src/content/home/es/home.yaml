@@ -2,8 +2,15 @@ status: "draft"
 title: "Marcic Games — juegos rápidos y divertidos"
 description: "Marcic Games es un estudio de Marcic Tech que hace juegos rápidos, coloridos y divertidos para celular. Conoce PicoOrb."
 hero:
-  title: "Juegos rápidos, coloridos y divertidos"
-  lead: "Marcic Games es un estudio de Marcic Tech que hace juegos para celular que empiezas a jugar en segundos."
+  kicker: "Un estudio de Marcic Tech"
+  title: "Juegos rápidos. *Fáciles de empezar,* difíciles de soltar."
+  lead: "Aquí nace PicoOrb: un arcade de reflejos para celular, con siete jefes y muchos orbes que devolver."
+  cta: "Conocer PicoOrb"
+  secondaryCta: "Hablar con el estudio"
+bosses:
+  title: "Siete jefes. Un Pico."
+  lead: "Cada jefe tiene su propio ritmo, orbes y arena. Puedes enfrentarlos a todos, de Orrix a Golden Dragon."
+  label: "Los siete jefes de PicoOrb"
 games:
   title: "Nuestros juegos"
   cardText: "Un arcade de reflejos: toca los orbes, esquiva las bombas y enfrenta a 7 jefes."

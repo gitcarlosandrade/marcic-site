@@ -3,31 +3,69 @@ import { getEntry } from "astro:content";
 import Base from "@marcic/ui/layouts/Base.astro";
 import Hero from "@marcic/ui/components/Hero.astro";
 import Section from "@marcic/ui/components/Section.astro";
+import SplitText from "@marcic/ui/components/SplitText.astro";
 import Button from "@marcic/ui/components/Button.astro";
+import OrbDuel from "@marcic/ui/components/OrbDuel.astro";
+import BossLine from "@marcic/ui/components/BossLine.astro";
+import PhoneFan from "@marcic/ui/components/PhoneFan.astro";
 import ContactBlock from "@marcic/ui/components/ContactBlock.astro";
 import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
 import { localizedPath, type Lang } from "@marcic/ui/i18n/lang.ts";
 import "../styles/theme.css";
 import { site } from "../site.ts";
+import { bosses, character } from "../lib/characters.ts";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const id = contentId(lang, "home");
 const page = requireEntry(await getEntry("home", id), id).data;
+const gameId = contentId(lang, "picoorb");
+const game = requireEntry(await getEntry("picoorb", gameId), gameId).data;
 const techUrl = new URL(localizedPath(lang, "/"), "https://marcic.tech").href;
+const fileLang = lang === "pt-BR" ? "pt" : lang;
+const altAt = (alts: string[], i: number) => {
+  const v = alts[i];
+  if (v === undefined) throw new Error(`Falta o texto alternativo ${i + 1} (${lang}).`);
+  return v;
+};
+// Três capturas do jogo (duelo, orbe dourado, vitória); os textos alternativos são os da galeria da página do jogo.
+const shots = [["01_duelo", 0], ["03_dourada", 2], ["05_vitoria", 4]].map(([scene, i]) => ({
+  src: `/img/picoorb/${scene}_${fileLang}_720.webp`,
+  srcset: `/img/picoorb/${scene}_${fileLang}_360.webp 360w, /img/picoorb/${scene}_${fileLang}_720.webp 720w`,
+  alt: altAt(game.gallery.alts, i as number),
+  width: 720,
+  height: 1564,
+}));
 ---
 <Base site={site} lang={lang} title={page.title} description={page.description} path="/">
-  <div class="container">
-    <Hero title={page.hero.title} lead={page.hero.lead} />
+  <div class="stage">
+    <div class="container">
+      <Hero variant="stage" split kicker={page.hero.kicker} title={page.hero.title} lead={page.hero.lead}>
+        <Button href={localizedPath(lang, "/picoorb/")} variant="primary">{page.hero.cta}</Button>
+        <Button href="#contato" variant="secondary">{page.hero.secondaryCta}</Button>
+      </Hero>
+    </div>
+    <OrbDuel lang={lang} pico={character("pico", lang)} boss={character("golden-dragon", lang)} />
   </div>
-  <Section id="jogos" title={page.games.title}>
-    <article class="game-card">
-      <h3>PicoOrb</h3>
-      <p>{page.games.cardText}</p>
-      <p><span class="pill">{page.games.soon}</span></p>
-      <div><Button href={localizedPath(lang, "/picoorb/")} variant="primary">{page.games.cardCta}</Button></div>
-    </article>
+  <Section id="chefes" title={page.bosses.title} split>
+    <p data-reveal>{page.bosses.lead}</p>
+    <BossLine label={page.bosses.label} bosses={bosses()} />
   </Section>
+  <section class="game-block" id="jogos" aria-labelledby="jogos-title">
+    <div class="game-block__inner">
+      <div>
+        <p class="game-block__eyebrow">{page.games.title}</p>
+        <p><span class="pill">{page.games.soon}</span></p>
+        <SplitText tag="h2" id="jogos-title" text={game.name} />
+        <p data-reveal>{page.games.cardText}</p>
+        <ul class="feature-list">
+          {game.about.features.slice(0, 3).map((f) => (<li><strong>{f.title}</strong>{f.text}</li>))}
+        </ul>
+        <Button href={localizedPath(lang, "/picoorb/")} variant="primary">{page.games.cardCta}</Button>
+      </div>
+      <PhoneFan variant="row" shots={shots} sizes="(min-width: 900px) 14rem, 30vw" />
+    </div>
+  </section>
   <Section id="estudio" title={page.studio.title} tone="band">
     <p>{page.studio.text}</p>
     <Button href={techUrl} variant="accent">{page.studio.linkLabel}</Button>

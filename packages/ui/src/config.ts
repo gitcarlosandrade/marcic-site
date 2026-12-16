@@ -21,6 +21,8 @@ export interface SiteConfig {
   symbol: "a" | "b";
   /** Modo de publicação para avaliação: todas as páginas saem com `noindex` (ver shared/release-mode.json). */
   noindex: boolean;
+  /** Mostra a barra fina de progresso de leitura no topo (Tech). */
+  scrollProgress?: boolean;
   /** Ano inicial do "©" (fixo, para o build ser determinístico). */
   copyrightYear: number;
   /** Linha legal depois do ano (ex.: "Marcic Tech"). */

@@ -1,6 +1,6 @@
 # ADR-0005: Idiomas, estrutura de URLs e sugestão de idioma
 
-- Status: **Accepted** (2026-12-16)
+- Status: **Accepted** (2026-12-16); a decisão 6 (sugestão automática) foi substituída pelo [ADR-0008](0008-sem-sugestao-de-idioma.md)
 - Date: 2026-12-16
 - Drivers: FR-002 a FR-006, FR-013, FR-047, NFR-006 (sem JavaScript obrigatório), NFR-011 (paridade), NFR-014 (SEO), restrição do app (política e suporte em URL única com âncoras `#pt`, `#en`, `#es`).
 

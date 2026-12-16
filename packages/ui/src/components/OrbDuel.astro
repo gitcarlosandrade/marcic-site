@@ -1,0 +1,23 @@
+---
+// Cena do hero da Games: o Pico e um chefe trocam um orbe. O orbe é um <button> de verdade (toque acelera);
+// o contador é decorativo. Sem script ou com `prefers-reduced-motion` a cena fica parada, com o orbe no meio.
+import { ui } from "../i18n/ui.ts";
+import type { Lang } from "../i18n/lang.ts";
+import MotionToggle from "./MotionToggle.astro";
+
+interface Img { src: string; alt: string; width: number; height: number }
+interface Props { lang: Lang; pico: Img; boss: Img }
+const { lang, pico, boss } = Astro.props;
+const t = ui[lang];
+---
+<div class="orb-duel" data-orb-duel>
+  <div class="orb-duel__stage">
+    <img class="orb-duel__pico" data-duel-pico src={pico.src} alt={pico.alt} width={pico.width} height={pico.height} decoding="async" fetchpriority="high" />
+    <button class="orb-duel__orb" type="button" data-orb aria-label={t.orbLabel}></button>
+    <img class="orb-duel__boss" data-duel-boss src={boss.src} alt={boss.alt} width={boss.width} height={boss.height} decoding="async" fetchpriority="high" />
+  </div>
+  <p class="orb-duel__hint">
+    <span aria-hidden="true" data-orb-hint>{t.orbHint} &middot; {t.orbHitsLabel}: <b data-hits>0</b></span>
+    <MotionToggle lang={lang} />
+  </p>
+</div>

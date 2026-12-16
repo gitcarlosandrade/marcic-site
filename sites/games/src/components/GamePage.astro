@@ -5,10 +5,13 @@ import Base from "@marcic/ui/layouts/Base.astro";
 import Hero from "@marcic/ui/components/Hero.astro";
 import Section from "@marcic/ui/components/Section.astro";
 import Button from "@marcic/ui/components/Button.astro";
+import OrbDuel from "@marcic/ui/components/OrbDuel.astro";
+import BossLine from "@marcic/ui/components/BossLine.astro";
 import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
 import type { Lang } from "@marcic/ui/i18n/lang.ts";
 import "../styles/theme.css";
 import { site } from "../site.ts";
+import { bosses, character } from "../lib/characters.ts";
 
 interface Props { lang: Lang; slug: string; path: string; shots: string[] }
 const { lang, slug, path, shots } = Astro.props;
@@ -20,13 +23,18 @@ if (game.gallery.alts.length !== shots.length) {
 }
 ---
 <Base site={site} lang={lang} title={game.title} description={game.description} path={path}>
-  <div class="container">
-    <Hero title={game.hero.title} lead={game.hero.lead}>
-      <span class="pill">{game.state.label}</span>
-    </Hero>
-    <p>{game.state.text}</p>
+  <div class="stage">
+    <div class="container">
+      <Hero variant="stage" split kicker={game.state.label} title={game.hero.title} lead={game.hero.lead} />
+    </div>
+    <OrbDuel lang={lang} pico={character("pico", lang)} boss={character("golden-dragon", lang)} />
   </div>
-  <Section id="sobre" title={game.about.title}>
+  <div class="container"><p class="state-note">{game.state.text}</p></div>
+  <Section id="chefes" title={game.bosses.title} split>
+    <p data-reveal>{game.bosses.lead}</p>
+    <BossLine label={game.bosses.label} bosses={bosses()} />
+  </Section>
+  <Section id="sobre" title={game.about.title} tone="sunken">
     <div class="prose">
       <p>{game.about.intro}</p>
       <p>{game.about.how}</p>
@@ -37,7 +45,7 @@ if (game.gallery.alts.length !== shots.length) {
     </ul>
     <div class="prose"><p>{game.about.closing}</p></div>
   </Section>
-  <Section id="capturas" title={game.gallery.title} tone="sunken">
+  <Section id="capturas" title={game.gallery.title}>
     <ul class="shots">
       {shots.map((scene, i) => (
         <li>
@@ -53,7 +61,7 @@ if (game.gallery.alts.length !== shots.length) {
       ))}
     </ul>
   </Section>
-  <Section id="ajuda" title={game.links.title}>
+  <Section id="ajuda" title={game.links.title} tone="sunken">
     <div class="link-row">
       <Button href="/picoorb/privacy/" variant="secondary">{game.links.privacy}</Button>
       <Button href="/picoorb/support/" variant="secondary">{game.links.support}</Button>

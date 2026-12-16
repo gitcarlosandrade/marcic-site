@@ -5,5 +5,9 @@ import { CSS_COLORS, symbolSvg } from "../brand/symbols.mjs";
 interface Props { name: string; href: string; brand: "tech" | "games"; variant: "a" | "b" }
 const { name, href, brand, variant } = Astro.props;
 const svg = symbolSvg(brand, variant, CSS_COLORS);
+// A última palavra do nome recebe a cor de destaque do tema (--logo-accent), se o tema definir uma.
+const words = name.split(" ");
+const last = words.length > 1 ? words.pop() : undefined;
+const first = words.join(" ");
 ---
-<a class="logo" href={href}><span class="logo__symbol" set:html={svg} /><span class="logo__name">{name}</span></a>
+<a class="logo" href={href}><span class="logo__symbol" set:html={svg} /><span class="logo__name">{last ? <>{first} <span class="logo__accent">{last}</span></> : name}</span></a>

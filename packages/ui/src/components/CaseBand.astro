@@ -1,0 +1,19 @@
+---
+// Faixa escura com o PicoOrb como caso da Marcic Tech: texto à esquerda e as telas em leque à direita.
+import SplitText from "./SplitText.astro";
+
+interface Props { id: string; eyebrow: string; title: string; facts?: string[] }
+const { id, eyebrow, title, facts = [] } = Astro.props;
+---
+<section class="case-band" id={id} aria-labelledby={`${id}-title`}>
+  <div class="case-band__inner">
+    <div class="case-band__text">
+      <p class="case-band__eyebrow">{eyebrow}</p>
+      <SplitText tag="h2" text={title} id={`${id}-title`} />
+      <div class="case-band__body" data-reveal><slot name="text" /></div>
+      {facts.length > 0 && <ul class="case-band__facts">{facts.map((f) => <li>{f}</li>)}</ul>}
+      <slot name="actions" />
+    </div>
+    <div class="case-band__visual"><slot /></div>
+  </div>
+</section>

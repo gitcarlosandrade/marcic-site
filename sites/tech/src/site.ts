@@ -1,6 +1,7 @@
 import releaseMode from "../../../shared/release-mode.json";
 import type { SiteConfig } from "@marcic/ui/config.ts";
 import headingFont from "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url";
+import headingItalic from "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url";
 import bodyFont from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
 
 export const site: SiteConfig = {
@@ -13,8 +14,9 @@ export const site: SiteConfig = {
     { path: "/#produtos", label: { "pt-BR": "Produtos", en: "Products", es: "Productos" } },
     { path: "/#contato", label: { "pt-BR": "Contato", en: "Contact", es: "Contacto" } },
   ],
-  preloadFonts: [headingFont, bodyFont],
+  preloadFonts: [headingFont, headingItalic, bodyFont],
   symbol: "a",
+  scrollProgress: true,
   noindex: releaseMode.mode === "evaluation",
   copyrightYear: 2026,
   legalOwner: "Marcic Tech",

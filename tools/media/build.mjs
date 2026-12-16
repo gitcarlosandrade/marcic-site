@@ -3,7 +3,7 @@
 // em duas larguras em sites/games/public/img/picoorb/. Uso: node build.mjs <pasta iphone69>
 // Requer o ffmpeg com libwebp instalado na máquina.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,6 +18,7 @@ mkdirSync(out, { recursive: true });
 
 const SCENES = ["01_duelo", "02_chefes", "03_dourada", "04_slowmo", "05_vitoria", "06_arenas"];
 const LANGS = ["pt", "en", "es"];
+const TECH_SCENES = ["01_duelo", "02_chefes", "05_vitoria"];
 const WIDTHS = [360, 720];
 const MAX_BYTES = 200 * 1024;
 
@@ -43,6 +44,11 @@ for (const scene of SCENES) {
     }
   }
 }
+// A Tech mostra três telas do PicoOrb como caso (faixa "CaseBand"): copia só essas, nos três idiomas.
+const techOut = join(here, "..", "..", "sites", "tech", "public", "img", "picoorb");
+mkdirSync(techOut, { recursive: true });
+for (const m of manifest.filter((x) => TECH_SCENES.includes(x.scene))) copyFileSync(join(out, m.file), join(techOut, m.file));
+
 const total = manifest.reduce((n, m) => n + m.bytes, 0);
 writeFileSync(join(out, "manifest.json"), JSON.stringify({ widths: WIDTHS, ratio: "1320x2868", files: manifest.length, totalBytes: total }, null, 2) + "\n");
 console.log(`${manifest.length} arquivos, ${(total / 1024).toFixed(0)} KB no total, maior: ${Math.max(...manifest.map((m) => m.bytes))} bytes`);

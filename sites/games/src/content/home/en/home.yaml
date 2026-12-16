@@ -2,8 +2,15 @@ status: "draft"
 title: "Marcic Games — fast, fun games"
 description: "Marcic Games is a studio of Marcic Tech making fast, colorful, fun mobile games. Meet PicoOrb."
 hero:
-  title: "Fast, colorful, fun games"
-  lead: "Marcic Games is a Marcic Tech studio making mobile games you can start playing in seconds."
+  kicker: "A Marcic Tech studio"
+  title: "Fast games. *Easy to start,* hard to put down."
+  lead: "This is where PicoOrb is made: a reflex arcade for mobile, with seven bosses and plenty of orbs to send back."
+  cta: "Meet PicoOrb"
+  secondaryCta: "Talk to the studio"
+bosses:
+  title: "Seven bosses. One Pico."
+  lead: "Every boss has its own rhythm, orbs and arena. You can take them all on, from Orrix to Golden Dragon."
+  label: "The seven PicoOrb bosses"
 games:
   title: "Our games"
   cardText: "A reflex arcade: tap the orbs, dodge the bombs and take on 7 bosses."

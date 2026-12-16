@@ -1,6 +1,6 @@
 # Especificação: Sites da Marcic Tech e da Marcic Games
 
-- Status: **Aprovada pelo usuário em 2026-12-16 (rev. 3).** Revisão 2 incorporou as decisões do proprietário: todos os idiomas, símbolos obrigatórios no lançamento, nada do jogo em `marcic.tech`. **Revisão 3** (aprovada em 2026-12-16 junto com o plano rev. 3) mudou só: FR-074 e AC-046 (cena do PicoOrb no topo da Games), NFR-003 e AC-060 (pausa de movimento automático), NFR-005 e AC-048 (arte fora da primeira tela e personagens do topo ≤ 150 KB). Nenhum outro requisito mudou.
+- Status: **Aprovada pelo usuário em 2026-12-16 (rev. 3); revisão 4 por instrução do proprietário em 2026-12-16 (sem sugestão automática de idioma).** Revisão 2 incorporou as decisões do proprietário: todos os idiomas, símbolos obrigatórios no lançamento, nada do jogo em `marcic.tech`. **Revisão 3** (aprovada em 2026-12-16 junto com o plano rev. 3) mudou só: FR-074 e AC-046 (cena do PicoOrb no topo da Games), NFR-003 e AC-060 (pausa de movimento automático), NFR-005 e AC-048 (arte fora da primeira tela e personagens do topo ≤ 150 KB). Nenhum outro requisito mudou. **Revisão 4** (instrução do proprietário: "pode remover o aviso de cookies", entendido como a faixa de sugestão de idioma, que parecia um aviso de cookies) retirou a sugestão automática: FR-005, AC-006 e AC-007 mudaram (§ abaixo); NFR-006 perdeu o exemplo. Nada mais mudou.
 - Fase: 2 (Specification) · Escopo: site da **Marcic Tech** (`marcic.tech`), site da **Marcic Games** (`games.marcic.tech`) e preservação das URLs legadas do PicoOrb
 - Relacionados: [descoberta](../product/discovery.md) · [brief de marca](../design/brand-brief.md) · [auditoria](../audit/2026-12-16-audit.md) · [visual-qa](../design/visual-qa.md) · [design system extraído](../design/design-system-extract-2026-12-16.md) · [UX](../design/ux-specification.md) · [status SDD](../sdd-status.md)
 - Este documento descreve **o quê e por quê**. Tecnologias, hospedagem de imagens, estrutura de repositórios e mecanismo de idioma pertencem ao `/architect`.
@@ -10,7 +10,7 @@
 **Dentro (lançamento, antes de 2027-01-08)**
 - **Marcic Tech:** empresa de desenvolvimento de aplicativos, sites e plataformas e de consultoria de migração de sistemas legados, escrita para quem não é de tecnologia. Página inicial com serviços, produtos, "quem somos" curto e contato.
 - **Marcic Games:** site do estúdio com a página do PicoOrb, selos das lojas, estrutura para novos jogos e contato.
-- **Idiomas:** pt-BR (principal), inglês e espanhol, com seletor sempre visível e sugestão automática.
+- **Idiomas:** pt-BR (principal), inglês e espanhol, com seletor sempre visível; não há sugestão automática nem aviso flutuante (rev. 4).
 - **Identidade visual** das duas marcas (símbolo + nome), conforme o [brief](../design/brand-brief.md).
 - **Migração do conteúdo do PicoOrb** (página do jogo, política de privacidade e suporte) para `games.marcic.tech`, e **compatibilidade das URLs antigas** de `marcic.tech`, que o app já distribuído continua abrindo. Correção do controlador de dados na política.
 - **Nada do jogo fica em `marcic.tech`**, exceto essas URLs de compatibilidade (decisão do proprietário, 2026-12-16).
@@ -43,7 +43,7 @@ Prioridade MoSCoW: **M**ust (obrigatório para 8/1), **S**hould (desejável, ent
 | FR-002 | Todo conteúdo existe em **pt-BR, inglês e espanhol** (decisão do proprietário, 2026-12-16). Conteúdo sem tradução aprovada não é publicado em outro idioma (cai no pt-BR). | M | Descoberta §6 |
 | FR-003 | Cada idioma de uma página tem endereço próprio e compartilhável, **exceto** as páginas legais do PicoOrb, que mantêm a URL única com âncoras `#pt`, `#en` e `#es`. | M | Restrição do app |
 | FR-004 | Um **seletor de idioma** aparece em todas as páginas, mostra o idioma atual, funciona por teclado e leva à mesma página no idioma escolhido. | M | Usuário (seletor) |
-| FR-005 | **Sugestão automática de idioma** no primeiro acesso pelo idioma do navegador (en ou es), sem bloquear o conteúdo, sem redirecionamento em loop; a escolha explícita do visitante prevalece e é lembrada, sem rastreamento. | S | Usuário (mecanismo automático) |
+| FR-005 | **Sem sugestão automática de idioma (rev. 4).** O site não mostra aviso, faixa nem redirecionamento por idioma do navegador. O idioma é o da URL; o seletor pt, en e es fica sempre visível no cabeçalho, e o conteúdo e o `hreflang` funcionam sem JavaScript. Substitui a sugestão da rev. 3. | S | Proprietário (rev. 4) |
 | FR-006 | Cada página declara seu idioma e aponta suas versões alternativas (`hreflang`) para os mecanismos de busca. | M | SEO |
 | FR-007 | Todas as páginas têm cabeçalho (símbolo + nome da marca, navegação, seletor de idioma) e rodapé consistentes entre si. | M | Auditoria #7 |
 | FR-008 | O rodapé mostra a linha legal: Tech "© ano Marcic Tech"; Games "© ano Marcic Games, um estúdio da Marcic Tech". | M | Decisão do usuário |
@@ -121,7 +121,7 @@ Todos os idiomas são obrigatórios para o lançamento. Isso é o maior risco de
 | NFR-003 | Acessibilidade | Nenhuma animação roda com `prefers-reduced-motion`; nada pisca mais de 3 vezes por segundo; informação nunca é transmitida só por cor. Movimento que começa sozinho e dura mais de 5 s tem um controle visível, operável por teclado, para pausá-lo (WCAG 2.2.2); o movimento nunca é necessário para entender o conteúdo. *(rev. 3)* |
 | NFR-004 | Desempenho | Em celular médio com 4G lenta (laboratório): LCP ≤ 2,5 s, CLS ≤ 0,1, INP ≤ 200 ms e pontuação Lighthouse de desempenho ≥ 90 em toda página. |
 | NFR-005 | Desempenho | Primeiro carregamento ≤ 600 KB transferidos (HTML+CSS+JS ≤ 100 KB comprimidos); nenhuma imagem > 200 KB; todas com largura e altura declaradas e tamanhos responsivos. Imagens fora da primeira tela usam carregamento sob demanda; os personagens da primeira tela da página inicial da Games somam ≤ 150 KB. *(rev. 3)* |
-| NFR-006 | Robustez | Conteúdo e navegação funcionam sem JavaScript; se houver JS, ≤ 20 KB comprimidos e só para melhorias (por exemplo, sugestão de idioma). |
+| NFR-006 | Robustez | Conteúdo e navegação funcionam sem JavaScript; se houver JS, ≤ 20 KB comprimidos e só para melhorias (por exemplo, a pausa de animações). |
 | NFR-007 | Privacidade | No primeiro carregamento, 0 cookies e 0 requisições a domínios de terceiros (só domínios controlados pelo proprietário); fontes e imagens servidas pelo próprio site ou por um domínio sob controle dele. |
 | NFR-008 | Segurança | Acesso só por HTTPS (HTTP redireciona), sem conteúdo misto; links externos com `rel="noopener"`; nenhum segredo no repositório; nenhuma coleta de dados do visitante. |
 | NFR-009 | Continuidade | As URLs antigas (FR-060 a FR-062) e as canônicas (FR-047) respondem; o visitante chega ao conteúdo equivalente em ≤ 2 s e com no máximo 1 salto, preservando a âncora de idioma quando há JavaScript; verificação automática a cada publicação e uma vez por semana; uma falha bloqueia a publicação. |
@@ -209,8 +209,8 @@ Não há contas, sessões nem dados por tenant. A "autorização" real é o cont
 | AC-003 | FR-002 | Dado um texto sem tradução em es / Quando abro a página em es / Então vejo o texto em pt-BR e a página declara `lang="pt-BR"` naquele trecho. |
 | AC-004 | FR-003 | Dado que abro uma página da Tech em en / Quando copio o endereço / Então o endereço abre sempre em inglês. |
 | AC-005 | FR-004 | Dado qualquer página / Quando navego só por teclado até o seletor e escolho "English" / Então chego à mesma página em inglês e o seletor mostra "English" como atual. |
-| AC-006 | FR-005 | Dado um navegador configurado em espanhol e primeira visita / Quando abro a página inicial / Então recebo a versão ou a sugestão em espanhol sem bloqueio de conteúdo. |
-| AC-007 | FR-005 | Dado que escolhi explicitamente português / Quando volto depois / Então o site respeita a escolha e não me redireciona de novo. |
+| AC-006 | FR-005 | Dado um navegador configurado em espanhol e primeira visita / Quando abro a página inicial / Então recebo a versão em português da URL, sem aviso nem redirecionamento, e o seletor de idioma está visível e leva a es. |
+| AC-007 | FR-005 | Dado qualquer visita / Quando a página carrega / Então não há aviso flutuante de idioma e o site não grava nada de idioma no navegador (nem cookie nem `localStorage`). |
 | AC-008 | FR-005 | Dado um robô de busca sem idioma de navegador / Quando indexa a página / Então recebe o conteúdo sem redirecionamento obrigatório. |
 | AC-009 | FR-006, FR-013, NFR-014 | Dado qualquer página / Quando inspeciono o código / Então há `lang`, `hreflang` das alternativas, título, descrição e canônico próprios. |
 | AC-010 | FR-007 | Dado as páginas dos dois sites / Quando comparo cabeçalho e rodapé / Então a estrutura é a mesma, mudando só a marca. |

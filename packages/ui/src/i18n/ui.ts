@@ -14,9 +14,11 @@ export interface UiDict {
   footerSocial: string;
   notFoundTitle: string;
   backHome: string;
-  suggestRegionLabel: string;
-  suggestPrompt: string;
-  suggestDismiss: string;
+  motionPause: string;
+  motionResume: string;
+  orbLabel: string;
+  orbHint: string;
+  orbHitsLabel: string;
 }
 
 export const ui: Record<Lang, UiDict> = {
@@ -32,9 +34,11 @@ export const ui: Record<Lang, UiDict> = {
     footerSocial: "Redes sociais",
     notFoundTitle: "Página não encontrada",
     backHome: "Voltar para a página inicial",
-    suggestRegionLabel: "Sugestão de idioma",
-    suggestPrompt: "Quer ver esta página em português?",
-    suggestDismiss: "Não, obrigado",
+    motionPause: "Pausar animações",
+    motionResume: "Retomar animações",
+    orbLabel: "Orbe do PicoOrb: ative para acelerar",
+    orbHint: "Toque no orbe para acelerar",
+    orbHitsLabel: "Devoluções",
   },
   en: {
     skipToContent: "Skip to content",
@@ -48,9 +52,11 @@ export const ui: Record<Lang, UiDict> = {
     footerSocial: "Social media",
     notFoundTitle: "Page not found",
     backHome: "Back to the home page",
-    suggestRegionLabel: "Language suggestion",
-    suggestPrompt: "Read this page in English?",
-    suggestDismiss: "No, thanks",
+    motionPause: "Pause animations",
+    motionResume: "Resume animations",
+    orbLabel: "PicoOrb orb: activate to speed it up",
+    orbHint: "Tap the orb to speed it up",
+    orbHitsLabel: "Returns",
   },
   es: {
     skipToContent: "Saltar al contenido",
@@ -64,8 +70,10 @@ export const ui: Record<Lang, UiDict> = {
     footerSocial: "Redes sociales",
     notFoundTitle: "Página no encontrada",
     backHome: "Volver a la página de inicio",
-    suggestRegionLabel: "Sugerencia de idioma",
-    suggestPrompt: "¿Quieres ver esta página en español?",
-    suggestDismiss: "No, gracias",
+    motionPause: "Pausar animaciones",
+    motionResume: "Reanudar animaciones",
+    orbLabel: "Orbe de PicoOrb: actívalo para acelerar",
+    orbHint: "Toca el orbe para acelerar",
+    orbHitsLabel: "Devoluciones",
   },
 };

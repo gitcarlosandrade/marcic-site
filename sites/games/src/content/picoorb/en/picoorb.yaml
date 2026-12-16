@@ -5,6 +5,10 @@ name: "PicoOrb: Boss Duel Arcade"
 hero:
   title: "PicoOrb"
   lead: "Tap flying orbs to counter 7 bosses. Fast reflex arcade duels at 60 fps!"
+bosses:
+  title: "Seven bosses. One Pico."
+  lead: "Every boss has its own rhythm, orbs and arena. You can take them all on, from Orrix to Golden Dragon."
+  label: "The seven PicoOrb bosses"
 state:
   label: "Coming soon to iOS and Android"
   text: "PicoOrb is free to play and supported by ads. There are no real-money purchases."

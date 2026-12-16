@@ -6,7 +6,7 @@
 export const REQUIRED_COLOR_TOKENS = [
   "bg", "surface", "surface-sunken", "text", "text-muted", "border", "border-strong", "brand",
   "primary", "primary-hover", "on-primary", "accent", "accent-hover", "on-accent",
-  "band", "on-band", "band-accent",
+  "band", "on-band", "on-band-muted", "on-band-subtle", "band-accent",
   "success", "warning", "error", "info", "focus",
 ];
 
@@ -28,6 +28,8 @@ const COMMON_PAIRS = [
   ["on-accent", "accent", 4.5, "texto sobre a cor de apoio"],
   ["on-accent", "accent-hover", 4.5, "texto sobre a cor de apoio em hover"],
   ["on-band", "band", 4.5, "texto sobre a faixa"],
+  ["on-band-muted", "band", 4.5, "texto secundário sobre a faixa"],
+  ["on-band-subtle", "band", 4.5, "rótulo e contorno sobre a faixa"],
   ["band-accent", "band", 4.5, "destaque sobre a faixa"],
   ["border-strong", "bg", 3, "limite de campos e controles sobre o fundo (interface)"],
   ["border-strong", "surface", 3, "limite de campos e controles sobre a superfície (interface)"],

@@ -2,13 +2,13 @@ status: "draft"
 title: "Marcic Tech — apps, websites and systems for your business"
 description: "Marcic Tech builds apps, websites and online systems for businesses, and helps replace old systems with modern ones."
 hero:
-  title: "Technology your business can understand"
-  lead: "Marcic Tech builds apps, websites and online systems for businesses, and helps replace old systems with modern ones."
+  kicker: "Apps · Websites · Online systems"
+  title: "You run the business. *We run the software.*"
+  lead: "We build custom apps, websites and online systems, and replace old systems with modern ones without stopping your operation."
   cta: "Talk to us"
 services:
   title: "What we do"
   intro: "Four kinds of work. For each one, we explain the problem it solves and when it makes sense to call us."
-  cta: "Talk to us"
   problemLabel: "The problem it solves"
   whenLabel: "When it makes sense"
   items:
@@ -33,12 +33,23 @@ services:
       when: "When the system still works but is getting expensive to maintain, slow or hard to adapt. The goal is to replace the old one with a modern one without stopping the business."
       subject: "I would like to talk about replacing an old system"
 products:
-  title: "Products"
-  intro: "Marcic Games is our game studio. Its first game is PicoOrb, a reflex game for mobile."
-  linkLabel: "Meet Marcic Games"
+  intro: "PicoOrb is a mobile game Marcic Tech built from start to finish: the iPhone and Android app, the online accounts, the season ranking and the daily missions, in Portuguese, English and Spanish."
+  linkLabel: "Meet PicoOrb"
+  eyebrow: "Built by us, in the stores"
+  caseTitle: "We don't just talk. *We ship products* from start to finish."
+  facts:
+    - "iPhone and Android"
+    - "Online accounts and ranking"
+    - "3 languages"
+    - "Launching in the stores"
+  alts:
+    - "A PicoOrb duel in progress, with orbs on the screen."
+    - "The list of the season's seven bosses."
+    - "Victory screen with the Golden Dragon defeated."
 about:
   title: "About us"
   text: "Marcic Tech is a Brazilian company, with an active company registration (CNPJ) since 2014."
+  photoPlaceholder: "Founder photo (to be sent)"
 privacy:
   title: "Privacy on this website"
   text: "This website uses no cookies and no analytics tools. We use your email only to reply to the message you send. The website host records visits, such as the network address of visitors, for security and operation."

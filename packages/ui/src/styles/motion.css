@@ -1,0 +1,36 @@
+/* Camada de movimento (design system §10). Só transform, opacity, translate e scale.
+   Regra de ouro: o conteúdo nunca depende do movimento para aparecer.
+   - Os estados "escondido" só existem com JavaScript ligado e sem prefers-reduced-motion; e cada um tem uma
+     animação de segurança que revela tudo depois de 4 s caso o script não rode.
+   - Os laços (respirar, raios) idem, e a classe .motion-paused do botão de pausa os congela (WCAG 2.2.2). */
+
+@keyframes reveal-safety { to { opacity: 1; translate: none; transform: none; } }
+@keyframes bob { to { translate: 0 -0.625rem; } }
+@keyframes rays { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes hit { 0% { scale: 1; } 35% { scale: 1.07 0.93; } 100% { scale: 1; } }
+@keyframes pop { from { opacity: 0; transform: translateY(2.1rem) scale(0.7); } }
+@keyframes wobble { 25% { rotate: -7deg; } 75% { rotate: 7deg; } }
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Entradas (uma vez): blocos que sobem e palavras do título que entram de baixo */
+  [data-reveal]:not(.in) { opacity: 0; translate: 0 2rem; animation: reveal-safety 0s 4s forwards; }
+  [data-reveal] { transition: opacity var(--duration-reveal) var(--ease-standard), translate var(--duration-reveal) var(--ease-standard); }
+  .split:not(.in) .w > span { transform: translateY(110%); animation: reveal-safety 0s 4s forwards; }
+  .split .w > span { transition: transform var(--duration-reveal) var(--ease-standard); transition-delay: calc(var(--i, 0) * 60ms); }
+  [data-reveal-line]:not(.in) .boss-line__item { opacity: 0; animation: reveal-safety 0s 4s forwards; }
+  [data-reveal-line].in .boss-line__item { animation: pop var(--duration-reveal) var(--ease-spring) backwards; animation-delay: calc(var(--k, 0) * 90ms); }
+  .boss-line__item { transition: transform var(--duration-normal) var(--ease-standard); }
+  .boss-line__item:hover { transform: translateY(-0.6rem) scale(1.04); }
+  .boss-line__item:hover img { animation: wobble var(--duration-slow) ease-in-out; }
+
+  /* Laços da cena do hero (pausáveis) */
+  .orb-duel__pico, .orb-duel__boss { animation: bob var(--duration-loop) ease-in-out infinite alternate; transition: transform var(--duration-normal) ease-out; }
+  .orb-duel__boss { --loop-delay: -1.2s; animation-duration: calc(var(--duration-loop) * 1.2); animation-delay: var(--loop-delay); }
+  .orb-duel__pico { transform: translate(calc(var(--mx, 0) * var(--parallax-x) * -1), calc(var(--my, 0) * var(--parallax-y) * -1)); }
+  .orb-duel__boss { transform: translate(calc(var(--mx, 0) * var(--parallax-x)), calc(var(--my, 0) * var(--parallax-y) * -1)); }
+  .orb-duel__pico.is-hit, .orb-duel__boss.is-hit { animation-name: bob, hit; animation-duration: var(--duration-loop), 340ms; animation-iteration-count: infinite, 1; animation-direction: alternate, normal; animation-timing-function: ease-in-out, var(--ease-spring); animation-delay: var(--loop-delay, 0s), 0s; }
+  .stage::before { animation: rays 7s ease-in-out infinite alternate; }
+  .orb-duel__orb { transition: filter var(--duration-normal) var(--ease-standard); }
+
+  .motion-paused .orb-duel__pico, .motion-paused .orb-duel__boss, .motion-paused .stage::before { animation-play-state: paused; }
+}

@@ -1,0 +1,12 @@
+---
+// Três telas do jogo. O progresso `--p` (0 a 1) vem do script, guiado pela rolagem; sem script ou com
+// movimento reduzido valem as posições abertas (`--p` = 1). Só `transform`. `variant="row"` é a fileira da Games.
+interface Shot { src: string; alt: string; width: number; height: number; srcset?: string }
+interface Props { shots: Shot[]; variant?: "fan" | "row"; sizes?: string; lazy?: boolean }
+const { shots, variant = "fan", sizes, lazy = true } = Astro.props;
+---
+<div class={`phone-fan phone-fan--${variant}`} data-phone-fan={variant}>
+  {shots.map((s) => (
+    <img src={s.src} srcset={s.srcset} sizes={s.srcset ? sizes : undefined} alt={s.alt} width={s.width} height={s.height} loading={lazy ? "lazy" : "eager"} decoding="async" />
+  ))}
+</div>

@@ -1,0 +1,10 @@
+---
+// Controle de pausa das animações automáticas (WCAG 2.2.2). Nasce escondido: o script o mostra só quando há
+// movimento (sem `prefers-reduced-motion` e com JavaScript), então nunca aparece um botão que não faz nada.
+import { ui } from "../i18n/ui.ts";
+import type { Lang } from "../i18n/lang.ts";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<button type="button" class="motion-toggle" data-motion-toggle data-label-pause={t.motionPause} data-label-resume={t.motionResume} aria-pressed="false" hidden>{t.motionPause}</button>

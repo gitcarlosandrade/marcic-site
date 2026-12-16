@@ -2,13 +2,13 @@ status: "draft"
 title: "Marcic Tech — aplicativos, sites e sistemas para a sua empresa"
 description: "A Marcic Tech cria aplicativos, sites e sistemas online para empresas e ajuda a trocar sistemas antigos por modernos."
 hero:
-  title: "Tecnologia que a sua empresa entende"
-  lead: "A Marcic Tech cria aplicativos, sites e sistemas online para empresas, e ajuda a trocar sistemas antigos por modernos."
+  kicker: "Aplicativos · Sites · Sistemas online"
+  title: "Você cuida do negócio. *A gente cuida do software.*"
+  lead: "Criamos aplicativos, sites e sistemas online sob medida, e trocamos sistemas antigos por modernos sem parar a sua operação."
   cta: "Fale com a gente"
 services:
   title: "O que fazemos"
   intro: "Quatro tipos de trabalho. Em cada um, explicamos o problema que resolvemos e quando faz sentido nos chamar."
-  cta: "Fale com a gente"
   problemLabel: "O problema que resolve"
   whenLabel: "Quando faz sentido"
   items:
@@ -33,12 +33,23 @@ services:
       when: "Quando o sistema ainda funciona, mas está ficando caro de manter, lento ou difícil de adaptar. O objetivo é trocar o antigo por um moderno sem parar a empresa."
       subject: "Quero conversar sobre trocar um sistema antigo"
 products:
-  title: "Produtos"
-  intro: "A Marcic Games é o nosso estúdio de jogos. O primeiro jogo é o PicoOrb, um jogo de reflexo para celular."
-  linkLabel: "Conhecer a Marcic Games"
+  intro: "O PicoOrb é um jogo para celular que a Marcic Tech criou do começo ao fim: o aplicativo para iPhone e Android, as contas online, o ranking da temporada e as missões diárias, em português, inglês e espanhol."
+  linkLabel: "Conhecer o PicoOrb"
+  eyebrow: "Feito por nós, nas lojas"
+  caseTitle: "Não só falamos. *Entregamos produto* de ponta a ponta."
+  facts:
+    - "iPhone e Android"
+    - "Contas e ranking online"
+    - "3 idiomas"
+    - "Em lançamento nas lojas"
+  alts:
+    - "Duelo do PicoOrb em andamento, com orbes na tela."
+    - "Lista dos sete chefes da temporada."
+    - "Tela de vitória com o Golden Dragon derrotado."
 about:
   title: "Quem somos"
   text: "A Marcic Tech é uma empresa brasileira, com CNPJ ativo desde 2014."
+  photoPlaceholder: "Foto do fundador (a enviar)"
 privacy:
   title: "Privacidade deste site"
   text: "Este site não usa cookies nem ferramentas de análise. Usamos o seu e-mail apenas para responder à mensagem que você enviar. A hospedagem do site registra os acessos, como o endereço de rede de quem visita, por segurança e funcionamento."

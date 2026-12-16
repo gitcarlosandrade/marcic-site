@@ -20,6 +20,8 @@ const config = JSON.parse(readFileSync(join(here, "characters.json"), "utf8"));
 const WIDTHS = [256, 512];
 const MAX_BYTES = 60 * 1024; // meta do R-02; o teto do repositório continua 200 KB (NFR-005)
 
+// Largura e altura declaradas no HTML evitam salto de layout (NFR-004): lidas do arquivo gerado.
+const heightOf = (file) => Number(execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=height", "-of", "csv=p=0", file]).toString().trim());
 const files = [];
 for (const c of config.characters) {
   const input = join(source, c.source);
@@ -31,7 +33,7 @@ for (const c of config.characters) {
     for (;;) {
       execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", input, "-vf", `scale=${width}:-2`, "-c:v", "libwebp", "-quality", String(quality), "-compression_level", "6", target]);
       const bytes = statSync(target).size;
-      if (bytes <= MAX_BYTES) { files.push({ id: c.id, file, width, bytes }); break; }
+      if (bytes <= MAX_BYTES) { files.push({ id: c.id, file, width, height: heightOf(target), bytes }); break; }
       if (quality <= 50) throw new Error(`${file} passou de ${MAX_BYTES / 1024} KB mesmo com qualidade ${quality} (${bytes} bytes)`);
       quality -= 6;
     }
