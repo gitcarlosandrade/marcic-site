@@ -43,6 +43,7 @@ Fonte de verdade (a criar): `packages/ui/src/styles/tokens.css` (estrutura e val
 | `--color-primary` / hover / on | `#15140F` / `#34322B` / `#F3EFE6` | `#FFC72C` / `#FFD557` / `#1A1033` |
 | `--color-accent` / on | `#7FD8CF` (só sobre a faixa) / `#15140F` | `#38D5FF` / `#120A33` |
 | `--color-band` / on / accent | `#15140F` / `#F3EFE6` / `#7FD8CF` | `#1B0F4F` / `#FFFFFF` / `#FFC72C` |
+| `--symbol-ink`, `--symbol-1`, `--symbol-2`, `--symbol-3`, `--symbol-edge` | `#15140F`, `#15140F`, `#0B5F63`, `#F3EFE6`, `#0B5F63` | `#120A33`, `#FFC72C`, `#38D5FF`, `#FF4F9A`, `#B98A00` |
 | `--color-on-band-muted` / `-subtle` | `#CFCABA` / `#9C9784` | `#CFC4FF` / `#BDB1F2` |
 | `--color-success` / `warning` / `error` | `#1E7B3A` / `#8A5A00` / `#B3261E` | `#4ADE80` / `#FFC72C` / `#FF7A7A` (medidas em 4) |
 | `--color-info` | `#0B5F63` | `#38D5FF` |

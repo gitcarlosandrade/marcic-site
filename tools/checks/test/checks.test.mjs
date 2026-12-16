@@ -1,10 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { randomBytes } from "node:crypto";
 import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkContent, unexplainedTerms } from "../src/checks/content.mjs";
 import { auditPage, checkDist } from "../src/checks/dist.mjs";
+import { auditExperience, cssBlocks, firstLoadBytes, jsGzipBytes, motionCssProblems, serviceWordProblems, checkExperience } from "../src/checks/experience.mjs";
 import { checkHeroBudget, checkImageBudget, readHeroManifest } from "../src/checks/assets.mjs";
 import { checkAppAds, checkGamesPublishFiles, checkLegalLock, checkRetiredRoutes, sha256 } from "../src/checks/files.mjs";
 
@@ -220,4 +222,67 @@ test("o manifest real dos personagens existe e cabe no orçamento", () => {
   const real = readHeroManifest(join(import.meta.dirname, "..", "..", "..", "sites", "games", "public"));
   assert.ok(real, "sites/games/public/img/characters/manifest.json deve existir");
   assert.equal(checkHeroBudget(real.manifest, real.sizeOf).status, "ok");
+});
+
+/* ---------- experiência (R-10) ---------- */
+const GOOD_CSS = "@media (scripting: enabled) and (prefers-reduced-motion: no-preference) { [data-reveal]:not(.in) { opacity: 0; animation: safe 0s 4s forwards; } }";
+test("movimento: opacity 0 e animação dentro das media queries passam", () => {
+  assert.deepEqual(motionCssProblems(GOOD_CSS), []);
+  assert.deepEqual(motionCssProblems("@keyframes pop { from { opacity: 0; } } .a { opacity: 0.5; animation: none; }"), []);
+});
+test("falha de propósito: opacity 0 fora de scripting: enabled (esconde sem JS)", () => {
+  const p = motionCssProblems(".x { opacity: 0; }");
+  assert.equal(p.length, 1);
+  assert.match(p[0], /sem JavaScript o conteúdo sumiria/);
+});
+test("falha de propósito: animação fora de no-preference (ignora reduce)", () => {
+  const p = motionCssProblems("@media (scripting: enabled) { .x { animation: bob 2s infinite; } }");
+  assert.match(p.join(), /prefers-reduced-motion: no-preference/);
+});
+test("o analisador de CSS mantém o contexto aninhado e entende CSS minificado", () => {
+  const b = cssBlocks("@media (a){.x{opacity:0}}");
+  assert.deepEqual(b, [{ context: ["@media (a)", ".x"], decls: "opacity:0" }]);
+  assert.deepEqual(motionCssProblems("@media (scripting:enabled) and (prefers-reduced-motion:no-preference){.x{opacity:0;animation:a 1s}}"), []);
+});
+const toggle = '<button data-motion-toggle hidden type="button">Pausar</button>';
+const duel = '<div data-orb-duel><img src="/a.webp" fetchpriority="high"/>' + toggle + "</div>";
+test("página com duelo, botão de pausa oculto e imagens lazy passa", () => {
+  assert.deepEqual(auditExperience("index.html", duel + '<img src="/b.webp" loading="lazy">'), []);
+});
+test("falha de propósito: duelo sem botão de pausa", () => {
+  assert.match(auditExperience("index.html", '<div data-orb-duel></div>').join(), /sem o botão de pausa/);
+});
+test("falha de propósito: botão de pausa visível sem JavaScript", () => {
+  assert.match(auditExperience("index.html", duel.replace(" hidden", "")).join(), /nascer `hidden`/);
+});
+test("falha de propósito: imagem fora da primeira tela sem lazy", () => {
+  assert.match(auditExperience("index.html", duel + '<img src="/b.webp">').join(), /sem loading="lazy": \/b\.webp/);
+});
+test("primeiro carregamento soma HTML, CSS, JS e só as imagens não lazy", () => {
+  const html = '<link rel="stylesheet" href="/a.css"><script src="/a.js"></script><img src="/x.webp"><img src="/y.webp" loading="lazy"><link rel="stylesheet" href="https://f.example/x.css">';
+  const sizes = { "a.css": 1000, "a.js": 500, "x.webp": 2000, "y.webp": 99999 };
+  assert.equal(firstLoadBytes("index.html", html, (f) => sizes[f]), Buffer.byteLength(html) + 3500);
+});
+test("JavaScript é medido em gzip e só conta arquivos .js", () => {
+  const big = randomBytes(30000); // incompressível: o gzip fica perto do tamanho original
+  assert.ok(jsGzipBytes(["a.js", "b.css"], () => big) > 20 * 1024);
+  assert.ok(jsGzipBytes(["a.js"], () => Buffer.from("x".repeat(5000))) < 200);
+  assert.equal(jsGzipBytes(["b.css"], () => big), 0);
+});
+test("checkExperience: dist com pausa, lazy e CSS corretos passa; JS gigante e CSS que esconde reprovam", () => {
+  const dir = tmp();
+  put(dir, "index.html", `<html><link rel="stylesheet" href="/s.css">${duel}</html>`);
+  put(dir, "s.css", GOOD_CSS);
+  assert.equal(checkExperience("x", dir).status, "ok");
+  put(dir, "s.css", ".h { opacity: 0 }");
+  assert.equal(checkExperience("x", dir).status, "fail");
+  put(dir, "s.css", GOOD_CSS);
+  put(dir, "big.js", randomBytes(30000));
+  assert.match(checkExperience("x", dir).problems.join(), /KB comprimidos/);
+  rmSync(dir, { recursive: true });
+});
+test("serviços: até 60 palavras passam; 61 falha", () => {
+  const svc = (n) => ({ services: { items: [{ name: "S", problem: "a ".repeat(n - 1).trim(), when: "b" }] } });
+  assert.deepEqual(serviceWordProblems({ "pt-BR": { "home.yaml": svc(60) } }), []);
+  assert.match(serviceWordProblems({ en: { "home.yaml": svc(61) } }).join(), /en\/home.yaml: serviço "S" com 61 palavras/);
 });

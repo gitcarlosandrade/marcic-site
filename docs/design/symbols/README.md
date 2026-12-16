@@ -1,20 +1,22 @@
-# Propostas de símbolo (T-40) — escolha até 2026-12-24 (T-41)
+# Propostas de símbolo (R-08, refeitas para a direção visual rev. 2) — escolha até 2026-12-24
 
-Duas propostas por marca. Hoje o site usa a variante **A** das duas, só para você ver aplicada. Trocar é uma linha (`symbol` em `sites/<marca>/src/site.ts`) e `node tools/brand/build.mjs` regera os arquivos.
-Os desenhos nascem de `packages/ui/src/brand/symbols.mjs`; nada aqui é definitivo.
+Duas propostas por marca, desenhadas para as paletas novas (Tech sem laranja; Games em amarelo, ciano e rosa). Hoje o site usa a variante **A** das duas, só para você ver aplicada (**provisório; a escolha é sua**). Trocar é uma linha (`symbol` em `sites/<marca>/src/site.ts`) e `node tools/brand/build.mjs` regera o favicon e estes arquivos.
+Os desenhos nascem de `packages/ui/src/brand/symbols.mjs`; as cores vêm dos tokens `--symbol-*` de cada tema. Nada aqui é definitivo.
 
-## Marcic Tech — humana e acolhedora
+![Comparativo: 96, 32 e 16 px e junto do nome](comparativo.png)
 
-| A — Arcos | B — Acolhida |
+## Marcic Tech — editorial e acolhedora
+
+| A — Arcos | B — Selo |
 |---|---|
 | ![Tech A](tech-a.svg) | ![Tech B](tech-b.svg) |
-| Um "m" feito de dois arcos, como duas pessoas lado a lado, com um ponto de calor laranja. | Uma pessoa de frente (cabeça e ombros), com um ponto de calor no peito. |
+| Um "m" de dois arcos, como duas pessoas lado a lado, em tinta, com um ponto verde-petróleo. Combina com o título em serifa. | O mesmo "m", em papel, sobre um selo verde-petróleo. Mais forte em tamanho pequeno e como ícone de app. |
 
-## Marcic Games — forma própria do estúdio (separada do PicoOrb)
+## Marcic Games — peça do estúdio (separada do PicoOrb)
 
 | A — Bloco | B — Peças |
 |---|---|
 | ![Games A](games-a.svg) | ![Games B](games-b.svg) |
-| Peça de jogo com contorno e sombra dura, com um "M" em zigue-zague. | Círculo, quadrado e uma bolinha, como peças soltas sobre a mesa. |
+| Peça amarela com a sombra dura do botão do jogo e um "M" em zigue-zague, com uma bolinha ciano. Lê bem até em 16 px. | Círculo rosa, quadrado ciano e uma bolinha amarela, como peças soltas. Mais leve e brincalhona, porém perde a leitura em 16 px (favicon). |
 
-Observação honesta: são propostas de um não-ilustrador, feitas em SVG simples. Para um logotipo final (T-42), vale você dizer o que gostou ou não em cada uma; refino a partir daí.
+Recomendação: **Tech B** (o selo se sustenta no favicon) ou **A** se preferir o traço editorial; **Games A**. Observação honesta: são propostas de um não-ilustrador, em SVG simples. Para um logotipo final, diga o que gostou ou não e eu refino.

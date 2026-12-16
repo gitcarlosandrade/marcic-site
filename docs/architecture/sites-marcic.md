@@ -171,8 +171,9 @@ Nenhum SDK nem API em tempo de execução: não há adaptadores de código. A "t
 |---|---|---|
 | Tipos e esquemas (build) | Paridade de idiomas, conteúdo, configuração | AC-001, AC-002, AC-005 a AC-009 |
 | Unidade (poucos) | Funções do mapa de redirecionamento e do cálculo de contraste | AC-010, AC-035, AC-045 |
+| Verificações sobre `dist` (R-10, `checks/experience.mjs`) | Botão de pausa presente e oculto sem JS, `opacity: 0` só com `scripting: enabled`, animação só com `no-preference` (sem JS e com `reduce` a página aparece completa e parada), JS ≤ 20 KB gz, primeiro carregamento ≤ 600 KB, imagens fora da primeira tela em `lazy`, até 60 palavras por serviço | AC-048, AC-060, NFR-003, NFR-005, NFR-006 |
 | Verificações sobre `dist` | HTML válido, links, URLs antigas, `app-ads.txt`, textos legais, tamanhos de imagem, termos de controle | AC-021, AC-036 a AC-041, AC-054 |
-| Navegador (automático) | axe nos modelos; ausência de requisições a terceiros e de cookies; sem JS | AC-017, AC-047, AC-049 |
+| Navegador (automático, fora do repositório por ora: Chrome headless e `axe-core` em `/visual-qa`) | axe nos modelos; ausência de requisições a terceiros e de cookies; sem JS | AC-017, AC-047, AC-049 |
 | Desempenho | Lighthouse (móvel) por modelo | AC-048 |
 | Manual com evidência | Teclado, zoom 200 %, leitura por pessoa não técnica, ensaio de reversão, `/visual-qa` | AC-022, AC-046 a AC-051, AC-058 |
 | Pós-publicação | Fumaça nos domínios reais | AC-035 a AC-039, AC-055 |

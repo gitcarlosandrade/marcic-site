@@ -53,6 +53,12 @@
   --color-accent: #7fd8cf;
   --color-accent-hover: #a0e6de;
   --color-on-accent: #15140f;
+  /* Símbolo da marca (R-08) */
+  --symbol-ink: #15140f;
+  --symbol-1: #15140f;
+  --symbol-2: #0b5f63;
+  --symbol-3: #f3efe6;
+  --symbol-edge: #0b5f63;
   --color-band: #15140f;
   --color-on-band: #f3efe6;
   --color-band-accent: #7fd8cf;

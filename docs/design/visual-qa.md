@@ -77,3 +77,83 @@ Cálculo: 0,15·4 + 0,15·3 + 0,10·4 + 0,20·3 + 0,10·3 + 0,10·4 + 0,10·3 + 
 - Favicons (são data URIs, não aparecem no painel); site publicado em `marcic.tech` (só o código local foi avaliado).
 - Conteúdo jurídico da política.
 - Ao exercitar o teclado, uma tecla Enter caiu num link `mailto:` do suporte; não enviou nada.
+
+
+---
+
+# Relatório 2 — nova identidade (R-11), 2026-12-16
+
+## 1. Escopo e ferramentas
+- **Rotas:** Tech `/`, `/en/`, `/es/`, `/404.html`; Games `/`, `/en/`, `/es/`, `/picoorb/`, `/en/picoorb/`, `/picoorb/privacy/`, `/picoorb/support/`, `/404.html`. Código da `feature/sites-v2` no commit `e66dd5e` mais as correções desta sessão, servido localmente a partir do `dist` (não é o site publicado).
+- **Ferramentas (já no projeto, nada instalado):** Chrome headless por `puppeteer-core`; `axe-core` (regras wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa e best-practice); Lighthouse (`npm run lighthouse`, 3 execuções por página, perfil móvel padrão); `tools/checks`.
+- **Viewports:** 320×700, 360×800, 390×844, 768×1024, 1280×800 e 1920×1080 em **72 combinações** de rota e tamanho (axe em 390 e 1280).
+- **Medido em cada combinação:** estouro horizontal, CLS (após rolar a página inteira), erros de console e de rede, imagens sem `alt` ou quebradas, `<h1>` por página, pulo de nível de título, alvos de toque menores que 24×24 px.
+- **Exercitado à parte:** Tab pelas três páginas (17, 17 e 13 paradas de foco, todas com indicador visível), botão de pausa com Enter (`aria-pressed`, rótulo trocado, `localStorage` só depois do clique, persiste ao recarregar), orbe com Espaço e Enter, texto a 200% a 640 px, sem JavaScript, com `prefers-reduced-motion: reduce`.
+- **Comparação com referências** (capturas novas em Chrome, 1440×900, primeira tela): thoughtbot, Metalab, Supercell, Devolver. As capturas de terceiros não entram no repositório.
+
+## 2. Achados
+| ID | Severidade | Rota / estado | Observação | Evidência | Estado |
+|---|---|---|---|---|---|
+| A1 | **Major** (acessibilidade, AA) | Tech `/`, `/en/`, `/es/` e Games `/`, `/en/`, `/es/` | Botão `btn--accent` (faixa do caso e "Conhecer a Marcic Tech") com texto claro sobre fundo menta/ciano: a regra `.section--band a` vencia `.btn--accent` na cascata. O contraste dos tokens estava certo, o resultado renderizado não. | axe `color-contrast` (serious) em 12 de 12 páginas-viewport; Lighthouse `color-contrast` | **Corrigido** (`a:not(.btn)`); axe 0 violações e Lighthouse a11y 100 depois |
+| A2 | Major (desempenho) | Tech `/` | CLS 0,386 ao carregar: o itálico da Instrument Serif (ênfase do título) não era pré-carregado e a troca de fonte reflua o título. | Observador de `layout-shift` | **Corrigido**; CLS 0 em todas as rotas |
+| A3 | Major (responsivo) | Games `/` 1280 | Fileira de telas estourava a coluna e gerava rolagem horizontal. | `scrollWidth > innerWidth` | **Corrigido**; 0 estouros em 72 combinações |
+| A4 | Nit | Games `/` 1280 | Última palavra do texto de apoio ("devolver.") sozinha na segunda linha. | Captura | **Corrigido** (`text-wrap: pretty`) |
+| D1 | **Major** (identidade, não bloqueia) | Tech `/` 1280 e 1920 | O topo é só texto numa coluna à esquerda; a metade direita fica vazia. Ao lado de thoughtbot (rostos da equipe em cores fortes) e Metalab (imagem de tela cheia), a Tech perde na primeira impressão. A prova humana é o que falta, e depende da foto do fundador (§2A.4). Os celulares do PicoOrb só aparecem na terceira dobra. | Capturas `tech-1280.webp` e referências | Aberto; depende da sua resposta sobre a foto, ou de eu levar uma tela do PicoOrb para o topo (mudança de direção, precisa da sua aprovação) |
+| D2 | Minor | Games e Tech, 404 | Três `<h1>` por página (um por idioma), e nas legais também. Estrutura e `lang` por seção conferidos. | Contagem de títulos | Aceito (mesmo padrão do relatório 1, m4) |
+| D3 | Minor | Games `/` | O espaço entre a fileira dos chefes e o bloco do jogo (~130 px) é maior que os outros. | Captura | Aberto, ajuste fino |
+| D4 | Nit | Cabeçalho | Símbolos ainda provisórios (variante A); a escolha é sua até 12-24. | R-08 | Aguardando você |
+
+Sem defeito crítico de acessibilidade, funcional ou responsivo em aberto.
+
+## 3. Lista de verificação
+| Item | Resultado | Notas |
+|---|---|---|
+| Tipografia | OK | Instrument Serif e DM Sans (Tech), Bricolage e Figtree (Games); títulos com ênfase em itálico ou cor, sem escala gigante. |
+| Espaçamento e alinhamento | OK com D3 | |
+| Cor e tokens | OK | Sem valores fixos nos componentes novos; contraste dos tokens (26 e 29 pares) e axe sobre a página renderizada. |
+| Hierarquia | OK | Games: título, duelo, chefes, jogo. Tech: título, serviços, caso, contato. |
+| Responsivo, sem estouro | OK | 0 estouros de 320 a 1920; texto a 200% sem estouro (Games, 640 px). |
+| Foco e teclado | OK | Ordem lógica (pular conteúdo, marca, navegação, idiomas, conteúdo); todo foco com anel de 2 px ou mais; linha de serviço com anel na linha; botão de pausa e orbe operáveis por teclado. |
+| Sem JavaScript | OK | Nada escondido; botão de pausa não aparece. |
+| Movimento reduzido | OK | 0 animações e nada em `opacity: 0`. |
+| Pausa (WCAG 2.2.2, AC-060) | OK | Visível no topo da Games; persiste depois do clique. |
+| Alvos de toque | OK | Nenhum alvo interativo abaixo de 24×24 px nas 72 combinações (WCAG 2.5.8). |
+| Imagens | OK | 0 sem `alt`, 0 quebradas; abaixo da primeira tela em `lazy` (agora verificado em `tools/checks`). |
+| Desempenho | OK | Lighthouse: desempenho 99 a 100, acessibilidade 100, boas práticas 100, LCP 1,7 a 2,0 s (perfil móvel com limitação), CLS até 0,001, TBT 0. JavaScript 1,7 KB comprimido; maior primeiro carregamento 167 KB. |
+
+## 4. Comparação com as referências (primeira tela, 1440×900)
+| Referência | O que faz bem | Onde a Marcic está |
+|---|---|---|
+| thoughtbot | Rostos da equipe em recortes coloridos: prova humana e identidade imediata; botão vermelho forte; fonte mono nos rótulos. | **Atrás** na primeira impressão da Tech (D1). **À frente** em leveza e clareza dos serviços (linhas de problema e quando faz sentido, em linguagem simples). |
+| Metalab | Imagem 3D de tela cheia, ousadia visual, muito movimento. | Escolha oposta e deliberada: leve e legível para público não técnico. Menos "uau", mais clareza. |
+| Supercell | Arte dos personagens como herói, nome grande. Mostra faixa de cookies cobrindo o herói. | A Games tem personagens e ainda um brinquedo (o orbe), **sem faixa de cookies**. Em personagens e interação está à altura. |
+| Devolver | Arte-chave de jogo, tipografia pesada, carrossel e faixa de cookies. | A Games é mais limpa e sem carrossel; tem menos catálogo (um jogo). |
+
+## 5. Notas
+| Categoria | Peso | Nota | Justificativa |
+|---|---:|---|---|
+| Identidade visual | 15% | 4 | Games forte e própria (4,5); Tech editorial coerente, mas o topo é só texto (3,5), e os símbolos são provisórios. |
+| Layout e composição | 15% | 4 | Ritmo claro nas duas; D1 e D3 pesam. |
+| Tipografia | 10% | 4,5 | Pares com personalidade, leitura confortável de 320 a 1920, sem pulo de título. |
+| UX e usabilidade | 20% | 4 | Caminhos curtos, contato por e-mail visível, sem faixa de cookies, pausa e teclado funcionando; falta a prova humana na Tech. |
+| Consistência de componentes | 10% | 4 | Mesmos botões, linhas e faixas nas duas marcas, em temas próprios; A1 corrigido. |
+| Responsivo | 10% | 4,5 | 72 combinações sem estouro nem salto de layout. |
+| Acessibilidade | 10% | 4 | axe 0, Lighthouse 100, teclado e foco verificados; **sem leitor de tela nem aparelho real**, por isso não sobe. |
+| Interação e movimento | 5% | 4,5 | Pausa, persistência, reduce, sem JS e orbe por teclado exercitados; hover e `:active` só nas linhas de serviço. |
+| Desempenho | 5% | 5 | Lighthouse 99 a 100, CLS 0, JavaScript 1,7 KB. |
+
+**Nota ponderada: 4,18 / 5,0** (parcial: sem leitor de tela, aparelhos reais nem Safari e Firefox). Meta ≥ 4,0.
+Cálculo: 0,15·4 + 0,15·4 + 0,10·4,5 + 0,20·4 + 0,10·4 + 0,10·4,5 + 0,10·4 + 0,05·4,5 + 0,05·5 = 0,60 + 0,60 + 0,45 + 0,80 + 0,40 + 0,45 + 0,40 + 0,225 + 0,25 = 4,175.
+
+## 6. Veredito
+**Aprovado pela verificação técnica e visual, com ressalvas** (4,18; sem defeito crítico em aberto; A1 a A4 corrigidos nesta rodada). O plano exige ainda **a sua avaliação no navegador** antes de qualquer remoção do `noindex`; esta nota não a substitui. D1 é a principal dívida de design e depende de você (foto do fundador) ou de uma mudança de direção que preciso que você aprove.
+
+## 7. Não verificado
+- **Leitor de tela** (VoiceOver, NVDA) e ampliação do sistema operacional; o reflow foi coberto por 320 px e por 200% de texto só na home da Games.
+- **Safari (iOS e macOS) e Firefox**; `@media (scripting: enabled)`, `translate` e `scale` independentes e `text-wrap: pretty` foram conferidos só no Chrome. Em navegador sem esses recursos, o conteúdo aparece parado (degradação segura por desenho), mas não foi visto.
+- **Aparelhos reais:** toque no orbe, ponteiro seguido pelos personagens, `100vh` e desempenho de animação em celular.
+- Inspeção visual das páginas em inglês e espanhol da Games e da Tech além do automatizado (estouro, console, axe); capturas só em português.
+- `:hover` e `:active` fora das linhas de serviço; contraste do texto da faixa escura sobre as telas do PicoOrb (as telas ficam ao lado do texto, não atrás).
+- Qualidade das traduções e dos textos (R-09, aprovação sua).
+- Site publicado; o servidor local não reproduz cabeçalhos do GitHub Pages.
+- Capturas de evidência: [`visual-qa-2026-12-16/`](visual-qa-2026-12-16/) (Tech e Games a 1280, topo da Games, caso da Tech e PicoOrb a 390).

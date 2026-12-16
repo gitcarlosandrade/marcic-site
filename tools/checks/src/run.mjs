@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { checkTheme } from "./contrast.mjs";
 import { checkContent, loadSiteContent } from "./checks/content.mjs";
 import { checkDist } from "./checks/dist.mjs";
+import { checkExperience, serviceWordProblems } from "./checks/experience.mjs";
 import { checkHeroBudget, checkImageBudget, imagesIn, readHeroManifest } from "./checks/assets.mjs";
 import { checkAppAds, checkGamesPublishFiles, checkLegalLock, checkRedirects, readReleaseMode } from "./checks/files.mjs";
 import { ok, fail } from "./result.mjs";
@@ -22,9 +23,13 @@ for (const site of Object.keys(sites)) {
   const css = readFileSync(join(root, "sites", site, "src", "styles", "theme.css"), "utf8");
   const t = checkTheme(css, site);
   results.push(t.ok ? ok(`contraste (${site})`, [`${t.results.length} pares`]) : fail(`contraste (${site})`, [...t.missing.map((m) => `falta token ${m}`), ...t.failures.map((f) => `${f.fg}/${f.bg} ${f.ratio.toFixed(2)}:1 < ${f.min}`)]));
-  results.push(checkContent(site, loadSiteContent(join(root, "sites", site, "src", "content")), { publish, allowDrafts: release.evaluation }));
+  const siteContent = loadSiteContent(join(root, "sites", site, "src", "content"));
+  const wordProblems = serviceWordProblems(siteContent);
+  results.push(wordProblems.length ? fail(`textos dos serviços (${site})`, wordProblems) : ok(`textos dos serviços (${site})`, ["até 60 palavras por serviço"]));
+  results.push(checkContent(site, siteContent, { publish, allowDrafts: release.evaluation }));
   results.push(checkDist(site, dist(site), sites[site], { noindex: release.evaluation }));
   results.push(checkImageBudget(site, imagesIn(dist(site))));
+  results.push(checkExperience(site, dist(site)));
 }
 const hero = readHeroManifest(dist("games"));
 results.push(hero ? checkHeroBudget(hero.manifest, hero.sizeOf) : fail("personagens do topo (games)", ["img/characters/manifest.json ausente (rode tools/media/characters.mjs)"]));

@@ -1,59 +1,61 @@
-// Símbolos das duas marcas (T-40): duas propostas por marca, escolha do proprietário até 2026-12-24.
-// Cada símbolo é uma função das cores: no site recebe `var(--token)`; nos arquivos soltos, hexadecimais.
-// Área do desenho: 48 x 48. Tech = forma humana e acolhedora; Games = forma própria do estúdio.
+// Símbolos das duas marcas (R-08, refeitos para a direção visual rev. 2): duas propostas por marca,
+// escolha do proprietário até 2026-12-24. Cada símbolo é uma função das cores: no site recebe
+// `var(--symbol-*)` (definidos no tema de cada marca); nos arquivos soltos, hexadecimais.
+// Área do desenho: 48 x 48. Tech = editorial e acolhedora, sem laranja; Games = peça de jogo, em amarelo, ciano e rosa.
 
-/** @typedef {{ ink: string, primary: string, accent: string, secondary: string }} Colors */
+/** @typedef {{ ink: string, one: string, two: string, three: string, edge: string }} Colors */
 
 export const SYMBOLS = {
   tech: {
-    // A "arcos": um "m" feito de dois arcos, como duas pessoas lado a lado, com um ponto de calor.
+    // A "arcos": um "m" feito de dois arcos, como duas pessoas lado a lado, com um ponto verde-petróleo.
     a: {
       name: "Arcos",
       body: (c) =>
-        `<path d="M9 39V25a7.5 7.5 0 0 1 15 0v14M24 25a7.5 7.5 0 0 1 15 0v14" fill="none" stroke="${c.primary}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>` +
-        `<circle cx="37" cy="10" r="4" fill="${c.accent}"/>`,
+        `<path d="M9 39V25a7.5 7.5 0 0 1 15 0v14M24 25a7.5 7.5 0 0 1 15 0v14" fill="none" stroke="${c.one}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<circle cx="37" cy="10" r="4" fill="${c.two}"/>`,
     },
-    // B "acolhida": uma pessoa de frente, cabeça e ombros, com um ponto de calor no peito.
+    // B "selo": o mesmo "m" de dois arcos, em papel, sobre um selo verde-petróleo de cantos arredondados.
     b: {
-      name: "Acolhida",
+      name: "Selo",
       body: (c) =>
-        `<circle cx="24" cy="13" r="7" fill="${c.primary}"/>` +
-        `<path d="M8 41c0-9 7-15 16-15s16 6 16 15z" fill="${c.primary}"/>` +
-        `<circle cx="24" cy="34" r="3.2" fill="${c.accent}"/>`,
+        `<rect x="4" y="4" width="40" height="40" rx="11" fill="${c.two}"/>` +
+        `<path d="M13 35V25a6 6 0 0 1 12 0v10M25 25a6 6 0 0 1 12 0v10" fill="none" stroke="${c.three}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>`,
     },
   },
   games: {
-    // A "bloco": peça de jogo com contorno e sombra dura, com um "M" em zigue-zague.
+    // A "bloco": peça amarela com a sombra dura do botão do jogo e um "M" em zigue-zague.
     a: {
       name: "Bloco",
       body: (c) =>
-        `<rect x="9" y="9" width="34" height="34" rx="9" fill="${c.ink}"/>` +
-        `<rect x="5" y="5" width="34" height="34" rx="9" fill="${c.primary}" stroke="${c.ink}" stroke-width="2.5"/>` +
-        `<path d="M12.5 30V15.5l7.5 9 7.5-9V30" fill="none" stroke="${c.accent}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+        `<rect x="6" y="10" width="36" height="34" rx="9" fill="${c.edge}"/>` +
+        `<rect x="6" y="5" width="36" height="34" rx="9" fill="${c.one}"/>` +
+        `<path d="M14 31V16l10 9 10-9v15" fill="none" stroke="${c.ink}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<circle cx="40" cy="8" r="5" fill="${c.two}"/>`,
     },
-    // B "peças": círculo, quadrado e uma bolinha, como peças soltas sobre a mesa.
+    // B "peças": círculo rosa, quadrado ciano e uma bolinha amarela, como peças soltas sobre a mesa.
     b: {
       name: "Peças",
       body: (c) =>
-        `<rect x="21" y="21" width="22" height="22" rx="5" fill="${c.secondary}" stroke="${c.ink}" stroke-width="2.5"/>` +
-        `<circle cx="18" cy="19" r="12" fill="${c.primary}" stroke="${c.ink}" stroke-width="2.5"/>` +
-        `<circle cx="37" cy="10" r="5" fill="${c.accent}" stroke="${c.ink}" stroke-width="2.5"/>`,
+        `<rect x="19" y="19" width="24" height="24" rx="6" fill="${c.two}" stroke="${c.ink}" stroke-width="2.5"/>` +
+        `<circle cx="18" cy="19" r="13" fill="${c.three}" stroke="${c.ink}" stroke-width="2.5"/>` +
+        `<circle cx="38" cy="9" r="5.5" fill="${c.one}" stroke="${c.ink}" stroke-width="2.5"/>`,
     },
   },
 };
 
 /** Cores do site (tokens CSS), para o símbolo embutido na página. */
 export const CSS_COLORS = {
-  ink: "var(--color-text)",
-  primary: "var(--color-primary)",
-  accent: "var(--color-accent)",
-  secondary: "var(--color-secondary)",
+  ink: "var(--symbol-ink)",
+  one: "var(--symbol-1)",
+  two: "var(--symbol-2)",
+  three: "var(--symbol-3)",
+  edge: "var(--symbol-edge)",
 };
 
-/** Cores literais de cada marca, para os arquivos soltos (favicon, logotipo). */
+/** Cores literais de cada marca (as mesmas dos temas), para os arquivos soltos (favicon, logotipo). */
 export const FILE_COLORS = {
-  tech: { ink: "#1c1b1a", primary: "#0b6e75", accent: "#f26b1d", secondary: "#7fe0d0" },
-  games: { ink: "#1b1533", primary: "#c8174f", accent: "#ffc72c", secondary: "#2442d6" },
+  tech: { ink: "#15140f", one: "#15140f", two: "#0b5f63", three: "#f3efe6", edge: "#0b5f63" },
+  games: { ink: "#120a33", one: "#ffc72c", two: "#38d5ff", three: "#ff4f9a", edge: "#b98a00" },
 };
 
 export function symbolSvg(brand, variant, colors, { size, title } = {}) {

@@ -39,6 +39,12 @@
   --color-border: #4b36a8;
   --color-border-strong: #6c58c8;
   --color-brand: #ff4f9a;
+  /* Símbolo da marca (R-08) */
+  --symbol-ink: #120a33;
+  --symbol-1: #ffc72c;
+  --symbol-2: #38d5ff;
+  --symbol-3: #ff4f9a;
+  --symbol-edge: #b98a00;
   --color-primary: #ffc72c;
   --color-primary-hover: #ffd557;
   --color-on-primary: #1a1033;
