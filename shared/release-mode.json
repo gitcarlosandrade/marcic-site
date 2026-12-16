@@ -1,6 +1,6 @@
 {
   "mode": "evaluation",
   "until": "2027-01-03",
-  "note": "Publicação para avaliação do proprietário (pedido de 2026-12-16): textos em rascunho podem ir ao ar, mas todas as páginas saem com noindex, e o modo expira sozinho em `until`. `techSource` diz o que marcic.tech serve: \"legacy\" (o site atual, sem mudança) até o proprietário aprovar o novo texto da Tech; depois \"site\".",
-  "techSource": "legacy"
+  "note": "Publicação para avaliação do proprietário (pedido de 2026-12-16): textos em rascunho podem ir ao ar, mas todas as páginas saem com noindex, e o modo expira sozinho em `until`. `techSource` diz o que marcic.tech serve: \"legacy\" (o site atual) ou \"site\" (o novo Tech, com /picoorb/* ainda servido como estava). Em 2026-12-16 o proprietário mandou trocar para \"site\" (avaliação, noindex).",
+  "techSource": "site"
 }
