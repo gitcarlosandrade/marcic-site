@@ -1,18 +1,27 @@
-# Direção visual: Marcic Tech e Marcic Games
+# Direção visual: Marcic Tech e Marcic Games (revisão 2)
 
-- Status: **Aprovada pelo usuário em 2026-12-16** (item separado do portão da arquitetura)
+- Status: **revisão 2 aguardando aprovação do usuário.** A direção foi **escolhida pelo usuário em 2026-12-16** depois de navegar nos protótipos (Tech A e Games A); este documento ainda não foi aprovado. A revisão 1 (aprovada em 2026-12-16, "calor editorial" e "bloco divertido") foi rejeitada pelo usuário depois de ver o site publicado em avaliação: "não passa confiabilidade nem presença online". Ela continua no histórico do git.
 - Relacionados: [especificação](../requirements/sites-marcic.md) · [UX](ux-specification.md) · [brief de marca](brand-brief.md) · [design system](design-system.md) · [arquitetura](../architecture/sites-marcic.md)
-- Limitações da pesquisa: 4 sites de referência inspecionados ao vivo em 2026-12-16 (registrados no brief, §3); Awwwards, Land-book e similares **não** foram consultados; a página da Supercell estava parcialmente coberta pelo aviso de cookies; a tipografia foi escolhida por metadados e licenças, **sem teste de renderização** (isso é feito no primeiro incremento). Os símbolos ainda não existem (ver §9 e §15).
-- Escopo: identidade das duas marcas (símbolo + nome, cor, tipografia, forma, movimento) e o que o design system implementa. A marca do jogo PicoOrb (orbe neon) fica fora e não muda.
+- Protótipos navegáveis (artefato privado do usuário no claude.ai, "Marcic conceitos de site"): quatro páginas estáticas com texto e arte reais. Não fazem parte do repositório e não foram publicadas nos sites.
+- Escopo: identidade das duas marcas (símbolo, nome, cor, tipografia, forma, movimento) e o que o design system implementa. A marca do jogo PicoOrb não muda.
 
-## 1. Posicionamento do produto
-**Marcic Tech** é a empresa: desenvolve aplicativos, sites e plataformas e ajuda empresas a sair de sistemas antigos. Quem visita costuma **não ser técnico** e precisa sentir "estou em boas mãos". O site precisa ser claro, calmo e humano; a confiança vem de linguagem simples, contato fácil e honestidade (sem casos inventados, sem promessas de prazo).
+## 1. O que mudou em relação à revisão 1, e por quê
+| Tema | Revisão 1 | Revisão 2 | Motivo |
+|---|---|---|---|
+| Tech: estilo | Calor editorial com laranja pontual, serifa Fraunces, listas numeradas | **Editorial leve**: papel claro, tinta quase preta, verde-petróleo só na marca, serifa Instrument Serif, uma faixa escura para a prova | O usuário escolheu o conceito A e gostou da leveza |
+| Tech: prova | Nenhuma | **O PicoOrb como caso real** (aplicativo, contas, ranking, três idiomas), com telas do jogo | Sem prova, qualquer layout parece vazio |
+| Tech: o que foi rejeitado | n/a | Faixa rolante com os serviços ("carrossel") e escala tipográfica enorme dos blocos de cor (conceito B) | O usuário achou "brega" e "pesado, não cabe na tela" |
+| Games: tema | Claro (creme), sem neon | **Escuro, de palco** (roxo profundo, brilho no centro) | O usuário escolheu o conceito A "definitivamente" |
+| Games: relação com o PicoOrb | Identidade do estúdio separada do jogo | **A arte do PicoOrb (Pico e os 7 chefes) é o protagonista da página** | Todos os estúdios de jogos inspecionados lideram com os personagens. O estúdio mantém logo e voz próprios (ver riscos, §13) |
+| Movimento | Nenhum além de estados | **Movimento com propósito** (§11), com pausa e respeito a `prefers-reduced-motion` | O usuário pediu animação e gostou da abertura em leque das telas ao rolar |
+| Tema escuro | Fora do lançamento | **Games é escuro por desenho** (um único tema); a Tech continua só clara | Decorre da escolha do Games A |
 
-**Marcic Games** é o estúdio de jogos da Marcic Tech. Quem visita é jogador (e, ao lado, revisor de loja). O site precisa ser vibrante e divertido, mas também uma casa confiável para a política de privacidade e o suporte do app. O estúdio tem identidade própria, **separada do orbe neon do PicoOrb**.
+## 2. Posicionamento do produto
+**Marcic Tech** é a empresa: aplicativos, sites e sistemas online, e a troca de sistemas antigos por modernos sem parar a operação. Quem visita costuma não ser técnico e precisa sentir "estou em boas mãos". Confiança vem de linguagem simples, um caso real que dá para ver, contato fácil e honestidade (sem clientes, números ou prazos inventados).
 
-Diferenciação: a Marcic Tech não imita a estética "de estúdio de tecnologia" (fundo escuro, jargão, gradientes); fala como uma pessoa. A Marcic Games não imita a estética "gamer neon" nem a infantil.
+**Marcic Games** é o estúdio de jogos da Marcic Tech. Quem visita é jogador (e, ao lado, revisor de loja e usuário que abre política ou suporte de dentro do app). O site precisa ter presença de estúdio de verdade e ser uma casa confiável para a política de privacidade e o suporte.
 
-## 2. Público-alvo
+## 3. Público-alvo
 | Quem | Familiaridade técnica | Contexto e dispositivo |
 |---|---|---|
 | Contratante (Tech) | Baixa a média | Celular e notebook; chega por busca ou indicação; quer entender e escrever em poucos minutos |
@@ -20,108 +29,93 @@ Diferenciação: a Marcic Tech não imita a estética "de estúdio de tecnologia
 | Revisor de loja / AdMob | Média | Desktop; procura política, suporte e `app-ads.txt` |
 | Usuário do app | Baixa | Abre política ou suporte de dentro do app, no celular |
 
-## 3. Personalidade visual
-| Marca | Atributo | É | Não é |
-|---|---|---|---|
-| Tech | Humana | Formas suaves, serifa com calor, espaço para respirar | Corporativa fria, azul de banco |
-| Tech | Acolhedora | Fundo quente, cor aconchegante, frases curtas | Escura de "estúdio", cheia de efeitos |
-| Tech | Segura | Hierarquia clara, contraste alto, poucas cores | Barulhenta, cheia de selos e números inventados |
-| Tech | Com personalidade | Um detalhe laranja pontual, tipografia com caráter | Genérica, igual a qualquer site de agência |
-| Games | Vibrante | Cores chapadas fortes, blocos grandes | Neon com brilho, degradê roxo-azul |
-| Games | Divertida | Bordas grossas, sombra dura que "afunda" ao clicar, títulos pesados | Infantil, mascote forçado |
-| Games | Confiável | Texto legal limpo, mesmo rigor de acessibilidade | Piadas na política de privacidade |
+## 4. Personalidade visual
+| Marca | É | Não é |
+|---|---|---|
+| Tech | Leve, editorial, calma; frases curtas em serifa grande; muito espaço; prova concreta | Pesada, ruidosa, de blocos gritantes, cheia de efeitos, escura "de estúdio" |
+| Games | Palco de jogo: personagens grandes, brilho no centro, cores vivas sobre fundo profundo, algo para tocar | Genérica de "gamer neon" sem personagem; infantil; carregada de texto |
 
-## 4. Referências de design
+## 5. Referências (inspecionadas ao vivo em 2026-12-16)
 | Referência | O que foi analisado | Princípio extraído (nada copiado) |
 |---|---|---|
-| [thoughtbot.com](https://thoughtbot.com) | Título em linguagem clara, formas suaves, botão em cor saturada única | Linguagem simples no topo; formas suaves em volta de pessoas; uma cor de ação |
-| [37signals.com](https://37signals.com) | Voz direta, texto no lugar de decoração, cor chapada | Texto como protagonista; voz com personalidade (sem a radicalidade) |
-| [ustwogames.co.uk](https://ustwogames.co.uk) | Fundo claro, botões em pílula, títulos editoriais grandes, cores vivas pontuais | Fundo claro com cor viva pontual; tipografia de título grande |
-| [supercell.com](https://supercell.com/en/) | Logotipo tipográfico pesado, personagens como protagonistas | Peso tipográfico alto e arredondado; personagens quando existirem |
+| [thoughtbot.com](https://thoughtbot.com) | Título em linguagem clara, pessoa real na primeira tela | Rosto e voz humanos passam confiança; botão de ação único |
+| [metalab.com](https://www.metalab.com) | Serifa grande e fina, muito espaço | Tipografia editorial como autoridade, sem decoração |
+| [ustwo.com](https://ustwo.com) | Tipografia condensada enorme, formas de cor | Presença forte (usada **só como contraponto**: o conceito B foi rejeitado por ser pesado) |
+| [37signals.com](https://37signals.com) | Texto como protagonista, voz direta | Palavras no lugar de decoração |
+| [supercell.com](https://supercell.com/en/), [innersloth.com](https://www.innersloth.com), [devolverdigital.com](https://www.devolverdigital.com) | Personagens e arte do jogo ocupam a página | Quem faz jogos mostra os personagens primeiro |
+| [linear.app](https://linear.app) | Só o estado de carregamento foi visto | **Não** usada como referência |
+Limitações: capturas parciais (a página da Devolver e a da Linear não terminaram de carregar durante a captura; a Supercell tinha aviso de cookies). Awwwards, Land-book e similares não foram consultados. Os sites de referência foram abertos por mim e analisados em captura de tela; não foram feitos testes de desempenho neles.
 
-## 5. Direção visual proposta
-**Uma família de código, duas identidades.** Os dois sites usam os mesmos nomes de tokens, os mesmos componentes e as mesmas regras de acessibilidade, com valores visuais próprios. Fala-se do mesmo jeito: frases curtas, tom de conversa, sem jargão.
+## 6. Direção: Marcic Tech, "editorial leve"
+- **Estrutura da home:** cabeçalho simples; título grande em serifa ("Você cuida do negócio. A gente cuida do software." é o texto de **proposta**, ainda não aprovado); subtítulo curto; botão de contato; lista de quatro serviços com linhas finas (sem cartões, sem numeração decorativa além do número real do serviço); faixa escura com o **PicoOrb como caso** (telas reais do jogo, texto sobre o que foi construído); "Quem somos" com a frase sobre a empresa, **foto do fundador (a enviar; espaço reservado)**; contato com o e-mail em corpo grande; rodapé com idiomas.
+- **Cor:** papel `#F3EFE6`, tinta `#15140F`, verde-petróleo `#0B5F63` só para marca e ênfase, faixa escura em tinta com menta `#7FD8CF` para destaques. **Laranja deixa de existir** na Tech. Botão principal em tinta.
+- **Tipografia:** Instrument Serif (peso único 400, normal e itálico; nunca negrito simulado) nos títulos; DM Sans no texto. Teto do título principal como no protótipo; a proporção na tela é confirmada no `/visual-qa`, porque "tudo muito grande" foi o motivo da rejeição do conceito B.
+- **Forma:** cantos de 14 px nos painéis e imagens, pílulas nos botões, bordas finas, sem sombra pesada.
+- **Imagem:** telas reais do PicoOrb (já em derivados leves) e, quando enviada, a foto real do fundador. Nada de banco de imagens.
 
-**Marcic Tech: "calor editorial".** Fundo off-white quente, texto quase preto, **verde-petróleo** como cor da marca e links, **laranja** só em botões de ação e pequenos detalhes. Títulos em serifa suave com personalidade, texto em sans-serif humanista. Formas arredondadas (cantos generosos), uma faixa escura verde-petróleo para dar ritmo e fechar a página, contato sempre visível. Poucas imagens: geometria própria da marca (derivada do símbolo) e, se o proprietário quiser, uma foto real em "Quem somos". Nada de banco de imagens.
+## 7. Direção: Marcic Games, "cenário do jogo"
+- **Estrutura da home:** cabeçalho; selo "Estúdio da Marcic Tech"; título grande ("Jogos rápidos. Fáceis de começar, difíceis de largar." é **proposta**); **Pico e o Golden Dragon trocando um orbe** no topo; botões "Conhecer o PicoOrb" e "Falar com o estúdio"; faixa "Sete chefes. Um Pico." com os sete chefes; bloco do jogo com descrição, três destaques, selos de loja "em breve" (texto, não botão) e três telas; rodapé com e-mail, política e suporte.
+- **Cor:** fundo `#120A33` com brilho `#2A1470` no centro do palco, texto branco, lilás `#CFC4FF` para texto secundário, amarelo `#FFC72C` para o botão principal (texto escuro em cima), ciano `#38D5FF` para o orbe e detalhes, rosa `#FF4F9A` como acento da marca. Tema único escuro.
+- **Tipografia:** Bricolage Grotesque 800 nos títulos, Figtree no texto.
+- **Forma:** pílulas nos botões, botão amarelo com sombra inferior sólida que "afunda" ao pressionar, telas com cantos de 22 px e borda lilás; sem vidro fosco, sem degradê roxo-azul decorativo além do palco (justificado em §14).
+- **Imagem:** a arte dos personagens vem do projeto do jogo, em derivados WebP de até 200 KB cada (ADR-0004); os originais continuam fora do repositório.
 
-**Marcic Games: "bloco divertido".** Fundo creme claro, tinta ultravioleta-escura quase preta, **rosa-framboesa** como cor principal, **amarelo** como cor de destaque (só preenchimento, nunca texto) e **azul** como apoio. Títulos pesados e levemente irreverentes, **bordas de tinta de 2 px e sombra dura deslocada** nos botões e painéis (sombra de 4 px que some ao pressionar), cantos arredondados, composição em blocos de cor chapada. O PicoOrb entra como **produto** (capturas e o orbe dentro do seu painel), não como a identidade do estúdio.
-
-**Alternativas descartadas:** (1) Tech em verde-petróleo escuro dominante (opção C do brief): mais "de estúdio", contrário à ideia de acolhimento; (2) Games em modo escuro neon: fica igual ao PicoOrb e ao gamer genérico, o que o proprietário não quer.
-
-## 6. Estratégia de cor
-**Princípios:** fundo claro nos dois sites no lançamento; uma cor de marca, uma cor de ação/destaque, neutros quentes; **laranja e amarelo nunca em texto sobre fundo claro** (contraste 2,87:1 e 1,49:1); estados nunca apenas por cor.
-
-**Tema claro/escuro:** **só claro no lançamento** (FR-016 é "Could"). O escuro dobraria a verificação de contraste e o `/visual-qa` em três semanas, e não é pedido pelo público. A estrutura de tokens permite acrescentar depois. Isto reverte o comportamento do site atual (que seguia o sistema); registrado como decisão a confirmar no portão.
-
-Papéis (valores no [design system](design-system.md), com contraste calculado):
+## 8. Estratégia de cor (resumo; valores e contrastes no [design system](design-system.md))
 | Papel | Tech | Games |
 |---|---|---|
-| Fundo | `#FAF8F5` | `#FFF9EE` |
-| Texto | `#1C1B1A` | `#1B1533` |
-| Cor da marca / links | verde-petróleo `#0B6E75` | rosa-framboesa `#C8174F` |
-| Ação principal | botão verde-petróleo com texto branco | botão rosa com texto branco |
-| Destaque | laranja `#F26B1D` (botão de contato e detalhes) | amarelo `#FFC72C` (preenchimento com texto escuro) |
-| Faixa escura | `#0F2A2C` com texto `#F4F1EA` | `#1B1533` com texto `#FFF9EE` |
-| Apoio | menta `#7FE0D0` só sobre a faixa escura | azul `#2442D6` e menta `#7BE0C3` em blocos |
-| Foco | anel de 3 px na cor do texto com 2 px de afastamento | idem |
-| Sucesso / aviso / erro / informação | `#1E7B3A` / `#8A5A00` / `#B3261E` / verde-petróleo | mesmos três, informação em azul |
+| Fundo | `#F3EFE6` | `#120A33` (palco com brilho `#2A1470`) |
+| Texto | `#15140F` | `#FFFFFF` |
+| Texto secundário | `#615D52` | `#CFC4FF` |
+| Marca / ênfase | `#0B5F63` | `#FF4F9A` |
+| Ação principal | tinta `#15140F`, texto `#F3EFE6` | amarelo `#FFC72C`, texto `#1A1033` |
+| Faixa / superfície | `#15140F` com texto `#F3EFE6` e menta `#7FD8CF` | `#1B0F4F` |
+| Foco | anel de 3 px em tinta, 2 px de afastamento | anel de 3 px em amarelo, 2 px de afastamento |
+Estados nunca só por cor. Todos os pares usados passam em AA (calculado em 2026-12-16; registro no design system).
 
-## 7. Estratégia tipográfica
-Todas as famílias são livres (OFL-1.1), variáveis, **servidas pelo próprio site** (NFR-007), subconjunto latino (cobre pt, en, es).
-| Uso | Tech | Games |
-|---|---|---|
-| Títulos | **Fraunces** (variável, serifa suave com calor) pesos 600–700 | **Bricolage Grotesque** (variável, sans pesada e expressiva) pesos 700–800 |
-| Texto e interface | **DM Sans** (variável) 400–600 | **Figtree** (variável) 400–700 |
-Escala fluida com razão 1,2 em `clamp()`: corpo 1rem (≥ 16 px; 18 px em telas ≥ 900 px), título de seção 1,5 a 2,25rem, título principal 2,25 a 3,75rem. Altura de linha 1,6 no texto e 1,15 a 1,25 nos títulos. Medida do texto ≤ 66 caracteres. Sem espaçamento de letras negativo no texto corrido.
-Carregamento: `font-display: swap`, pré-carga só do peso usado na primeira tela, fonte de reserva do sistema com métricas ajustadas para evitar deslocamento (CLS ≤ 0,1). Peso estimado do conjunto por site: menos de 120 KB (**a medir**; orçamento total da página 600 KB).
-Candidatas fora de uso: Inter e Geist (comuns demais para a Tech), Sora e Plus Jakarta (parecidas com "interface de aplicativo").
-
-## 8. Princípios de layout
-- Grade de 12 colunas a partir de 900 px, uma coluna no celular; largura de texto 42rem; largura de conteúdo Tech 68rem, Games 72rem.
-- Ritmo: seções largas separadas por espaço (6 a 8 níveis de espaçamento), com **uma faixa escura** por página para marcar o contato (Tech) ou o jogo (Games).
-- Composição **editorial** na Tech (título grande à esquerda, texto à direita no desktop; serviços em lista numerada com linhas finas, **não** em cartões iguais); **blocos em mosaico** na Games (um painel grande para o PicoOrb, painéis menores para estúdio e contato). Variar o padrão por tipo de conteúdo; nada de três colunas repetidas.
-- Assimetria controlada: no máximo um elemento deslocado por seção.
-
-## 9. Filosofia dos componentes
-- **Forma:** Tech com cantos de 8/16/28 px e botões em pílula; Games com 10/18/28 px, bordas de 2 px e sombra dura.
-- **Profundidade:** Tech quase plana, com uma sombra suave só em elementos que "levantam" (menu fixo); Games usa a sombra dura como sinal de "botão".
-- **Ícones:** poucos, em linha, 2 px, mesma espessura das bordas; sempre com texto ao lado.
-- **Símbolos (obrigatórios no lançamento, FR-070):** a criar por mim e aprovar por você. Territórios de partida:
-  - *Tech* (forma humana e acolhedora, sem "M" e sem blocos): (T1) **abraço**, dois arcos que se encontram quase em círculo com um ponto no centro (uma pessoa acolhida); (T2) **porta aberta**, arco arredondado com um ponto; (T3) **mãos**, duas formas de folha sobrepostas. Cor do símbolo: verde-petróleo, ponto em laranja.
-  - *Games* (estúdio próprio, não é o orbe): (G1) **faísca**, estrela de quatro pontas com cantos arredondados; (G2) **peça**, quadrado arredondado com dois pontos que lembram um rosto simples; (G3) **salto**, arco de quicar com um ponto de impacto. Cor: rosa-framboesa e amarelo sobre tinta.
-  - Entrega: **duas propostas por marca em SVG até 2026-12-22**, escolha até 2026-12-24; versões para fundo claro e escuro, favicon (SVG, 32 px e 180 px) e imagem de compartilhamento 1200×630. Nome em Fraunces (Tech) e Bricolage Grotesque (Games).
-- **Imagem:** sem banco de imagens. Tech: geometria própria e foto real opcional. Games: capturas reais do jogo em molduras simples (sem moldura de telefone), arte do próprio jogo com autorização do proprietário.
+## 9. Símbolos (obrigatórios no lançamento, FR-070)
+As propostas da revisão 1 foram desenhadas para as paletas antigas e **precisam ser refeitas** para esta direção. Os protótipos usam só o nome (Tech: "Marcic Tech" em serifa com ponto verde-petróleo; Games: "Marcic Games" com "Games" em amarelo). Entrega prevista: duas propostas por marca, escolha até 2026-12-24 (prazo do plano; continua valendo).
 
 ## 10. Filosofia de interação
-- Todo botão e link tem estado de foco, passagem do mouse, pressionado e desativado definidos (ver design system).
-- Links no texto sempre sublinhados; botões para ações (contato, lojas). Selo "Em breve" é **texto**, não botão.
-- O e-mail de contato aparece escrito e como link, sem formulário.
-- Erros e avisos (404, âncora inexistente, tradução ausente): tom de conversa, uma frase e um caminho de volta.
-- Games: ao pressionar, o botão "afunda" (a sombra some e o botão desce 4 px) em 80 ms; Tech: mudança de cor e leve elevação em 120 ms.
+- Todo botão e link tem foco, hover, pressionado e desativado definidos (design system).
+- Links no texto sempre sublinhados; "Em breve" é texto.
+- E-mail escrito e como link, sem formulário.
+- Games: o orbe do topo é um botão (teclado e toque) que acelera a troca e conta devoluções; é brincadeira, não grava nada e não coleta dado.
 
 ## 11. Estratégia de movimento
-Propósito: mostrar estado (passagem, foco, pressionado) e continuidade (âncoras). **Sem** animação de rolagem, sem carrossel automático, sem paralaxe. Durações 80/120/200 ms, curvas padrão suaves (`cubic-bezier(.2,0,0,1)`). Com `prefers-reduced-motion: reduce`: todas as transições e deslocamentos desligados e rolagem instantânea.
+**Princípio:** movimento mostra estado, continuidade ou personalidade, e nunca é necessário para entender o conteúdo. Tudo é melhoria progressiva: sem JavaScript, ou com `prefers-reduced-motion: reduce`, a página aparece completa e parada.
+
+| Marca | Movimento permitido |
+|---|---|
+| Tech | Palavras do título que sobem uma vez ao carregar; barra fina de progresso de rolagem; linhas de serviço que se preenchem ao passar o mouse ou focar; **telas do PicoOrb que se abrem em leque conforme a rolagem** (o que o usuário elogiou); sublinhado do e-mail que se desenha no hover |
+| Games | Orbe trocado entre Pico e chefe (laço) com o chefe reagindo; leve flutuar dos personagens; personagens que seguem o ponteiro; pulso dos raios do palco; entrada em sequência dos sete chefes; balanço do chefe no hover; telas que sobem com a rolagem |
+
+**Proibido:** faixa rolante ou carrossel automático (rejeitado pelo usuário), paralaxe em texto, sequestro de rolagem, animação que desloque o layout, qualquer coisa que pisque.
+**Regras técnicas:** só `transform`, `opacity`, `translate`, `scale`; um único laço de animação, ativo só enquanto o topo está visível e a aba aberta; durações e curvas por token; divisão do título em palavras feita **no build**, não no navegador (evita deslocamento de layout); o conteúdo nunca fica invisível esperando um observador.
+**WCAG 2.2.2 (pausar, parar, ocultar):** o movimento automático dos Games dura mais de 5 s, então haverá um **botão "Pausar animações"** visível e operável por teclado, além de respeitar `prefers-reduced-motion`.
 
 ## 12. Estratégia responsiva
-Mobile-first. Pontos de quebra: 360 (mínimo), 600, 900 e 1200 px. Navegação com 3–4 itens que **quebra em duas linhas** no celular (sem menu hambúrguer, sem JavaScript); seletor de idioma sempre visível e, nas páginas legais, fixo no topo. Painéis de capturas viram grade de 2 colunas (sem carrossel). Alvos de toque ≥ 44×44 px. Prioridade de conteúdo no celular: o que fazemos, contato, serviços (Tech); jogo e lojas, estúdio (Games).
+Mobile-first, pontos de quebra 360, 600, 900 e 1200 px, sem rolagem horizontal. No celular o título cai de escala, os serviços da Tech viram lista de uma coluna, o leque das telas vira três telas lado a lado, a fileira de chefes da Games vira grade de 4 colunas e o duelo do topo encolhe (os protótipos foram vistos a 390 px). Alvos de toque ≥ 44×44 px. Navegação com poucos itens, sem menu hambúrguer; seletor de idioma sempre visível.
 
-## 13. Considerações de acessibilidade
-- Contraste calculado (ver registro no design system): texto ≥ 4,5:1, elementos de interface ≥ 3:1; laranja e amarelo nunca como cor de texto sobre claro.
-- Foco: anel de 3 px (≥ 3:1) com 2 px de afastamento, nos dois sites; link "pular para o conteúdo" visível ao receber foco.
-- Sombra dura e bordas grossas da Games nunca são o único sinal de estado; texto e `aria-current` acompanham.
-- Riscos desta direção: (1) peso e rendering das fontes variáveis em celulares simples; (2) rosa sobre creme é 5,43:1 (passa, mas sem folga para variações); (3) o uso de serifa com personalidade pode ficar pesado em telas pequenas, a validar na renderização; (4) o seletor fixo nas páginas legais ocupa altura em telas curtas.
+## 13. Acessibilidade e riscos
+- Contraste calculado para todos os pares usados (design system §4).
+- Foco visível nos dois sites, link "pular para o conteúdo".
+- Movimento: pausa e `prefers-reduced-motion` (§11). O orbe tem nome acessível e funciona por teclado; o contador é decorativo.
+- **Riscos:** (1) a arte do PicoOrb vira a cara do estúdio; quando houver um segundo jogo, o topo precisa mostrar "o jogo em destaque" sem refazer o site; (2) fundo escuro e peso das imagens no celular simples (orçamento de 600 KB por página, a medir); (3) Instrument Serif tem um só peso, então ênfase só por itálico e cor; (4) fontes e animações ainda não foram medidas em aparelho real; (5) os textos são **propostas** e dependem da sua revisão (prazo 12-30 para a Tech).
 
 ## 14. Desvios justificados da lista de estética genérica
 | Efeito | Onde | Por quê |
 |---|---|---|
-| Sombra deslocada dura (estilo "neo-brutalista") | Games: botões e painéis | Dá o sinal tátil de "apertar" ligado ao universo de jogos e mantém o contraste alto; não há degradês nem brilhos |
-| Cantos muito arredondados | Os dois | Ligados ao símbolo "humano e acolhedor" (Tech) e ao tom divertido (Games) |
-Não são usados: degradê roxo-azul, vidro fosco, blobs decorativos, cartões idênticos em três colunas, banco de imagens.
+| Fundo escuro com brilho roxo no centro | Games | É o "palco" do jogo, o mesmo universo da arte do PicoOrb; os personagens, e não o degradê, são o foco |
+| Sombra inferior sólida no botão amarelo | Games | Sinal tátil de "apertar" ligado a jogos |
+| Serifa editorial grande | Tech | É o sinal de autoridade da categoria (Metalab, thoughtbot), não uma tendência passageira |
+Não são usados: vidro fosco, blobs decorativos, cartões idênticos em três colunas, banco de imagens, faixa rolante.
 
 ## 15. Premissas e questões em aberto
-1. **Tema escuro** fica fora do lançamento (decisão a confirmar; ver pergunta 5 da especificação).
-2. **Símbolos** serão desenhados por mim e dependem da sua aprovação: calendário em §9. Se atrasar, o plano não tem alternativa "só com o nome" (FR-071); o atraso empurra as páginas visuais.
-3. **Fontes:** as quatro famílias são propostas por licença e estilo, sem teste de renderização; a validação acontece no primeiro incremento (esqueleto) e o `/visual-qa` confirma.
-4. **Foto em "Quem somos":** quer incluir uma foto real? (pergunta 6 da especificação)
-5. **Cores finais:** a combinação teal + laranja é a do brief aprovado; a proporção exata é revista no `/visual-qa` com páginas reais.
-6. **Origem do nome:** continua **não publicada** (informação pessoal, fora deste repositório).
+1. **Aprovação** desta revisão e do design system (item separado), antes de qualquer implementação.
+2. **Foto e nome do fundador** na Tech: pendente da sua resposta.
+3. **PicoOrb como caso da Marcic Tech:** pendente da sua confirmação.
+4. **Razão social e CNPJ** para o rodapé: pendente.
+5. **Textos:** títulos e frases dos protótipos são propostas, nenhum está aprovado.
+6. **Símbolos:** refazer para esta direção (§9).
+7. **Texto legal** continua dizendo "Marcic Games" como controlador; mudar exige sua revisão e altera o hash.
+8. **Origem do nome Marcic** continua não publicada (informação pessoal).

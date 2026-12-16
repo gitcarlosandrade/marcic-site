@@ -1,6 +1,6 @@
 # Design System: Marcic Tech e Marcic Games
 
-- Status: **Aprovado pelo usuário em 2026-12-16** (item separado do portão da arquitetura)
+- Status: **revisão 2 aguardando aprovação** (acompanha a [direção visual rev. 2](visual-direction.md), escolhida pelo usuário em 2026-12-16). A revisão 1, aprovada no mesmo dia, foi rejeitada pelo usuário e permanece no histórico do git
 - Mode: **new** (o sistema atual, extraído em 2026-12-16, está em [design-system-extract-2026-12-16.md](design-system-extract-2026-12-16.md) e serve de linha de base; ele é substituído)
 - Visual direction: [visual-direction.md](visual-direction.md) · Stack: Astro 7 estático + CSS próprio com variáveis (sem biblioteca de componentes, sem Tailwind), componentes `.astro` em `packages/ui` ([ADR-0002](../adr/0002-gerador-de-site.md), [ADR-0003](../adr/0003-repositorio-e-publicacao.md))
 
@@ -8,43 +8,45 @@
 1. **Código comum, visual independente:** os nomes dos tokens e dos componentes são os mesmos nos dois sites; os valores vêm do tema de cada site.
 2. **HTML nativo primeiro:** `a`, `button`, `nav`, `section`, `figure`; nenhum `div` clicável; nenhum componente sem necessidade demonstrada.
 3. **Sem valores soltos:** componentes só usam tokens; cor, espaçamento e raio fora dos tokens falham na revisão.
-4. **Conteúdo sem JavaScript:** nenhum componente depende de script para funcionar.
+4. **Conteúdo sem JavaScript:** nenhum componente depende de script para funcionar; o movimento é melhoria progressiva (a página aparece completa e parada sem script ou com `prefers-reduced-motion`).
 5. **Acessibilidade como padrão:** cada componente nasce com foco, nome acessível e contraste verificado.
 
 ## 2. Direção visual (resumo)
-Tech: "calor editorial" (off-white quente, verde-petróleo, laranja pontual, serifa suave). Games: "bloco divertido" (creme, rosa-framboesa, amarelo, tinta escura, bordas e sombra dura). Detalhes na [direção visual](visual-direction.md).
+Tech: "editorial leve" (papel claro, tinta, verde-petróleo só na marca, serifa Instrument Serif, prova com o PicoOrb, telas que se abrem em leque ao rolar). Games: "cenário do jogo" (palco escuro roxo, personagens do PicoOrb como protagonistas, botão amarelo, orbe interativo). Detalhes na [direção visual](visual-direction.md).
 
 ## 3. Tokens
 Fonte de verdade (a criar): `packages/ui/src/styles/tokens.css` (estrutura e valores comuns) e `sites/<site>/src/styles/theme.css` (valores visuais do site). Nomenclatura: `--<grupo>-<papel>[-<variação>]`, em minúsculas com hífen. Este documento indexa; se divergir do CSS, vale o CSS.
 
 | Grupo | Tokens (nomes) | Notas |
 |---|---|---|
-| Cor (semântica) | `--color-bg`, `--color-surface`, `--color-surface-sunken`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-border-strong`, `--color-primary`, `--color-primary-hover`, `--color-on-primary`, `--color-accent`, `--color-accent-hover`, `--color-on-accent`, `--color-secondary`, `--color-band`, `--color-on-band`, `--color-success`, `--color-warning`, `--color-error`, `--color-info`, `--color-focus` | Só tema claro no lançamento; valores por site em §3.1 |
+| Cor (semântica) | `--color-bg`, `--color-bg-glow` (brilho do palco, só Games), `--color-surface`, `--color-surface-sunken`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-border-strong`, `--color-brand` (marca e ênfase), `--color-primary`, `--color-primary-hover`, `--color-on-primary`, `--color-accent`, `--color-on-accent`, `--color-band`, `--color-on-band`, `--color-band-accent`, `--color-success`, `--color-warning`, `--color-error`, `--color-info`, `--color-focus` | Tech só claro; Games um único tema escuro (`color-scheme: dark`); valores por site em §3.1 |
 | Tipografia | `--font-heading`, `--font-body`, `--font-size-0` a `--font-size-6`, `--font-weight-regular/medium/bold/heavy`, `--line-height-tight/normal`, `--measure` | Escala fluida (§5) |
 | Espaçamento | `--space-1` (4 px) a `--space-10` (128 px) | §6 |
-| Raio e borda | `--radius-sm/md/lg/pill`, `--border-width` | Tech 8/16/28/999 px, borda 1 px; Games 10/18/28/999 px, borda 2 px |
-| Sombra e elevação | `--shadow-none`, `--shadow-raised`, `--shadow-hard` | Tech usa `raised` suave; Games usa `hard` (4 px 4 px 0 em `--color-text`) |
+| Raio e borda | `--radius-sm/md/lg/pill`, `--border-width` | Tech 8/14/30/999 px, borda 1 px; Games 12/22/32/999 px, borda 2 px |
+| Sombra e elevação | `--shadow-none`, `--shadow-raised`, `--shadow-press`, `--shadow-glow` | Tech quase plana (`raised` só em telas e menu fixo); Games usa `press` (sombra inferior sólida do botão amarelo, `0 6px 0 #B98A00`) e `glow` (brilho do orbe) |
 | Pontos de quebra e contêineres | `--bp-sm` 600, `--bp-md` 900, `--bp-lg` 1200, `--container-text` 42rem, `--container-wide` 68rem (Tech) / 72rem (Games) | Consultas de mídia mobile-first |
 | Camadas (z-index) | `--z-base` 0, `--z-sticky` 100, `--z-skip-link` 1000 | Sem outros |
-| Movimento | `--duration-fast` 80ms, `--duration-normal` 120ms, `--duration-slow` 200ms, `--ease-standard` `cubic-bezier(.2,0,0,1)` | Com `prefers-reduced-motion`, durações vão a 0 |
+| Movimento | `--duration-fast` 80ms, `--duration-normal` 200ms, `--duration-slow` 500ms, `--duration-reveal` 800ms, `--ease-standard` `cubic-bezier(.2,.7,.2,1)`, `--ease-spring` `cubic-bezier(.3,1.6,.5,1)` (só Games) | Com `prefers-reduced-motion`, durações vão a 0 e o movimento automático não inicia |
 
-### 3.1 Valores de cor por site (tema claro)
-| Token | Tech | Games |
+### 3.1 Valores de cor por site
+| Token | Tech (claro) | Games (escuro) |
 |---|---|---|
-| `--color-bg` | `#FAF8F5` | `#FFF9EE` |
-| `--color-surface` | `#FFFFFF` | `#FFFFFF` |
-| `--color-surface-sunken` | `#F1EDE6` | `#FFEFD0` |
-| `--color-text` | `#1C1B1A` | `#1B1533` |
-| `--color-text-muted` | `#55524D` | `#4F4870` |
-| `--color-border` | `#D9D3C9` (decorativa) | `#1B1533` |
-| `--color-border-strong` (campos e limites de controles) | `#6B665F` | `#6F678F` |
-| `--color-primary` / hover / on | `#0B6E75` / `#095A60` / `#FFFFFF` | `#C8174F` / `#A81242` / `#FFFFFF` |
-| `--color-accent` / hover / on | `#F26B1D` / `#E85F10` / `#1C1B1A` | `#FFC72C` / `#F2B91A` / `#1B1533` |
-| `--color-secondary` | `#7FE0D0` (só sobre a faixa) | `#2442D6` |
-| `--color-band` / `--color-on-band` | `#0F2A2C` / `#F4F1EA` | `#1B1533` / `#FFF9EE` |
-| `--color-success` / `warning` / `error` | `#1E7B3A` / `#8A5A00` / `#B3261E` | iguais |
-| `--color-info` | `#0B6E75` | `#2442D6` |
-| `--color-focus` | `#1C1B1A` (anel 3 px, afastamento 2 px) | `#1B1533` |
+| `--color-bg` | `#F3EFE6` | `#120A33` |
+| `--color-bg-glow` | n/a | `#2A1470` |
+| `--color-surface` | `#FFFFFF` | `#1B0F4F` |
+| `--color-surface-sunken` | `#EBE5D6` | `#0C0720` |
+| `--color-text` | `#15140F` | `#FFFFFF` |
+| `--color-text-muted` | `#615D52` | `#CFC4FF` |
+| `--color-border` | `#D8D1BF` (decorativa) | `#4B36A8` (decorativa) |
+| `--color-border-strong` | `#615D52` | `#6C58C8` |
+| `--color-brand` | `#0B5F63` | `#FF4F9A` |
+| `--color-primary` / hover / on | `#15140F` / `#34322B` / `#F3EFE6` | `#FFC72C` / `#FFD557` / `#1A1033` |
+| `--color-accent` / on | `#7FD8CF` (só sobre a faixa) / `#15140F` | `#38D5FF` / `#120A33` |
+| `--color-band` / on / accent | `#15140F` / `#F3EFE6` / `#7FD8CF` | `#1B0F4F` / `#FFFFFF` / `#FFC72C` |
+| `--color-success` / `warning` / `error` | `#1E7B3A` / `#8A5A00` / `#B3261E` | `#4ADE80` / `#FFC72C` / `#FF7A7A` (a medir antes do uso) |
+| `--color-info` | `#0B5F63` | `#38D5FF` |
+| `--color-focus` | `#15140F` (anel 3 px, afastamento 2 px) | `#FFC72C` (anel 3 px, afastamento 2 px) |
+O laranja da revisão 1 foi removido da Tech. Os valores de sucesso, aviso e erro do Games escuro **não foram medidos** e precisam ser medidos antes do uso: o `Notice` de erro da página 404 depende deles.
 
 ## 4. Registro de contraste
 Valores calculados com a fórmula de luminância relativa do WCAG 2.2 (script em Python executado em 2026-12-16). Texto precisa de ≥ 4,5:1 e elementos de interface de ≥ 3:1. Quando o mesmo cálculo for incorporado às verificações do projeto (ADR-0007), este quadro passa a ser gerado.
@@ -52,47 +54,45 @@ Valores calculados com a fórmula de luminância relativa do WCAG 2.2 (script em
 **Marcic Tech**
 | Par | Razão | Texto ≥ 4,5 | UI ≥ 3 |
 |---|---|---|---|
-| Texto `#1C1B1A` sobre fundo `#FAF8F5` | 16,22 | Sim | Sim |
-| Texto sobre superfície branca / sobre `#F1EDE6` | 17,20 / 14,74 | Sim | Sim |
-| Texto suave `#55524D` sobre fundo / sobre rebaixado | 7,34 / 6,66 | Sim | Sim |
-| Link verde-petróleo `#0B6E75` sobre fundo / sobre branco | 5,66 / 6,00 | Sim | Sim |
-| Botão: branco sobre `#0B6E75` / hover `#095A60` | 6,00 / 7,95 | Sim | Sim |
-| Botão laranja: texto `#1C1B1A` sobre `#F26B1D` / hover `#E85F10` | 5,65 / 4,98 | Sim | Sim |
-| **Laranja `#F26B1D` sobre o fundo** | **2,87** | **Não: nunca como texto** | Não como único limite (botão tem texto escuro e área grande) |
-| Faixa: texto `#F4F1EA` sobre `#0F2A2C` / menta `#7FE0D0` | 13,41 / 9,71 | Sim | Sim |
-| Laranja sobre a faixa `#0F2A2C` | 4,97 | Sim (texto grande e detalhes) | Sim |
-| Borda de campo `#6B665F` sobre o fundo | 5,37 | n/a | Sim |
-| Sucesso `#1E7B3A` / aviso `#8A5A00` / erro `#B3261E` sobre fundo | 5,02 / 5,59 / 6,17 | Sim | Sim |
-| Anel de foco `#1C1B1A` sobre fundo | 16,22 | n/a | Sim |
+| Texto `#15140F` sobre papel `#F3EFE6` | 16,07 | Sim | Sim |
+| Texto `#34322B` sobre papel | 11,18 | Sim | Sim |
+| Texto suave `#615D52` sobre papel | 5,73 | Sim | Sim |
+| Marca `#0B5F63` sobre papel (links, ênfase) | 6,46 | Sim | Sim |
+| Botão: `#F3EFE6` sobre tinta `#15140F` | 16,07 | Sim | Sim |
+| Linha de serviço em hover: `#F3EFE6` sobre `#0B5F63` | 6,46 | Sim | Sim |
+| Faixa: `#F3EFE6` / `#CFCABA` / `#9C9784` sobre `#15140F` | 16,07 / 11,25 / 6,30 | Sim | Sim |
+| Faixa: menta `#7FD8CF` sobre `#15140F` | 11,09 | Sim | Sim |
+| Linha decorativa `#D8D1BF` sobre papel | 1,33 | n/a (decorativa) | Não usar como único limite |
+| Anel de foco `#15140F` sobre papel | 16,07 | n/a | Sim |
 
 **Marcic Games**
 | Par | Razão | Texto ≥ 4,5 | UI ≥ 3 |
 |---|---|---|---|
-| Texto `#1B1533` sobre fundo `#FFF9EE` / sobre branco | 16,67 / 17,48 | Sim | Sim |
-| Texto suave `#4F4870` sobre fundo | 8,04 | Sim | Sim |
-| Link rosa `#C8174F` sobre fundo | 5,43 | Sim | Sim |
-| Botão: branco sobre `#C8174F` / hover `#A81242` | 5,69 / 7,42 | Sim | Sim |
-| Botão amarelo: texto `#1B1533` sobre `#FFC72C` | 11,20 | Sim | Sim |
-| **Amarelo `#FFC72C` sobre o fundo** | **1,49** | **Não: nunca texto nem limite** | Não: botões amarelos têm borda de tinta de 2 px (tinta sobre fundo 16,67) |
-| Azul `#2442D6` sobre fundo / branco sobre azul | 7,09 / 7,43 | Sim | Sim |
-| Texto escuro sobre menta `#7BE0C3` | 11,06 | Sim | Sim |
-| Faixa: texto `#FFF9EE` sobre `#1B1533` / amarelo sobre a faixa | 16,67 / 11,20 | Sim | Sim |
-| Borda de campo `#6F678F` sobre fundo | 4,99 | n/a | Sim |
-| Sucesso / aviso / erro sobre fundo | 5,07 / 5,66 / 6,24 | Sim | Sim |
-| Anel de foco `#1B1533` sobre fundo | 16,67 | n/a | Sim |
+| Branco sobre `#120A33` / sobre brilho `#2A1470` / sobre superfície `#1B0F4F` | 18,80 / 14,66 / 17,10 | Sim | Sim |
+| Texto secundário `#CFC4FF` sobre `#120A33` | 11,63 | Sim | Sim |
+| Lilás `#BDB1F2` sobre `#120A33` / sobre `#1B0F4F` | 9,61 / 8,74 | Sim | Sim |
+| Lilás `#A99BE6` sobre `#120A33` | 7,63 | Sim | Sim |
+| Lilás `#D9D0FF` sobre `#2A1470` | 10,06 | Sim | Sim |
+| Botão: `#1A1033` sobre amarelo `#FFC72C` | 11,54 | Sim | Sim |
+| Amarelo sobre `#120A33` / sobre `#2A1470` | 12,05 / 9,39 | Sim | Sim |
+| Ciano `#38D5FF` sobre `#120A33` | 10,86 | Sim | Sim |
+| Rosa `#FF4F9A` sobre `#120A33` | 6,12 | Sim | Sim |
+| Borda do botão secundário `#6C58C8` sobre `#120A33` | 3,46 | n/a | Sim |
+| Borda tracejada dos selos "em breve" `#6C58C8` sobre `#1B0F4F` | 3,15 | n/a | Sim (por pouco; é decoração, o texto carrega o sentido) |
+| Anel de foco amarelo sobre `#120A33` | 12,05 | n/a | Sim |
 
-Calculados também em 2026-12-16: texto `#1B1533` sobre `#FFEFD0` 15,40; texto suave `#4F4870` sobre `#FFEFD0` 7,42; link rosa `#C8174F` sobre `#FFEFD0` 5,01; texto `#1B1533` sobre o hover amarelo `#F2B91A` 9,76 (o `#FFEFD0` sobre o fundo é só 1,08: é uma diferença de superfície, nunca um limite). **Não medidos ainda:** texto sobre as imagens das capturas e qualquer cor que o `/visual-qa` mude.
+**Não medidos ainda:** texto sobre as imagens das telas e dos personagens (o texto não fica sobre arte), cores de sucesso, aviso e erro do Games, e qualquer cor que o `/visual-qa` mude.
 
 ## 5. Tipografia
 | Item | Tech | Games |
 |---|---|---|
-| `--font-heading` | Fraunces (variável), reserva `Georgia, serif` | Bricolage Grotesque (variável), reserva `system-ui, sans-serif` |
+| `--font-heading` | Instrument Serif (400, normal e itálico), reserva `Georgia, serif` | Bricolage Grotesque (variável), reserva `system-ui, sans-serif` |
 | `--font-body` | DM Sans (variável), reserva `system-ui, sans-serif` | Figtree (variável), reserva `system-ui, sans-serif` |
-| Pesos | títulos 600–700; texto 400; interface 500–600 | títulos 700–800; texto 400; interface 600–700 |
+| Pesos | títulos 400 (peso único; ênfase por itálico e cor, nunca negrito simulado); texto 400; interface 500–600 | títulos 800; texto 400–500; interface 700–800 |
 | Escala (`clamp()`; razão 1,2) | `--font-size-0` 1rem; `-1` 1.2rem; `-2` 1.44rem; `-3` 1.73rem; `-4` 2.07rem; `-5` 2.49rem; `-6` 2.99rem a 3.75rem (valores base; fluidos entre 360 e 1200 px) | idem |
 | Altura de linha | 1,6 texto; 1,15–1,25 títulos | idem |
 | Medida | `--measure` = 66ch | idem |
-Carregamento: `@font-face` com `font-display: swap`, arquivos `woff2` do subconjunto latino, pré-carga só da fonte do corpo e do título usados na primeira tela, reserva com `size-adjust`. Fonte de verdade: pacotes `@fontsource-variable/*` (OFL-1.1) copiados no build.
+Carregamento: `@font-face` com `font-display: swap`, arquivos `woff2` do subconjunto latino, pré-carga só da fonte do corpo e do título usados na primeira tela, reserva com `size-adjust`. Fonte de verdade: pacotes `@fontsource/instrument-serif` e `@fontsource-variable/*` (OFL-1.1) copiados no build. O pacote `@fontsource-variable/fraunces` deixa de ser usado. Os protótipos usaram os mesmos arquivos.
 
 ## 6. Escala de espaçamento
 Base 4 px: `--space-1` 4, `-2` 8, `-3` 12, `-4` 16, `-5` 24, `-6` 32, `-7` 48, `-8` 64, `-9` 96, `-10` 128. Espaço entre seções: `--space-9` no desktop, `--space-8` no celular. Espaço interno de botões: `--space-3` × `--space-5` (alvo mínimo 44 px de altura).
@@ -110,8 +110,13 @@ Só o que o escopo exige (sem formulários: não há campos de entrada). Localiz
 | `TextLink` | — | padrão (sublinhado), hover, foco, visitado | Sublinhado sempre; sem cor como único sinal |
 | `Section` + `SectionTitle` | claro, sunken, faixa | — | Uma `h1` por página; títulos em ordem; `aria-labelledby` |
 | `Hero` | Tech, Games | — | Título e texto no HTML inicial |
-| `ServiceItem` (Tech) | — | — | Lista `ol` com número visível; texto ≤ 60 palavras |
+| `ServiceItem` (Tech) | — | padrão, hover e foco (a linha se preenche de verde-petróleo e o texto inverte), ativo | Lista `ol` com número visível; texto ≤ 60 palavras; o preenchimento não pode ser o único sinal de foco (anel de 3 px também) |
 | `ProductPanel` (Games e Tech) | — | link do painel: padrão, hover, foco | Um único link por painel (sem links aninhados) |
+| `CaseBand` (Tech) | — | — | Faixa escura com o PicoOrb como caso: texto + `PhoneFan`; telas com `alt` por idioma |
+| `PhoneFan` (Tech, também usado na Games como `PhoneRow`) | — | posição guiada pela rolagem (variável `--p`); sem script as telas ficam abertas | Só `transform`; imagens com `width`/`height`; parado com `prefers-reduced-motion` |
+| `OrbDuel` (Games) | — | orbe: padrão, foco, ativo; personagem: reação a cada batida | O orbe é um `button` com nome acessível; contador decorativo (`aria-hidden`); laço de animação só enquanto visível; parado com `prefers-reduced-motion` |
+| `MotionToggle` (Games) | — | pausado / animando | `button` com `aria-pressed`; atende WCAG 2.2.2; lembra a escolha só no navegador, se disponível |
+| `BossLine` (Games) | — | entrada em sequência (uma vez), hover com balanço, foco | Sete itens com nome em texto; imagens decorativas com `alt` do nome |
 | `StoreBadge` | disponível (link), em breve (texto) | padrão, hover, foco; "em breve" sem hover | "Em breve" é texto estático com data; nunca botão desativado |
 | `ScreenshotGallery` | — | imagem: carregando (espaço reservado), falha (texto alternativo) | Grade 2/3/4 colunas, sem carrossel; `alt` por idioma; `width`/`height` declarados |
 | `LegalDocument` | — | âncora ativa (`:target`) | Três `section` com `lang`; `scroll-margin-top` por causa do seletor fixo |
@@ -137,7 +142,11 @@ Só o que o escopo exige (sem formulários: não há campos de entrada). Localiz
 Sem rolagem horizontal de 320 a 1920 px; reflow a 320 px com zoom de 400 % sem perder conteúdo; tabelas (se houver) viram listas; nada que só funcione com hover.
 
 ## 10. Regras de movimento
-Só transições de cor, sublinhado e posição de 4 px, com os tokens de duração. Sem animação de rolagem, sem loops, sem paralaxe, sem animação que desloque o layout. `@media (prefers-reduced-motion: reduce)`: todas as transições a `0`, `scroll-behavior: auto`. Nada pisca mais de 3 vezes por segundo.
+- **Permitido** (ver tabela da [direção visual](visual-direction.md) §11): entrada de palavras do título (uma vez), barra de progresso (Tech), preenchimento das linhas (Tech), abertura em leque das telas guiada pela rolagem (Tech e Games), orbe e personagens (Games), entrada em sequência e balanço dos chefes (Games).
+- **Proibido:** faixa rolante, carrossel automático, paralaxe em texto, sequestro de rolagem, animação que desloque o layout, qualquer coisa que pisque mais de 3 vezes por segundo.
+- **Técnica:** só `transform`, `opacity`, `translate`, `scale`; ouvintes de rolagem `passive`; um único laço de animação por página, parado fora da tela e com a aba em segundo plano; divisão do título em palavras no build (sem deslocamento de layout); o conteúdo nunca depende do movimento para aparecer.
+- **Controle do usuário:** `@media (prefers-reduced-motion: reduce)` desliga transições, laços e deslocamentos (a página aparece completa e parada); a Games oferece o `MotionToggle` (WCAG 2.2.2).
+- **Orçamento:** o movimento não pode piorar o orçamento de CLS (≤ 0,1) nem a interação (INP); medido no `/visual-qa`.
 
 ## 11. Requisitos de acessibilidade (WCAG 2.2 AA)
 - Estrutura: uma `h1`, títulos em ordem, marcos (`header`, `nav`, `main`, `footer`), `lang` na página e em cada trecho em outro idioma.
@@ -146,6 +155,7 @@ Só transições de cor, sublinhado e posição de 4 px, com os tokens de duraç
 - Cor nunca é o único sinal; links sublinhados; estado atual com `aria-current` e texto.
 - Imagens com `alt` no idioma da página; decorativas com `alt=""`.
 - Âncoras das páginas legais deixam o título visível sob o seletor fixo (`scroll-margin-top`).
+- Movimento: pausar, parar ou ocultar o que se move sozinho por mais de 5 s (WCAG 2.2.2); nada exige movimento para ser entendido (2.3.3 como meta).
 - Verificação: axe nos modelos, passagem manual de teclado, zoom de 200 %/400 %, `/visual-qa`.
 
 ## 12. Convenções de implementação
@@ -157,9 +167,10 @@ Só transições de cor, sublinhado e posição de 4 px, com os tokens de duraç
 - **Imagens:** `width` e `height`, `alt`, orçamento de 200 KB (ADR-0004).
 
 ## 13. Lacunas e limitações conhecidas
-1. Símbolos e logotipos ainda não existem (FR-070); a posição, o tamanho e o espaço de proteção ficam definidos quando as propostas forem aprovadas.
-2. Cores não medidas: só as que o `/visual-qa` vier a mudar.
-3. Fontes escolhidas sem teste de renderização nem medição de peso (a medir no primeiro incremento).
-4. Sem tema escuro (decisão a confirmar); a estrutura permite, mas a verificação de contraste teria de ser refeita.
+1. Símbolos e logotipos precisam ser refeitos para esta direção (FR-070); posição, tamanho e espaço de proteção ficam definidos quando forem aprovados.
+2. Cores não medidas: sucesso, aviso e erro do Games escuro, e as que o `/visual-qa` vier a mudar.
+3. Fontes e movimento validados só em protótipo no navegador do desenvolvedor (desktop 1440 px e 390 px); sem medição de peso, sem teste em aparelho real.
+4. Games é só escuro; Tech é só clara; sem alternância de tema.
 5. Componentes de formulário, diálogo, tabela e paginação não estão no escopo e não foram definidos.
-6. Orçamentos de desempenho (LCP, CLS, peso) só serão verificados com páginas reais.
+6. Orçamentos de desempenho (LCP, CLS, INP, peso) só serão verificados com páginas reais.
+7. A arte dos personagens ainda não tem derivados no repositório; a ferramenta de mídia (`tools/media`) precisa ser estendida para eles (ADR-0004).
