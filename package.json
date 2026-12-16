@@ -20,7 +20,7 @@
     "smoke": "npm run smoke --workspaces --if-present --",
     "test": "npm test --workspaces --if-present",
     "lint:html": "html-validate \"sites/*/dist/**/*.html\"",
-    "lighthouse": "lhci autorun --config=lighthouserc.tech.json && lhci autorun --config=lighthouserc.games.json"
+    "lighthouse": "node tools/checks/src/lighthouse.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

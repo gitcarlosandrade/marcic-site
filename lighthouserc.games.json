@@ -5,7 +5,8 @@
       "url": [
         "/index.html",
         "/en/index.html",
-        "/es/index.html"
+        "/es/index.html",
+        "/picoorb/index.html"
       ],
       "numberOfRuns": 3,
       "settings": {
