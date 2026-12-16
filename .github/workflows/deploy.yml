@@ -1,5 +1,8 @@
-# Publicação mínima do cutover neutro (T-37): publica a pasta `legacy/`, cópia byte a byte do site
-# que já estava no ar. Será substituída pelo fluxo completo (T-32), que também constrói os dois sites.
+# Publicação (T-32). Em todo push para main:
+#  1. constrói os dois sites e roda as verificações em modo de publicação;
+#  2. marcic.tech: publica o que `shared/release-mode.json` (techSource) manda: hoje o site atual, sem mudança;
+#  3. games.marcic.tech: envia a saída da Games ao repositório marcic-games-site (branch gh-pages) por chave de deploy.
+# O novo site da Tech sempre é guardado como artefato "tech-novo" para o proprietário avaliar.
 name: Publicar
 
 on:
@@ -11,31 +14,68 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: publicar
   cancel-in-progress: false
+
+env:
+  ASTRO_TELEMETRY_DISABLED: "1"
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Conferir que a pasta legacy/ está completa
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Tipos e esquemas de conteúdo
+        run: npm run typecheck
+      - name: Construir os dois sites
+        run: npm run build
+      - name: Testes de unidade
+        run: npm test
+      - name: Verificações de publicação (rascunho só no modo de avaliação, com noindex)
+        run: node tools/checks/src/run.mjs --publish
+      - name: HTML válido
+        run: npm run lint:html
+      - name: Montar marcic.tech
+        run: node tools/publish/assemble-tech.mjs "$RUNNER_TEMP/tech-publicar"
+      - name: Conferir o que vai para marcic.tech
         run: |
-          for f in legacy/index.html legacy/404.html legacy/CNAME legacy/.nojekyll legacy/app-ads.txt \
-                   legacy/picoorb/index.html legacy/picoorb/privacy/index.html legacy/picoorb/support/index.html \
-                   legacy/assets/site.css; do
-            test -s "$f" || test "$f" = legacy/.nojekyll || { echo "faltando: $f"; exit 1; }
-          done
+          test -s "$RUNNER_TEMP/tech-publicar/index.html"
+          test -s "$RUNNER_TEMP/tech-publicar/picoorb/privacy/index.html"
+          test -s "$RUNNER_TEMP/tech-publicar/picoorb/support/index.html"
+          test -s "$RUNNER_TEMP/tech-publicar/app-ads.txt"
+          test -s "$RUNNER_TEMP/tech-publicar/CNAME"
+          grep -qx 'marcic.tech' "$RUNNER_TEMP/tech-publicar/CNAME"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: legacy
+          path: ${{ runner.temp }}/tech-publicar
+      - name: Guardar a Games montada
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: games-saida
+          path: sites/games/dist
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: error
+      - name: Guardar o novo site da Tech (para avaliação)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tech-novo
+          path: sites/tech/dist
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: error
 
   # Em job separado: o artefato leva alguns segundos para ficar visível à API do Pages, e rodar a
   # publicação no mesmo job falhou de forma intermitente com "No artifacts named github-pages".
-  deploy:
+  deploy-tech:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -49,3 +89,47 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  deploy-games:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # O segredo GAMES_DEPLOY_KEY mora neste ambiente, que só aceita a branch main.
+    environment: production
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: games-saida
+          path: games
+      - name: Enviar para marcic-games-site (gh-pages)
+        env:
+          GAMES_DEPLOY_KEY: ${{ secrets.GAMES_DEPLOY_KEY }}
+          GAMES_REPO: git@github.com:gitcarlosandrade/marcic-games-site.git
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          # Chave do servidor do GitHub fixada (impressão digital SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU).
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > ~/.ssh/known_hosts
+          (umask 077; printf '%s\n' "$GAMES_DEPLOY_KEY" > ~/.ssh/games_key)
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/games_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          test -s games/index.html
+          test "$(cat games/CNAME)" = "games.marcic.tech"
+          test -f games/.nojekyll
+          if git ls-remote --exit-code --heads "$GAMES_REPO" gh-pages >/dev/null 2>&1; then
+            git clone --quiet --branch gh-pages --depth 1 "$GAMES_REPO" work
+          else
+            git init --quiet work
+            git -C work checkout --quiet --orphan gh-pages
+            git -C work remote add origin "$GAMES_REPO"
+          fi
+          # Troca todo o conteúdo (menos .git) pela saída desta execução.
+          find work -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a games/. work/
+          cd work
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Games sem mudanças."; exit 0; fi
+          git commit --quiet -m "Publicação de ${GITHUB_SHA::7}"
+          git push --quiet origin HEAD:gh-pages
+          rm -f ~/.ssh/games_key
