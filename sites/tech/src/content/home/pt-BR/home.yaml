@@ -1,4 +1,4 @@
-status: "draft"
+status: "approved"
 title: "Marcic Tech — aplicativos, sites e sistemas para a sua empresa"
 description: "A Marcic Tech cria aplicativos, sites e sistemas online para empresas e ajuda a trocar sistemas antigos por modernos."
 hero:
@@ -49,7 +49,6 @@ products:
 about:
   title: "Quem somos"
   text: "A Marcic Tech é uma empresa brasileira, com CNPJ ativo desde 2014."
-  photoPlaceholder: "Foto do fundador (a enviar)"
 privacy:
   title: "Privacidade deste site"
   text: "Este site não usa cookies nem ferramentas de análise. Usamos o seu e-mail apenas para responder à mensagem que você enviar. A hospedagem do site registra os acessos, como o endereço de rede de quem visita, por segurança e funcionamento."

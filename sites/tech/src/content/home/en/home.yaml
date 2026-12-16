@@ -1,4 +1,4 @@
-status: "draft"
+status: "approved"
 title: "Marcic Tech — apps, websites and systems for your business"
 description: "Marcic Tech builds apps, websites and online systems for businesses, and helps replace old systems with modern ones."
 hero:
@@ -49,7 +49,6 @@ products:
 about:
   title: "About us"
   text: "Marcic Tech is a Brazilian company, with an active company registration (CNPJ) since 2014."
-  photoPlaceholder: "Founder photo (to be sent)"
 privacy:
   title: "Privacy on this website"
   text: "This website uses no cookies and no analytics tools. We use your email only to reply to the message you send. The website host records visits, such as the network address of visitors, for security and operation."

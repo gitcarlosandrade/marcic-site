@@ -35,7 +35,7 @@ export const techHomeSchema = z.object({
     facts: z.array(text).min(1),
     alts: z.array(text).length(3),
   }),
-  about: z.object({ title: text, text, photoPlaceholder: text }),
+  about: z.object({ title: text, text }),
   privacy: z.object({ title: text, text }),
   contact: z.object({ title: text, intro: text }),
 });

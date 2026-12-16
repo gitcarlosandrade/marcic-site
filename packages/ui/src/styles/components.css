@@ -101,7 +101,8 @@
 
 /* Contato */
 .contact__email { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.contact__email a { display: inline-flex; align-items: center; min-height: var(--target-min); font-family: var(--font-heading); font-size: var(--font-size-5); font-weight: var(--font-weight-heavy); overflow-wrap: anywhere; }
+.contact__email a { display: inline-flex; align-items: center; min-height: var(--target-min); font-family: var(--font-heading); font-size: var(--font-size-1); font-weight: var(--font-weight-heavy); overflow-wrap: anywhere; }
+@media (min-width: 768px) { .contact__email a { font-size: var(--font-size-2); } }
 .contact__label { font-weight: var(--font-weight-bold); }
 
 /* Aviso: borda e rótulo em texto; a cor reforça, não é o único sinal */
@@ -270,9 +271,6 @@
 .game-block .pill { margin-bottom: var(--space-4); }
 @media (min-width: 900px) { .game-block__inner { grid-template-columns: 1fr 1fr; gap: var(--space-8); padding-block: var(--space-9); } }
 
-/* Quem somos (Tech): afirmação grande e, só na avaliação, o espaço da foto */
-.about { display: grid; gap: var(--space-6); }
+/* Quem somos (Tech): afirmação grande */
 .about__statement { font-family: var(--font-heading); font-size: var(--font-size-5); line-height: var(--line-height-tight); margin: 0; max-width: 24ch; }
-.about__photo { width: 12.5rem; aspect-ratio: 4 / 5; display: grid; place-items: center; padding: var(--space-3); text-align: center; font-size: var(--font-size-xs); color: var(--color-text-muted); border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-md); }
-@media (min-width: 900px) { .about { grid-template-columns: 1fr 1.4fr; gap: var(--space-8); align-items: start; } }
 .state-note { text-align: center; margin: var(--space-4) auto var(--space-6); max-width: var(--measure); color: var(--color-text-muted); }

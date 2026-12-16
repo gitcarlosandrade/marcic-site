@@ -55,10 +55,7 @@ const shots = ["01_duelo", "02_chefes", "05_vitoria"].map((scene, i) => ({
     <PhoneFan shots={shots} sizes="(min-width: 600px) 15.5rem, 42vw" />
   </CaseBand>
   <Section id="quem-somos" title={page.about.title} split>
-    <div class="about">
-      {site.noindex && <div class="about__photo">{page.about.photoPlaceholder}</div>}
-      <p class="about__statement" data-reveal>{page.about.text}</p>
-    </div>
+    <p class="about__statement" data-reveal>{page.about.text}</p>
   </Section>
   <Section id="privacidade" title={page.privacy.title} tone="sunken">
     <div class="prose"><p>{page.privacy.text}</p></div>
