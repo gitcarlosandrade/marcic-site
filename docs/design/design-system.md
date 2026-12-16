@@ -198,3 +198,24 @@ Sem rolagem horizontal de 320 a 1920 px; reflow a 320 px com zoom de 400 % sem p
 5. Componentes de formulário, diálogo, tabela e paginação não estão no escopo e não foram definidos.
 6. Orçamentos de desempenho (LCP, CLS, INP, peso) só serão verificados com páginas reais.
 7. A arte dos personagens ainda não tem derivados no repositório; a ferramenta de mídia (`tools/media`) precisa ser estendida para eles (ADR-0004).
+
+## 14. Extensão: medição, conversão e SEO (proposta, Tier 2; item de aprovação próprio)
+- Status: **proposta**, 2026-12-16, parte de [architecture/seo-analytics-acquisition.md](../architecture/seo-analytics-acquisition.md). **Sem nova direção visual e sem token novo de cor, tipografia ou espaçamento**: tudo reutiliza os tokens e componentes das seções 3 a 8. Os tokens existentes que os componentes abaixo usam: `--color-*` (superfície, texto, borda, foco, ação), `--font-*`, `--space-*`, `--radius-*`, `--shadow-*`, `--motion-*`. Se a implementação precisar de algo que não exista, entra aqui antes (regra da seção 12).
+- Todos os textos vêm do conteúdo por idioma (seção 12). Todos funcionam sem JavaScript, exceto o que está dito.
+
+| Componente | Variantes | Estados (padrão / hover / foco / ativo / desativado / carregando / erro) | Acessibilidade e responsivo |
+|---|---|---|---|
+| `ConsentBanner` | Tech (claro), Games (escuro) | padrão; botões **Aceitar** e **Recusar com o mesmo destaque** (mesma variante, mesmo tamanho, mesma ordem de foco lógica): hover, foco, ativo. Sem carregando (a escolha é local) e sem erro (falha de gravação = comporta-se como "sem escolha") | Não modal, não prende o foco, não cobre o conteúdo principal; `role="region"` com nome; texto com a divulgação do modo avançado; alvos ≥ 44 px; **não gera deslocamento de layout** (ocupa espaço reservado no fim do fluxo ou fica fixa sem empurrar o conteúdo); não esconde "Pausar animações"; no celular, no máximo 2 linhas de texto e os botões lado a lado ou empilhados sem rolagem horizontal; respeita `prefers-reduced-motion` (sem animação de entrada) |
+| `PrivacyPreferences` (no `Footer`, todas as páginas, também nas legais) | — | padrão, hover, foco, ativo | É um `button` (não link); nome acessível "Preferências de privacidade"; reabre a faixa e leva o foco a ela; `aria-live` polido ao salvar |
+| `StoreButtons` (estende `StoreBadge`) | em breve, disponível; Tech/Games | disponível: link com padrão, hover, foco, ativo; em breve: texto estático com data (nunca botão desativado) | Dois botões lado a lado ou empilhados no celular, alvos ≥ 44 px, texto diz a loja; selo oficial só com autorização por arquivo |
+| `QrBlock` | — | padrão | SVG com `role="img"` e texto alternativo ("QR code para baixar o PicoOrb"); texto "Aponte a câmera do celular" visível; só aparece em telas ≥ 1024 px; não é a única via (os botões continuam) |
+| `DownloadPage` (modelo de `/picoorb/baixar/`) | — | loja destacada (JS) / ambas iguais (sem JS) | O destaque é só visual **e** textual ("Seu aparelho"); sem redirecionamento; funciona sem JS |
+| `VideoPlayer` | — | cartaz (padrão), carregando, reproduzindo, erro (mostra o cartaz e um link para as capturas) | `<video controls preload="none" playsinline>`, sem início automático, legenda ou transcrição, controles nativos do navegador, cartaz com `alt`; peso: ver ADR-0013 |
+| `FaqList` | — | item fechado / aberto: hover, foco, ativo | `details` e `summary` nativos; ordem lógica; `FAQPage` só com as perguntas exibidas |
+| `ServicePage` (modelo de `/servicos/<nome>/`) | — | — | `h1` único; seções: o problema, quando faz sentido, como trabalhamos (3 a 4 passos em lista ordenada), perguntas frequentes, contato; sem jargão sem explicação (verificação de termos); contato por e-mail com assunto do serviço |
+| `CasePage` (modelo de `/casos/<nome>/`) | — | — | Reaproveita `CaseBand`, `PhoneFan` e `ScreenshotGallery`; só afirma o que está verificado |
+| `PressKit` (modelo de `/picoorb/imprensa/`) | — | link de download: padrão, hover, foco; arquivo indisponível = texto de erro com o caminho de volta | Lista de arquivos com nome, tipo e tamanho (texto); textos copiáveis; imagens com `alt` |
+| `ShareImage` (não é componente de tela) | por marca e idioma | — | Imagem 1200×630 gerada por script e commitada; texto alternativo vem do conteúdo; nunca entra na primeira carga |
+
+**Padrões de interação novos:** (1) a faixa não é um diálogo e não bloqueia nada; (2) nenhum evento de medição muda o que o visitante vê; (3) "Em breve" continua sendo texto, nunca botão; (4) nenhum padrão escuro (dark pattern): recusar custa o mesmo que aceitar, sem pré-marcação, sem texto que culpe.
+**Lacunas conhecidas desta extensão:** o texto final da faixa e das notas depende da aprovação do proprietário (FR-079); o peso real do `gtag.js` só se mede com a primeira entrega; vídeo e selos oficiais dependem de material e de autorização do proprietário.
