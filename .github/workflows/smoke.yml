@@ -1,0 +1,44 @@
+# Verifica toda semana (e sob demanda) se os dois sites no ar respondem como devem.
+# Falhou: abre (ou comenta em) uma issue. Só lê os sites; não publica nada.
+name: Smoke semanal
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - id: smoke
+        run: |
+          set +e
+          node tools/smoke/run.mjs all | tee "$RUNNER_TEMP/smoke.txt"
+          echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Abrir issue se algo falhou
+        if: steps.smoke.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Smoke: algo no ar divergiu do esperado"
+          body="$(printf 'Execução: %s/%s/actions/runs/%s\n\n```\n%s\n```\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$(cat "$RUNNER_TEMP/smoke.txt")")"
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi
+      - name: Falhar a execução se o smoke falhou
+        if: steps.smoke.outputs.status != '0'
+        run: exit 1
