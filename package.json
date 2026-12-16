@@ -1,0 +1,26 @@
+{
+  "name": "marcic-sites",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Sites da Marcic Tech (marcic.tech) e da Marcic Games (games.marcic.tech)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "workspaces": [
+    "packages/*",
+    "sites/*",
+    "tools/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @marcic/site-tech && npm run build -w @marcic/site-games",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "verify": "npm run verify --workspaces --if-present",
+    "verify:browser": "npm run verify:browser --workspaces --if-present",
+    "smoke": "npm run smoke --workspaces --if-present --"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3"
+  }
+}

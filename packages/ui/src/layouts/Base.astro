@@ -1,0 +1,44 @@
+---
+// Layout base compartilhado pelos dois sites. Nenhum texto em idioma fica aqui:
+// o conteúdo vem das páginas (ver ADR-0005). A CSP por <meta> bloqueia código em linha
+// (ADR-0001), por isso scripts e CSS são sempre arquivos do próprio domínio.
+export type Lang = "pt-BR" | "en" | "es";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Caminho de cada idioma da mesma página, por exemplo { "pt-BR": "/", en: "/en/", es: "/es/" } */
+  alternates: Record<Lang, string>;
+  skipLabel: string;
+}
+
+const { lang, title, description, alternates, skipLabel } = Astro.props;
+const site = Astro.site;
+if (!site) throw new Error("`site` precisa estar definido em astro.config.mjs (usado no canonical e no hreflang).");
+const canonical = new URL(alternates[lang], site).href;
+const hreflang: Record<Lang, string> = { "pt-BR": "pt-BR", en: "en", es: "es" };
+const csp =
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(Object.keys(alternates) as Lang[]).map((l) => (
+      <link rel="alternate" hreflang={hreflang[l]} href={new URL(alternates[l], site).href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates["pt-BR"], site).href} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{skipLabel}</a>
+    <main id="main"><slot /></main>
+    <script src="../scripts/lang.js"></script>
+  </body>
+</html>

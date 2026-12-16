@@ -1,0 +1,10 @@
+---
+import Base from "@marcic/ui/layouts/Base.astro";
+import "../styles/theme.css";
+const alternates = { "pt-BR": "/", en: "/en/", es: "/es/" } as const;
+---
+<Base lang="pt-BR" title="Marcic Games — esqueleto" description="Esqueleto técnico do site da Marcic Games." alternates={alternates} skipLabel="Pular para o conteúdo">
+  <h1>Marcic Games</h1>
+  <p>Jogos feitos para divertir (texto provisório do esqueleto).</p>
+  <nav aria-label="Language"><a href="/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</Base>

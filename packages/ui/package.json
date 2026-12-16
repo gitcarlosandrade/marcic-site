@@ -1,0 +1,11 @@
+{
+  "name": "@marcic/ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    "./layouts/*": "./src/layouts/*",
+    "./styles/*": "./src/styles/*",
+    "./scripts/*": "./src/scripts/*"
+  }
+}

@@ -1,0 +1,10 @@
+---
+import Base from "@marcic/ui/layouts/Base.astro";
+import "../../styles/theme.css";
+const alternates = { "pt-BR": "/", en: "/en/", es: "/es/" } as const;
+---
+<Base lang="en" title="Marcic Tech — skeleton" description="Technical skeleton of the Marcic Tech site." alternates={alternates} skipLabel="Skip to content">
+  <h1>Marcic Tech</h1>
+  <p>Apps, websites and platforms, in plain language (provisional skeleton text).</p>
+  <nav aria-label="Language"><a href="/" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</Base>
