@@ -1,6 +1,6 @@
 # Direção visual: Marcic Tech e Marcic Games (revisão 2)
 
-- Status: **revisão 2 aguardando aprovação do usuário.** A direção foi **escolhida pelo usuário em 2026-12-16** depois de navegar nos protótipos (Tech A e Games A); este documento ainda não foi aprovado. A revisão 1 (aprovada em 2026-12-16, "calor editorial" e "bloco divertido") foi rejeitada pelo usuário depois de ver o site publicado em avaliação: "não passa confiabilidade nem presença online". Ela continua no histórico do git.
+- Status: **revisão 2 aprovada pelo usuário em 2026-12-16** ("Aprovo"). A direção foi escolhida pelo usuário depois de navegar nos protótipos (Tech A e Games A). A revisão 1 (aprovada em 2026-12-16, "calor editorial" e "bloco divertido") foi rejeitada pelo usuário depois de ver o site publicado em avaliação: "não passa confiabilidade nem presença online". Ela continua no histórico do git.
 - Relacionados: [especificação](../requirements/sites-marcic.md) · [UX](ux-specification.md) · [brief de marca](brand-brief.md) · [design system](design-system.md) · [arquitetura](../architecture/sites-marcic.md)
 - Protótipos navegáveis (artefato privado do usuário no claude.ai, "Marcic conceitos de site"): quatro páginas estáticas com texto e arte reais. Não fazem parte do repositório e não foram publicadas nos sites.
 - Escopo: identidade das duas marcas (símbolo, nome, cor, tipografia, forma, movimento) e o que o design system implementa. A marca do jogo PicoOrb não muda.

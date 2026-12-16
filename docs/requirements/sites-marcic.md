@@ -1,6 +1,6 @@
 # Especificação: Sites da Marcic Tech e da Marcic Games
 
-- Status: **Aprovada pelo usuário em 2026-12-16 (rev. 2).** Revisão 2 incorpora as decisões do proprietário: todos os idiomas, símbolos obrigatórios no lançamento, nada do jogo em `marcic.tech`.
+- Status: **Aprovada pelo usuário em 2026-12-16 (rev. 3).** Revisão 2 incorporou as decisões do proprietário: todos os idiomas, símbolos obrigatórios no lançamento, nada do jogo em `marcic.tech`. **Revisão 3** (aprovada em 2026-12-16 junto com o plano rev. 3) mudou só: FR-074 e AC-046 (cena do PicoOrb no topo da Games), NFR-003 e AC-060 (pausa de movimento automático), NFR-005 e AC-048 (arte fora da primeira tela e personagens do topo ≤ 150 KB). Nenhum outro requisito mudou.
 - Fase: 2 (Specification) · Escopo: site da **Marcic Tech** (`marcic.tech`), site da **Marcic Games** (`games.marcic.tech`) e preservação das URLs legadas do PicoOrb
 - Relacionados: [descoberta](../product/discovery.md) · [brief de marca](../design/brand-brief.md) · [auditoria](../audit/2026-12-16-audit.md) · [visual-qa](../design/visual-qa.md) · [design system extraído](../design/design-system-extract-2026-12-16.md) · [UX](../design/ux-specification.md) · [status SDD](../sdd-status.md)
 - Este documento descreve **o quê e por quê**. Tecnologias, hospedagem de imagens, estrutura de repositórios e mecanismo de idioma pertencem ao `/architect`.
@@ -111,16 +111,16 @@ Todos os idiomas são obrigatórios para o lançamento. Isso é o maior risco de
 | FR-071 | O calendário de criação e aprovação dos símbolos faz parte do plano de implementação e vem **antes** da construção das páginas; **não há alternativa de lançar só com o nome**. | M | Decisão do usuário (2026-12-16) |
 | FR-072 | Os dois sites compartilham os **mesmos nomes de tokens e componentes** com valores visuais independentes; mudar um token compartilhado atualiza os dois sites. | M | Brief (base comum) |
 | FR-073 | A Marcic Tech usa verde-petróleo como base e laranja pontual; o laranja não é usado como cor de texto sobre fundo claro (contraste). | M | Brief, cálculo de contraste |
-| FR-074 | O PicoOrb mantém o orbe neon como identidade do jogo na página do jogo, sem tornar o orbe a identidade do estúdio. | M | Brief |
+| FR-074 | O PicoOrb mantém o orbe neon como identidade do jogo na página do jogo. O orbe **não é o logo nem o símbolo do estúdio**; enquanto o PicoOrb for o jogo em destaque, a cena do jogo (Pico, chefes e orbe) pode ser o destaque do topo da página inicial da Games. *(rev. 3)* | M | Brief; decisão do usuário (direção visual rev. 2) |
 
 ## 4. Requisitos não funcionais
 | ID | Categoria | Requisito (mensurável) |
 |---|---|---|
 | NFR-001 | Acessibilidade | WCAG 2.2 AA em todas as páginas: 0 violações críticas na varredura automatizada e passagem manual de teclado nos modelos de página; contraste ≥ 4,5:1 para texto e ≥ 3:1 para elementos de interface; alvos clicáveis ≥ 24×24 px (ações principais ≥ 44 px). |
 | NFR-002 | Acessibilidade | Todas as funções operáveis só por teclado; foco visível (contorno ≥ 2 px e ≥ 3:1); link "pular para o conteúdo"; ordem de foco lógica; `lang` correto em cada página e em cada trecho em outro idioma. |
-| NFR-003 | Acessibilidade | Nenhuma animação roda com `prefers-reduced-motion`; nada pisca mais de 3 vezes por segundo; informação nunca é transmitida só por cor. |
+| NFR-003 | Acessibilidade | Nenhuma animação roda com `prefers-reduced-motion`; nada pisca mais de 3 vezes por segundo; informação nunca é transmitida só por cor. Movimento que começa sozinho e dura mais de 5 s tem um controle visível, operável por teclado, para pausá-lo (WCAG 2.2.2); o movimento nunca é necessário para entender o conteúdo. *(rev. 3)* |
 | NFR-004 | Desempenho | Em celular médio com 4G lenta (laboratório): LCP ≤ 2,5 s, CLS ≤ 0,1, INP ≤ 200 ms e pontuação Lighthouse de desempenho ≥ 90 em toda página. |
-| NFR-005 | Desempenho | Primeiro carregamento ≤ 600 KB transferidos (HTML+CSS+JS ≤ 100 KB comprimidos); nenhuma imagem > 200 KB; todas com largura e altura declaradas e tamanhos responsivos. |
+| NFR-005 | Desempenho | Primeiro carregamento ≤ 600 KB transferidos (HTML+CSS+JS ≤ 100 KB comprimidos); nenhuma imagem > 200 KB; todas com largura e altura declaradas e tamanhos responsivos. Imagens fora da primeira tela usam carregamento sob demanda; os personagens da primeira tela da página inicial da Games somam ≤ 150 KB. *(rev. 3)* |
 | NFR-006 | Robustez | Conteúdo e navegação funcionam sem JavaScript; se houver JS, ≤ 20 KB comprimidos e só para melhorias (por exemplo, sugestão de idioma). |
 | NFR-007 | Privacidade | No primeiro carregamento, 0 cookies e 0 requisições a domínios de terceiros (só domínios controlados pelo proprietário); fontes e imagens servidas pelo próprio site ou por um domínio sob controle dele. |
 | NFR-008 | Segurança | Acesso só por HTTPS (HTTP redireciona), sem conteúdo misto; links externos com `rel="noopener"`; nenhum segredo no repositório; nenhuma coleta de dados do visitante. |
@@ -249,9 +249,9 @@ Não há contas, sessões nem dados por tenant. A "autorização" real é o cont
 | AC-043 | FR-070, FR-071 | Dado o dia 2027-01-07 / Quando verifico os dois sites / Então ambos mostram símbolo + nome aprovados pelo proprietário; e o plano mostra a data dos símbolos antes do início das páginas. |
 | AC-044 | FR-072 | Dado um token compartilhado alterado / Quando publico os dois sites / Então ambos refletem o novo valor; dado uma troca de cor da Tech, a Games não muda. |
 | AC-045 | FR-073, NFR-001 | Dado a Marcic Tech / Quando meço o contraste das combinações usadas / Então nenhum texto laranja sobre fundo claro e todos os pares ≥ 4,5:1 (3:1 para elementos de interface). |
-| AC-046 | FR-074 | Dado a página do PicoOrb / Quando vejo o orbe / Então ele aparece como identidade do jogo; a página inicial da Games não o usa como logo do estúdio. |
+| AC-046 | FR-074 | Dado a página do PicoOrb / Quando vejo o orbe / Então ele aparece como identidade do jogo; a página inicial da Games não o usa como logo nem como símbolo do estúdio (a cena do jogo no topo é conteúdo, não identidade do estúdio). |
 | AC-047 | NFR-001, NFR-002 | Dado cada modelo de página / Quando passo por teclado e rodo a varredura automática / Então 0 violações críticas, foco visível e link "pular para o conteúdo" funcionando. |
-| AC-048 | NFR-004, NFR-005 | Dado Lighthouse móvel em cada página / Quando mede / Então desempenho ≥ 90, LCP ≤ 2,5 s, CLS ≤ 0,1 e ≤ 600 KB no primeiro carregamento. |
+| AC-048 | NFR-004, NFR-005 | Dado Lighthouse móvel em cada página / Quando mede / Então desempenho ≥ 90, LCP ≤ 2,5 s, CLS ≤ 0,1 e ≤ 600 KB no primeiro carregamento; as imagens fora da primeira tela têm `loading="lazy"` e os personagens da primeira tela da Games somam ≤ 150 KB. |
 | AC-049 | NFR-006 | Dado JavaScript desativado / Quando navego / Então todo o conteúdo e a navegação funcionam. |
 | AC-050 | NFR-008 | Dado `http://` de cada domínio / Quando acesso / Então redireciona para `https://` e não há conteúdo misto. |
 | AC-051 | NFR-010 | Dado 320, 768 e 1920 px, e zoom de 200% / Quando navego por todas as páginas / Então não há rolagem horizontal nem conteúdo cortado. |
@@ -263,6 +263,7 @@ Não há contas, sessões nem dados por tenant. A "autorização" real é o cont
 | AC-057 | FR-067 | Dado `marcic.tech` / Quando percorro todas as páginas e o mapa do site / Então não há página, texto de produto, política ou suporte do PicoOrb além das URLs de compatibilidade e do link na seção de produtos. |
 | AC-058 | FR-068, NFR-018 | Dado que a verificação do novo endereço não passou / Quando alguém tenta ativar o redirecionamento das URLs antigas / Então a ativação não é feita; e, em um ensaio de reversão, as páginas completas voltam a `marcic.tech` em ≤ 1 hora. |
 | AC-059 | FR-066 | Dado um pedido de remoção das URLs antigas / Quando o proprietário não aprovou com evidência de que as versões antigas saíram de uso / Então elas permanecem. |
+| AC-060 | NFR-003 | Dado a página inicial da Games com movimento automático (orbe e personagens) / Quando navego só por teclado / Então encontro o botão "Pausar animações", ele para o movimento e "Retomar animações" o reativa; com `prefers-reduced-motion: reduce` nada se move e o botão não aparece. *(rev. 3)* |
 
 ## 8. Rastreabilidade
 | Requisito | Critérios |
@@ -315,7 +316,7 @@ Não há contas, sessões nem dados por tenant. A "autorização" real é o cont
 | FR-073 | AC-045 |
 | FR-074 | AC-046 |
 | NFR-001, NFR-002 | AC-045, AC-047 |
-| NFR-003 | AC-018 |
+| NFR-003 | AC-018, AC-060 |
 | NFR-004, NFR-005 | AC-048 |
 | NFR-006 | AC-049 |
 | NFR-007 | AC-017 |

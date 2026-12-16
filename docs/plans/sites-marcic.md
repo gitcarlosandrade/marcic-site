@@ -1,6 +1,6 @@
 # Plano de implementação: Sites da Marcic Tech e da Marcic Games
 
-- Status: **Aprovado pelo usuário em 2026-12-16**, com as decisões D1 a D4 (todas no padrão recomendado). A implementação começa quando o usuário rodar `/implement`.
+- Status: **Aprovado pelo usuário em 2026-12-16**, com as decisões D1 a D4 (todas no padrão recomendado). **Revisão 3 (nova identidade visual, §2A) aprovada pelo usuário em 2026-12-16**, junto com a revisão 3 da especificação e a decisão D5. A implementação das tarefas R- começa quando o usuário rodar `/implement`.
 - Especificação: [requirements/sites-marcic.md](../requirements/sites-marcic.md) rev. 2 · UX: [design/ux-specification.md](../design/ux-specification.md)
 - Arquitetura e ADRs (aceitos): [architecture/sites-marcic.md](../architecture/sites-marcic.md) · [ADR-0001](../adr/0001-hospedagem-e-dns.md) a [ADR-0007](../adr/0007-verificacoes-e-continuidade.md)
 - Design aprovado: [visual-direction.md](../design/visual-direction.md) · [design-system.md](../design/design-system.md)
@@ -11,7 +11,7 @@
 1. **Nada de `docs/` nem de código-fonte entra em `main` antes do T-37.** Hoje o GitHub Pages publica a raiz da branch `main`; um merge precoce os publicaria em `marcic.tech`. O único merge anterior é o da branch mínima `cutover/neutro` (cópia do site atual em `legacy/` e um fluxo mínimo). O T-37 é feito **cedo** (12-19 a 12-21): troca a origem do Pages para GitHub Actions publicando o site atual idêntico, e a partir daí `main` está livre e `docs/` nunca é servido. O resto do trabalho fica em `feature/sites-v2`. Toda tarefa que publica a partir de `main` depende do T-37 (conferido por script).
 2. **Commits, pushes e pull requests** só quando você pedir: ao fim de cada incremento eu proponho o commit e espero o seu "go".
 3. **Ações com aprovação específica** (marcadas **[aprovação]** ou **[você]** na tabela): criar o repositório `marcic-games-site`, a chave de implantação, o registro DNS `games`, a tag `legado-2026-12-16`, o cutover neutro (T-37) e a troca de origem do Pages, a proteção de `main`, o download dos selos, e a publicação dos stubs (T-71) e a do Tech novo (T-72). Aprovar este plano **não** aprova essas ações; cada uma é pedida na hora, com o comando ou valor exato, e registrada em `docs/sdd-status.md`.
-4. **Fora do escopo do plano** (não serão feitos): casos e depoimentos, blog, press kit, tema escuro, CNPJ e redes sociais (entram só como configuração opcional quando você fornecer), DMARC, renovação do domínio (lembretes no T-93).
+4. **Fora do escopo do plano** (não serão feitos): casos e depoimentos, blog, press kit, alternância de tema (a Games é escura por desenho desde a direção visual rev. 2; a Tech é só clara), CNPJ e redes sociais (entram só como configuração opcional quando você fornecer), DMARC, renovação do domínio (lembretes no T-93).
 
 ## 1. Visão geral dos incrementos e calendário
 Hoje é quarta-feira, 2026-12-16. Lançamento: sexta, 2027-01-08. Congelamento: 2027-01-04. A pré-venda da iOS é publicada até 2027-01-06. O calendário abaixo considera os feriados de 24–25/12 e 31/12–01/01 como dias de pouco trabalho (**premissa**: você confirma sua disponibilidade).
@@ -83,13 +83,54 @@ Legenda de tamanho: S ≤ 2 h; M ≤ meio dia; L ≥ 1 dia. Os comandos `npm run
 | T-92 | **Lançamento (2027-01-08):** com o jogo no ar nas lojas, você me envia os links; trocar `estado` para `disponivel`, adicionar links dos selos, publicar (≤ 1 h) e rodar a fumaça | T-91, T-53 | AC-030, AC-031 | Alterar um arquivo de dados; publicação; fumaça | `npm run build` · `npm run smoke` | S | Links das lojas só existem no dia; manter "Em breve" até lá | ☐ |
 | T-93 | Documentação final: README (setup, execução, testes, publicação, reversão), atualizar arquitetura, ADRs e design system ao que foi construído, `docs/sdd-status.md`, lembretes (renovação do domínio em 2027-10-09, DMARC, remoção futura das URLs antigas) | T-92 | — | Revisão de links dos documentos | verificação de links dos docs (script) | M | Documentação defasar | ☐ |
 
+## 2A. Revisão 3 do plano: nova identidade visual (aprovada em 2026-12-16)
+**Origem:** o usuário rejeitou o design e os textos publicados em avaliação e, em 2026-12-16, escolheu a direção dos protótipos navegáveis (Tech "editorial leve", Games "cenário do jogo") e aprovou [visual-direction.md](../design/visual-direction.md) e [design-system.md](../design/design-system.md) rev. 2. Esta seção diz **como construir isso** e o que muda no restante do plano. Execução ainda não iniciada.
+
+### 2A.1 Mudanças na especificação (rev. 3, aprovada e aplicada em 2026-12-16)
+A especificação aprovada não podia ser alterada em silêncio; por isso estes três pontos passaram pelo seu "go" (dado) antes de entrar no documento. Três pontos entram em conflito ou precisam de reforço:
+| Item | Texto atual | Proposta | Por quê |
+|---|---|---|---|
+| FR-074 e AC-046 | O orbe é a identidade do **jogo**, "sem tornar o orbe a identidade do estúdio"; a home da Games não o usa como logo | Manter a regra do **logo** (o orbe não é o logo do estúdio) e permitir a **cena do PicoOrb** (Pico, chefes, orbe) como destaque do topo da home da Games, enquanto o PicoOrb for o jogo em destaque | A direção aprovada coloca a arte do jogo no topo; o AC-046 continua verdadeiro à letra, mas FR-074 perde o sentido sem esta frase |
+| NFR-003 | Nenhuma animação roda com `prefers-reduced-motion`; nada pisca mais de 3 vezes por segundo | Acrescentar: movimento que começa sozinho e dura mais de 5 s tem controle visível para pausar (WCAG 2.2.2); o movimento nunca é necessário para entender o conteúdo | A Games tem orbe e personagens em laço |
+| NFR-005 / AC-048 | ≤ 600 KB no primeiro carregamento; nenhuma imagem > 200 KB | Sem mudança de número; esclarecer que imagens fora da primeira tela (fila de chefes, telas do jogo) usam carregamento preguiçoso e que os personagens do topo somam ≤ 150 KB | Os dois sites passam a ter mais arte |
+FR-070 (símbolos), FR-016, NFR-006 (JavaScript ≤ 20 KB só para melhorias) e NFR-007 (zero terceiros) **não mudam**; o movimento cabe dentro deles.
+
+### 2A.2 Tarefas (identificadas com R-; substituem ou refazem o que está indicado)
+| ID | Tarefa | Depende de | Refaz | Validação (executada, com saída observada) | Tam. | Risco | Estado |
+|---|---|---|---|---|---|---|---|
+| R-01 | **[você]** Aprovar esta revisão do plano e a especificação rev. 3 (§2A.1); eu aplico as três mudanças no documento e registro em `docs/sdd-status.md` | — | — | Registro da aprovação | S | Atrasar tudo abaixo | ☑ (2026-12-16) |
+| R-02 | Estender `tools/media` para gerar derivados WebP de **Pico e dos 7 chefes** (a partir de `…/tap_the_dot/assets/images/{pico,bosses}`, **somente leitura**; originais nunca entram no repositório), até 60 KB cada; `alt` por idioma | R-01 | T-51 (estende) | `npm run verify -- media` (orçamento ≤ 200 KB cada) e a soma dos personagens do topo ≤ 150 KB | M | Peso no celular; arte com bordas ruins | ☐ |
+| R-03 | Tokens e temas conforme o design system rev. 2: `theme.css` dos dois sites (Games com `color-scheme: dark`), fonte Instrument Serif no lugar da Fraunces, remover o laranja da Tech; atualizar o cálculo de contraste de `tools/checks` com os pares do §4 do design system | R-01 | T-12 | `npm test -w tools/checks` (contraste de todos os pares do §4 ≥ 4,5 e ≥ 3) · `npm run build` | M | Valor divergente do documento (o CSS passa a valer) | ☐ |
+| R-04 | Componentes novos e revisados: `CaseBand`, `PhoneFan`, `OrbDuel`, `MotionToggle`, `BossLine`; `ServiceItem` (preenchimento no hover/foco), `Button` (amarelo com sombra inferior na Games, tinta na Tech), `Header`/`Logo` | R-03 | T-13 (parte) | Build e `npm run typecheck`; revisão visual no navegador dos estados padrão, hover, foco e pressionado | L | Escopo; manter só o que o design system lista | ☐ |
+| R-05 | Camada de movimento: `/assets/motion.js` (externo, sem script em linha, CSP intacta), divisão do título em palavras **no build**, revelação sem esconder conteúdo, barra de progresso, leque de telas por rolagem, laço do orbe só visível e com a aba ativa, `MotionToggle`; sem JS ou com `prefers-reduced-motion` tudo aparece completo e parado | R-04 | — (novo) | Testes de navegador: com `reduce` o orbe fica parado e o botão não aparece; com JS desligado a página é completa; o botão pausa e retoma; peso do JS ≤ 20 KB comprimidos | L | Deslocamento de layout; INP; laço rodando fora da tela | ☐ |
+| R-06 | Home da Games e página do PicoOrb na nova direção (hero com `OrbDuel`, fila de chefes, bloco do jogo, selos "em breve" como texto), mantendo os textos legais e as URLs | R-02, R-05 | T-50, T-52 (visual) | `npm run verify:browser -- games` (ordem, links, CLS ≤ 0,1) · `npm run verify` | L | Hero pesado em celular simples | ☐ |
+| R-07 | Home da Tech na nova direção (hero editorial, 4 serviços, `CaseBand` com o PicoOrb, "Quem somos" com espaço para a foto, contato); a foto e o caso dependem da sua resposta (ver §2A.4) | R-04, R-05 | T-62 (visual) | `npm run verify:browser -- tech` · `npm run verify` | L | Sem foto e sem caso a página perde a prova | ☐ |
+| R-08 | **Símbolos refeitos** para a nova paleta e tipografia: duas propostas por marca em SVG até **2026-12-22**; sua escolha até **12-24** (T-41, sem mudança de data) | R-03 | T-40 (refaz) | Revisão visual (cabeçalho, 32 px, favicon) | M | Caminho crítico; escolha sua | ☐ |
+| R-09 | Textos: revisar os textos das duas homes a partir das propostas dos protótipos (todas ainda `draft`; **você aprova**), mantendo o limite de 60 palavras por serviço e a lista de termos de controle | R-01 | T-60 (revisão), T-50 | `npm run verify -- terms` | M | Você já rejeitou os textos da v2; reservar tempo para ida e volta | ☐ |
+| R-10 | Verificações novas no `tools/checks` e na CI: botão de pausa presente na Games, `reduce` sem animação, página legível sem JS, JS ≤ 20 KB, peso do primeiro carregamento ≤ 600 KB, imagens fora da primeira tela com `loading="lazy"` | R-05 | T-20 (amplia) | Cada verificação com um caso que passa e um que falha de propósito | M | Falso positivo | ☐ |
+| R-11 | **Comparação com referências e `/visual-qa`** (Tier 3) nos dois sites, renderizados: lado a lado com thoughtbot, Metalab, Supercell e Devolver (captura nova, aberta no navegador); nota ≥ 4,0 sem defeito crítico; **e a sua avaliação no navegador** antes de qualquer remoção do `noindex` | R-06, R-07, R-10 | T-82 (adianta) | Relatório em `docs/design/visual-qa.md` com capturas; sua aprovação registrada | L | Repetir o erro anterior: só checar o técnico | ☐ |
+| R-12 | **[aprovação específica]** Publicar a nova versão **em modo de avaliação** (`noindex`, `draft`) nos dois endereços para você avaliar no navegador, com ensaio de reversão registrado; remover o modo de avaliação só em T-91, depois de você aprovar os textos | R-11 | T-72 (parte) | Fumaça em produção nos dois domínios; reversão por `git revert` (meta ≤ 15 min) | M | Trocar o site já no ar | ☐ |
+
+### 2A.3 Efeito no restante do plano
+- **Sem mudança:** T-30 a T-37 (publicação, DNS, certificado), T-70/T-71 (páginas de compatibilidade das URLs antigas), T-73/T-74 (lojas e AdMob), T-84, T-90 a T-93. Os endereços e os textos legais não dependem da identidade visual.
+- **Superadas ou refeitas:** T-12, T-40, T-50, T-52, T-60 e T-62 na parte visual (ver coluna "Refaz").
+- **Calendário (estimativa; premissa a confirmar):** R-02 e R-03 em 12-17 → 12-18; R-04 e R-05 em 12-18 → 12-20; R-06 e R-07 em 12-20 → 12-23; R-08 propostas em 12-22 e escolha em 12-24; R-09 e R-11 em 12-23 → 12-30; R-12 em 12-30 → 01-02. O restante (I7 a I9, textos pt em 12-30, traduções em 01-02, congelamento em 01-04) **não muda de data**. A folga que o plano tinha entre 12-26 e 01-02 é consumida pela refação; cada dia de atraso empurra o QA para dentro do congelamento.
+- **Novo risco P15:** a refação consome a folga e os feriados de 24–25/12 e 31/12–01/01 reduzem o ritmo. Mitigação: o Games legal e as URLs antigas já estão no ar e não dependem desta revisão; se faltar tempo, cortar o movimento da Tech (barra e leque) antes de cortar a arte da Games. **Reversão:** `techSource`/`git revert` devolvem o estado atual em minutos.
+
+### 2A.4 O que preciso de você
+1. **Aprovar esta revisão do plano e a especificação rev. 3** (R-01).
+2. **Autorizar a foto e o nome do fundador** na Tech (ou confirmar que fica o espaço reservado) e **confirmar o PicoOrb como caso da Marcic Tech**.
+3. **Razão social e CNPJ** para o rodapé (opcional; só aparecem se enviados).
+4. **Escolher os símbolos até 12-24** (R-08) e **revisar os textos** (R-09, prazo 12-30 para a Tech).
+5. **Decisão D5 (aprovada no padrão recomendado):** publicar em avaliação (R-12) só com o seu "go" explícito a cada publicação, em vez de seguir sozinho até o ar.
+
 ## 3. Dependências novas
 Todas com versão exata e `package-lock.json`; licenças e versões consultadas no npm em 2026-12-16. Custo recorrente: R$ 0 (Actions gratuitas em repositório público).
 | Pacote/serviço | Por quê | Licença | Alternativas |
 |---|---|---|---|
 | `astro` 7.5.2 e `@astrojs/sitemap` 3.7.8 | Gerador estático e `sitemap.xml` (ADR-0002) | MIT | Eleventy 3.1.8 (contingência), HTML à mão |
 | `typescript` e `@astrojs/check` | Tipos estritos e esquemas de conteúdo | Apache-2.0 / MIT | — |
-| `@fontsource-variable/fraunces`, `dm-sans`, `bricolage-grotesque`, `figtree` | Fontes próprias, sem terceiros (NFR-007) | OFL-1.1 | Fontes do sistema (perde identidade) |
+| `@fontsource/instrument-serif` (Tech, substitui `@fontsource-variable/fraunces`), `@fontsource-variable/dm-sans`, `bricolage-grotesque`, `figtree` | Fontes próprias, sem terceiros (NFR-007) | OFL-1.1 | Fontes do sistema (perde identidade) |
 | `sharp` 0.35.6 | Derivados de imagem, favicon e imagem de compartilhamento | Apache-2.0 | `squoosh`, ImageMagick local |
 | `html-validate` 11.29.0 | Validação de HTML (NFR-017) | MIT | validador W3C (Java) |
 | `playwright` 1.66.0 e `@axe-core/playwright` 4.14.1 | Testes de navegador (CSP, cookies, teclado) e axe | Apache-2.0 / MPL-2.0 (ferramenta de desenvolvimento; não é distribuída) | Cypress (mais pesado) |
@@ -115,13 +156,14 @@ Não há outras dependências em tempo de execução: o site não carrega códig
 | P12 | Chave de implantação vaza | Publicação indevida no Games | Escopo de um repositório; só em `main`; rotação | Remover a chave e gerar outra |
 | P13 | Pouca disponibilidade nos feriados | Atrasos | Calendário com buffer (T-85, 01-02 a 01-04) | Cortar Should, nunca Must |
 | P14 | Informações pessoais no repositório público | Privacidade | T-01 (decisão D1) | Remover do histórico (só com aprovação) |
+| P15 | A refação da identidade (§2A) consome a folga do calendário | Empurra o QA para dentro do congelamento | Games legal e URLs antigas já no ar e independentes; cortar movimento da Tech antes da arte da Games | `git revert`; `techSource` volta ao estado anterior |
 
 ## 5. Definition of Done
 **Por incremento:** tarefas feitas; testes escritos e **executados com a saída observada**; tipos e verificações sem alertas novos; critérios do incremento verificados com evidência; documentação do incremento atualizada; proposta de commit apresentada.
 **Do plano:**
 - [ ] Todas as tarefas feitas; testes escritos e passando (comandos executados e saída registrada)
 - [ ] Lint, tipos e verificações próprias limpos; `npm audit` sem vulnerabilidades altas ou críticas
-- [ ] Os 59 critérios de aceitação verificados, com evidência ligada na tabela de cobertura
+- [ ] Os 60 critérios de aceitação verificados, com evidência ligada na tabela de cobertura
 - [ ] Documentação e ADRs atualizados ao que foi construído (README com setup, execução, testes, publicação e reversão)
 - [ ] `/visual-qa` executado nos dois sites, nota ≥ 4,0, sem defeito crítico de acessibilidade, funcional ou responsivo; `docs/design/` atualizado
 - [ ] Ensaio de reversão registrado (≤ 1 h)
@@ -149,7 +191,7 @@ Não há outras dependências em tempo de execução: o site não carrega códig
 | Opcional, quando tiver | CNPJ, razão social, rede social (aparecem só se configurados), foto de "Quem somos" |
 
 ## 7. Verificação da cobertura
-Cada critério de aceitação (AC-001 a AC-059) tem ao menos uma tarefa. O quadro foi gerado por script a partir da coluna "ACs" da tabela (59 de 59 cobertos; nenhuma referência a critério inexistente; dependências sem ciclo).
+Cada critério de aceitação (AC-001 a AC-060) tem ao menos uma tarefa (AC-060, da rev. 3 da especificação, é coberto por R-05 e R-10; o quadro abaixo foi gerado antes da rev. 3 e não o lista). O quadro foi gerado por script a partir da coluna "ACs" da tabela (59 de 59 cobertos; nenhuma referência a critério inexistente; dependências sem ciclo).
 | AC | Tarefa(s) |
 |---|---|
 | AC-001 | T-30, T-35, T-62, T-72 |
@@ -211,6 +253,7 @@ Cada critério de aceitação (AC-001 a AC-059) tem ao menos uma tarefa. O quadr
 | AC-057 | T-70, T-72 |
 | AC-058 | T-32, T-36, T-37, T-71 |
 | AC-059 | T-20, T-70 |
+| AC-060 (rev. 3) | R-05, R-10 |
 
 Observações: AC-022 e AC-043 dependem de ação humana sua (teste de leitura; escolha dos símbolos). AC-053 é verificado em 2027-01-07. Critérios de qualidade visual e de acessibilidade dependem também do `/visual-qa` (T-82), que não é automatizável por completo.
 

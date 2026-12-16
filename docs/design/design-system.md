@@ -1,6 +1,6 @@
 # Design System: Marcic Tech e Marcic Games
 
-- Status: **revisão 2 aguardando aprovação** (acompanha a [direção visual rev. 2](visual-direction.md), escolhida pelo usuário em 2026-12-16). A revisão 1, aprovada no mesmo dia, foi rejeitada pelo usuário e permanece no histórico do git
+- Status: **revisão 2 aprovada pelo usuário em 2026-12-16** (acompanha a [direção visual rev. 2](visual-direction.md), escolhida pelo usuário em 2026-12-16). A revisão 1, aprovada no mesmo dia, foi rejeitada pelo usuário e permanece no histórico do git
 - Mode: **new** (o sistema atual, extraído em 2026-12-16, está em [design-system-extract-2026-12-16.md](design-system-extract-2026-12-16.md) e serve de linha de base; ele é substituído)
 - Visual direction: [visual-direction.md](visual-direction.md) · Stack: Astro 7 estático + CSS próprio com variáveis (sem biblioteca de componentes, sem Tailwind), componentes `.astro` em `packages/ui` ([ADR-0002](../adr/0002-gerador-de-site.md), [ADR-0003](../adr/0003-repositorio-e-publicacao.md))
 
