@@ -1,0 +1,7 @@
+---
+// Link dentro do texto. Link externo ganha `rel` seguro; abrir em nova aba só quando pedido.
+interface Props { href: string; external?: boolean; newTab?: boolean }
+const { href, external = false, newTab = false } = Astro.props;
+const rel = external || newTab ? "noopener noreferrer" : undefined;
+---
+<a class="text-link" href={href} rel={rel} target={newTab ? "_blank" : undefined}><slot /></a>

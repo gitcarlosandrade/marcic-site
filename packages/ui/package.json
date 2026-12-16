@@ -5,7 +5,15 @@
   "type": "module",
   "exports": {
     "./layouts/*": "./src/layouts/*",
+    "./components/*": "./src/components/*",
+    "./content/*": "./src/content/*",
+    "./i18n/*": "./src/i18n/*",
+    "./lib/*": "./src/lib/*",
     "./styles/*": "./src/styles/*",
-    "./scripts/*": "./src/scripts/*"
+    "./scripts/*": "./src/scripts/*",
+    "./config.ts": "./src/config.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/"
   }
 }

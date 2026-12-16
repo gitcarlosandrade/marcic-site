@@ -1,0 +1,28 @@
+// Configuração de cada site, lida pelos componentes compartilhados.
+import type { Lang } from "./i18n/lang.ts";
+
+export interface NavItem {
+  /** Caminho sem prefixo de idioma, com âncora opcional (ex.: "/#contato"). */
+  path: string;
+  label: Record<Lang, string>;
+}
+
+export interface SiteConfig {
+  id: "tech" | "games";
+  /** Nome da marca como aparece no cabeçalho e no rodapé. */
+  name: string;
+  /** Origem pública do site, sem barra final (ex.: "https://marcic.tech"). */
+  origin: string;
+  email: string;
+  nav: NavItem[];
+  /** Ano inicial do "©" (fixo, para o build ser determinístico). */
+  copyrightYear: number;
+  /** Linha legal depois do ano (ex.: "Marcic Tech"). */
+  legalOwner: string;
+  /** Só a Marcic Games informa de quem é estúdio. */
+  studioOf?: { name: string; href: string };
+  /** Dados opcionais: só aparecem no rodapé quando preenchidos (FR-009, FR-010). */
+  razaoSocial?: string;
+  cnpj?: string;
+  social?: { label: string; url: string }[];
+}

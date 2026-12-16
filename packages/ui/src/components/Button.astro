@@ -1,0 +1,14 @@
+---
+// Link com aparência de botão (navegação) ou <button> real (ação). Nunca <div> clicável.
+interface Props {
+  variant?: "primary" | "accent" | "secondary";
+  href?: string;
+  type?: "button" | "submit";
+  disabled?: boolean;
+}
+const { variant = "primary", href, type = "button", disabled = false } = Astro.props;
+const cls = `btn btn--${variant}`;
+---
+{href && !disabled
+  ? <a class={cls} href={href}><slot /></a>
+  : <button class={cls} type={type} disabled={disabled}><slot /></button>}

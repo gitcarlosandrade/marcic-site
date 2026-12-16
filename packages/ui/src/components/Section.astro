@@ -1,0 +1,15 @@
+---
+interface Props {
+  /** Identificador para âncoras e `aria-labelledby`; também é o id do título. */
+  id: string;
+  title: string;
+  tone?: "default" | "sunken" | "band";
+}
+const { id, title, tone = "default" } = Astro.props;
+---
+<section class={`section section--${tone}`} aria-labelledby={`${id}-title`} id={id}>
+  <div class="section__inner">
+    <h2 id={`${id}-title`}>{title}</h2>
+    <slot />
+  </div>
+</section>

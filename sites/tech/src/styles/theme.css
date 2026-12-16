@@ -1,4 +1,6 @@
-/* Tema da Marcic Tech (esqueleto: só fontes e cores de teste; os tokens completos entram na T-12). */
+/* Tema da Marcic Tech: "calor editorial" (docs/design/visual-direction.md §5).
+   Valores de cor medidos em docs/design/design-system.md §4; o verificador de contraste
+   (tools/checks) lê este arquivo e falha se algum par exigido ficar abaixo do mínimo. */
 @font-face {
   font-family: "Fraunces Variable";
   font-style: normal;
@@ -15,9 +17,48 @@
   src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2-variations");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
 }
-:root { --font-heading: "Fraunces Variable", Georgia, serif; --font-body: "DM Sans Variable", system-ui, sans-serif; --color-bg: #faf8f5; --color-text: #1c1b1a; }
-body { margin: 0; font-family: var(--font-body); background: var(--color-bg); color: var(--color-text); }
-h1 { font-family: var(--font-heading); font-weight: 700; }
-main { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; }
-.skip-link { position: absolute; left: -999px; }
-.skip-link:focus { left: 1rem; top: 1rem; }
+
+:root {
+  /* Fontes */
+  --font-heading: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+  --font-weight-heavy: 700;
+
+  /* Cor (tema claro) */
+  --color-bg: #faf8f5;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f1ede6;
+  --color-text: #1c1b1a;
+  --color-text-muted: #55524d;
+  --color-border: #d9d3c9;
+  --color-border-strong: #6b665f;
+  --color-primary: #0b6e75;
+  --color-primary-hover: #095a60;
+  --color-on-primary: #ffffff;
+  --color-accent: #f26b1d;
+  --color-accent-hover: #e85f10;
+  --color-on-accent: #1c1b1a;
+  --color-secondary: #7fe0d0;
+  --color-on-secondary: #0f2a2c;
+  --color-band: #0f2a2c;
+  --color-on-band: #f4f1ea;
+  --color-success: #1e7b3a;
+  --color-warning: #8a5a00;
+  --color-error: #b3261e;
+  --color-info: #0b6e75;
+  --color-focus: #1c1b1a;
+
+  /* Forma */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-none: none;
+  --shadow-raised: 0 8px 24px rgb(28 27 26 / 0.1);
+  --shadow-hard: none;
+  --container-wide: 68rem;
+}

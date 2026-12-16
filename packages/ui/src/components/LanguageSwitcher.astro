@@ -1,0 +1,26 @@
+---
+import { LANGS, LANG_LABEL, type Lang } from "../i18n/lang.ts";
+import { ui } from "../i18n/ui.ts";
+
+interface Props {
+  current: Lang;
+  /** Endereço de cada idioma da MESMA página (vem de `alternatesFor`). */
+  alternates: Record<Lang, string>;
+}
+const { current, alternates } = Astro.props;
+---
+<nav class="lang-switcher" aria-label={ui[current].languageNavLabel}>
+  <ul>
+    {LANGS.map((l) => (
+      <li>
+        <a
+          href={alternates[l]}
+          lang={l}
+          hreflang={l}
+          data-choose={l}
+          aria-current={l === current ? "page" : undefined}
+        >{LANG_LABEL[l]}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

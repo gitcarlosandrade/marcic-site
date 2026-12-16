@@ -1,23 +1,31 @@
 ---
-// Layout base compartilhado pelos dois sites. Nenhum texto em idioma fica aqui:
-// o conteúdo vem das páginas (ver ADR-0005). A CSP por <meta> bloqueia código em linha
-// (ADR-0001), por isso scripts e CSS são sempre arquivos do próprio domínio.
-export type Lang = "pt-BR" | "en" | "es";
+// Layout base compartilhado pelos dois sites. Textos de interface vêm de i18n/ui.ts e o conteúdo,
+// das páginas (ADR-0005). A CSP por <meta> bloqueia código em linha (ADR-0001): scripts e CSS são
+// sempre arquivos do próprio domínio.
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/components.css";
+import type { SiteConfig } from "../config.ts";
+import { alternatesFor, type Lang } from "../i18n/lang.ts";
+import { ui } from "../i18n/ui.ts";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import LanguageSuggestion from "../components/LanguageSuggestion.astro";
 
 interface Props {
+  site: SiteConfig;
   lang: Lang;
   title: string;
   description: string;
-  /** Caminho de cada idioma da mesma página, por exemplo { "pt-BR": "/", en: "/en/", es: "/es/" } */
-  alternates: Record<Lang, string>;
-  skipLabel: string;
+  /** Caminho da página sem prefixo de idioma, por exemplo "/" ou "/picoorb/". */
+  path: string;
 }
 
-const { lang, title, description, alternates, skipLabel } = Astro.props;
-const site = Astro.site;
-if (!site) throw new Error("`site` precisa estar definido em astro.config.mjs (usado no canonical e no hreflang).");
-const canonical = new URL(alternates[lang], site).href;
-const hreflang: Record<Lang, string> = { "pt-BR": "pt-BR", en: "en", es: "es" };
+const { site, lang, title, description, path } = Astro.props;
+const astroSite = Astro.site;
+if (!astroSite) throw new Error("`site` precisa estar definido em astro.config.mjs (usado no canonical e no hreflang).");
+const alternates = alternatesFor(path);
+const absolute = (p: string) => new URL(p, astroSite).href;
 const csp =
   "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
 ---
@@ -29,16 +37,19 @@ const csp =
     <meta http-equiv="Content-Security-Policy" content={csp} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <link rel="canonical" href={absolute(alternates[lang])} />
     {(Object.keys(alternates) as Lang[]).map((l) => (
-      <link rel="alternate" hreflang={hreflang[l]} href={new URL(alternates[l], site).href} />
+      <link rel="alternate" hreflang={l} href={absolute(alternates[l])} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={new URL(alternates["pt-BR"], site).href} />
+    <link rel="alternate" hreflang="x-default" href={absolute(alternates["pt-BR"])} />
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">{skipLabel}</a>
+    <a class="skip-link" href="#main">{ui[lang].skipToContent}</a>
+    <Header site={site} lang={lang} alternates={alternates} />
     <main id="main"><slot /></main>
+    <Footer site={site} lang={lang} />
+    <LanguageSuggestion current={lang} alternates={alternates} />
     <script src="../scripts/lang.js"></script>
   </body>
 </html>

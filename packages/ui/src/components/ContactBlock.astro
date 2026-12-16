@@ -1,0 +1,16 @@
+---
+import type { SiteConfig } from "../config.ts";
+import type { Lang } from "../i18n/lang.ts";
+import { ui } from "../i18n/ui.ts";
+import Section from "./Section.astro";
+import Button from "./Button.astro";
+
+interface Props { site: SiteConfig; lang: Lang; intro: string }
+const { site, lang, intro } = Astro.props;
+const t = ui[lang];
+---
+<Section id="contato" title={t.contactTitle} tone="sunken">
+  <p>{intro}</p>
+  <p class="contact__email"><span class="contact__label">{t.contactEmailLabel}:</span> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <Button href={`mailto:${site.email}`} variant="primary">{t.contactWriteUs}</Button>
+</Section>

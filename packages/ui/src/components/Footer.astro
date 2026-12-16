@@ -1,0 +1,30 @@
+---
+import type { SiteConfig } from "../config.ts";
+import { footerModel } from "../lib/footer.ts";
+import type { Lang } from "../i18n/lang.ts";
+import { ui } from "../i18n/ui.ts";
+
+interface Props { site: SiteConfig; lang: Lang }
+const { site, lang } = Astro.props;
+const model = footerModel(site);
+const t = ui[lang];
+---
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__legal">
+      {model.legal}
+      {model.studioOf && (
+        <> · {t.footerStudioOf} <a href={model.studioOf.href}>{model.studioOf.name}</a></>
+      )}
+    </p>
+    {model.registry && <p class="site-footer__registry">{model.registry}</p>}
+    <p class="site-footer__email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    {model.social.length > 0 && (
+      <ul class="site-footer__social" aria-label={t.footerSocial}>
+        {model.social.map((s) => (
+          <li><a href={s.url} rel="noopener noreferrer me">{s.label}</a></li>
+        ))}
+      </ul>
+    )}
+  </div>
+</footer>

@@ -1,0 +1,6 @@
+---
+// Marca provisória em texto. Os símbolos (T-40 a T-42) entram aqui, sem mudar quem usa o componente.
+interface Props { name: string; href: string }
+const { name, href } = Astro.props;
+---
+<a class="logo" href={href}>{name}</a>

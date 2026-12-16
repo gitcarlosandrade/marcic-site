@@ -1,0 +1,56 @@
+/* Tokens comuns aos dois sites (nomes e valores estruturais).
+   Os valores visuais (cor, fontes, raio, sombra, largura do contêiner) vêm do tema de cada site.
+   Documento de referência: docs/design/design-system.md. Em divergência, vale este CSS. */
+:root {
+  /* Espaçamento (base 4 px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* Tipografia: escala fluida, razão 1,2, entre 360 px e 1200 px de largura */
+  --font-size-0: clamp(1.000rem, 0.9464rem + 0.2381vw, 1.125rem);
+  --font-size-1: clamp(1.200rem, 1.1357rem + 0.2857vw, 1.350rem);
+  --font-size-2: clamp(1.440rem, 1.3629rem + 0.3429vw, 1.620rem);
+  --font-size-3: clamp(1.728rem, 1.6354rem + 0.4114vw, 1.944rem);
+  --font-size-4: clamp(2.074rem, 1.9625rem + 0.4937vw, 2.333rem);
+  --font-size-5: clamp(2.488rem, 2.3550rem + 0.5925vw, 2.799rem);
+  --font-size-6: clamp(2.990rem, 2.6643rem + 1.4476vw, 3.750rem);
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.6;
+  --measure: 66ch;
+
+  /* Contêiner de texto (o contêiner largo é do tema) */
+  --container-text: 42rem;
+
+  /* Camadas */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-skip-link: 1000;
+
+  /* Movimento */
+  --duration-fast: 80ms;
+  --duration-normal: 120ms;
+  --duration-slow: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Alvo mínimo de toque (acima do mínimo de 24 px do WCAG 2.2) */
+  --target-min: 2.75rem;
+}
+
+/* Pontos de quebra (consultas de mídia não aceitam variáveis; valores fixos do design system):
+   600px, 900px e 1200px, sempre com min-width (mobile-first). */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+  }
+}
