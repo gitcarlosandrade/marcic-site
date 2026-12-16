@@ -5,10 +5,12 @@ interface Props {
   href?: string;
   type?: "button" | "submit";
   disabled?: boolean;
+  /** Atributos `data-track-*` (ver lib/track-attrs.ts), só no link. */
+  track?: Record<string, string>;
 }
-const { variant = "primary", href, type = "button", disabled = false } = Astro.props;
+const { variant = "primary", href, type = "button", disabled = false, track = {} } = Astro.props;
 const cls = `btn btn--${variant}`;
 ---
 {href && !disabled
-  ? <a class={cls} href={href}><slot /></a>
+  ? <a class={cls} href={href} {...track}><slot /></a>
   : <button class={cls} type={type} disabled={disabled}><slot /></button>}

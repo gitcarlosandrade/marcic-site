@@ -1,11 +1,12 @@
 ---
 // Linha de serviço (Tech): número, nome, problema e "quando faz sentido". O nome é o link e cobre a linha inteira
 // (link esticado); no hover e no foco a linha se preenche, mas o anel de foco continua sendo o sinal de foco.
-interface Props { name: string; href: string; problemLabel: string; problem: string; whenLabel: string; when: string }
-const { name, href, problemLabel, problem, whenLabel, when } = Astro.props;
+import { trackAttrs } from "../lib/track-attrs.ts";
+interface Props { name: string; href: string; service: string; problemLabel: string; problem: string; whenLabel: string; when: string }
+const { name, href, service, problemLabel, problem, whenLabel, when } = Astro.props;
 ---
 <li class="service-item">
-  <h3 class="service-item__name"><a href={href}>{name}</a></h3>
+  <h3 class="service-item__name"><a href={href} {...trackAttrs("contact_email_click", { service })}>{name}</a></h3>
   <dl class="service-item__body">
     <dt>{problemLabel}</dt>
     <dd>{problem}</dd>

@@ -2,6 +2,7 @@
 // Botões das lojas (FR-092). Antes do lançamento mostra texto ("Em breve" e a data), nunca um botão que não leva a nada.
 import { formatLaunchDate, storeLinks, type GameData } from "../lib/stores.ts";
 import type { Lang } from "../i18n/lang.ts";
+import { trackAttrs } from "../lib/track-attrs.ts";
 
 interface Props {
   lang: Lang;
@@ -20,7 +21,7 @@ const launch = formatLaunchDate(data.launchDate, lang);
   <ul class="store-buttons">
     {links.map((l) => (
       <li>
-        <a class="store-btn" href={l.href} data-store={l.id} data-track="store_click" data-track-store={l.id} data-track-placement={placement} rel="noopener">
+        <a class="store-btn" href={l.href} data-store={l.id} {...trackAttrs("store_click", { store: l.id, placement })} rel="noopener">
           <span class="store-btn__name">{labels[l.id]}</span>
           {withYours && labels.yours && <span class="store-btn__yours" data-yours-label hidden>{labels.yours}</span>}
         </a>

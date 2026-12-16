@@ -24,7 +24,7 @@ const game = requireEntry(await getEntry("picoorb", gameId), gameId).data;
 const store = parseGameData(gameData);
 ---
 <Base site={site} lang={lang} title={page.title} description={page.description} path="/picoorb/baixar/">
-  <div class="container">
+  <div class="container" data-track-view="download_page_view">
     <Hero variant="plain" title={page.hero.title} lead={page.hero.lead} />
   </div>
   <Section id="lojas" title={game.install.sectionTitle}>

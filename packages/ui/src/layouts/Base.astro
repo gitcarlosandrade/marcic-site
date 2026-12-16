@@ -12,6 +12,9 @@ import { ui } from "../i18n/ui.ts";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import ScrollProgress from "../components/ScrollProgress.astro";
+import ConsentBanner from "../components/ConsentBanner.astro";
+import { buildCsp } from "../lib/csp.ts";
+import { CONSENT_TEXT_VERSION } from "../i18n/consent.ts";
 
 interface Props {
   site: SiteConfig;
@@ -33,8 +36,9 @@ if (!astroSite) throw new Error("`site` precisa estar definido em astro.config.m
 const alternates = singleUrl ? { "pt-BR": "#pt", en: "#en", es: "#es" } : alternatesFor(path);
 const canonicalPath = singleUrl ? path : alternates[lang];
 const absolute = (p: string) => new URL(p, astroSite).href;
-const csp =
-  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
+const csp = buildCsp({ measurement: site.measurementId !== undefined });
+// Domínios da ligação entre domínios (FR-080): só vale para quem consentiu nos dois sites.
+const linkerDomains = "marcic.tech,games.marcic.tech";
 ---
 <!doctype html>
 <html lang={lang}>
@@ -54,6 +58,7 @@ const csp =
     {site.preloadFonts.map((href) => (
       <link rel="preload" as="font" type="font/woff2" href={href} crossorigin="anonymous" />
     ))}
+    {site.measurementId && <meta name="marcic-ga" content={site.measurementId} data-consent-version={CONSENT_TEXT_VERSION} data-linker={linkerDomains} data-site={site.id} />}
     <slot name="head" />
   </head>
   <body>
@@ -62,6 +67,8 @@ const csp =
     <Header site={site} lang={lang} alternates={alternates} hideSwitcher={singleUrl} />
     <main id="main"><slot /></main>
     <Footer site={site} lang={lang} />
+    {site.measurementId && <ConsentBanner lang={lang} />}
     <script src="../scripts/motion.js"></script>
+    {site.measurementId && <script src="../consent/measure.js"></script>}
   </body>
 </html>

@@ -1,0 +1,21 @@
+---
+// Faixa de consentimento (FR-076). Só existe quando há medição configurada. Nasce escondida e o script a mostra
+// se não houver escolha válida: sem JavaScript não há medição, então também não há pergunta.
+// Não é modal, não prende o foco e não empurra o conteúdo (fica fixa sobre a base da página).
+import { consentTexts } from "../i18n/consent.ts";
+import { localizedPath, type Lang } from "../i18n/lang.ts";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = consentTexts[lang];
+---
+<div class="consent" data-consent-banner role="region" aria-labelledby="consent-title" data-msg-granted={t.savedGranted} data-msg-denied={t.savedDenied} hidden>
+  <div class="consent__inner">
+    <p class="consent__title" id="consent-title">{t.title}</p>
+    <p class="consent__body">{t.body} <a href={localizedPath(lang, "/privacidade/")}>{t.more}</a></p>
+    <div class="consent__actions">
+      <button type="button" class="btn btn--primary" data-consent-refuse>{t.refuse}</button>
+      <button type="button" class="btn btn--primary" data-consent-accept>{t.accept}</button>
+    </div>
+  </div>
+</div>
+<p class="visually-hidden" role="status" data-consent-status></p>

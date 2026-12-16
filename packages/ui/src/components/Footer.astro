@@ -3,6 +3,10 @@ import type { SiteConfig } from "../config.ts";
 import { footerModel } from "../lib/footer.ts";
 import type { Lang } from "../i18n/lang.ts";
 import { ui } from "../i18n/ui.ts";
+import { trackAttrs } from "../lib/track-attrs.ts";
+import PrivacyPreferences from "./PrivacyPreferences.astro";
+import { localizedPath } from "../i18n/lang.ts";
+import { consentTexts } from "../i18n/consent.ts";
 
 interface Props { site: SiteConfig; lang: Lang }
 const { site, lang } = Astro.props;
@@ -17,8 +21,13 @@ const t = ui[lang];
         <> · {t.footerStudioOf} <a href={model.studioOf.href}>{model.studioOf.name}</a></>
       )}
     </p>
+    {site.measurementId && (
+      <p class="site-footer__privacy">
+        <a href={localizedPath(lang, "/privacidade/")}>{consentTexts[lang].notice}</a> · <PrivacyPreferences lang={lang} />
+      </p>
+    )}
     {model.registry && <p class="site-footer__registry">{model.registry}</p>}
-    <p class="site-footer__email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <p class="site-footer__email"><a href={`mailto:${site.email}`} {...trackAttrs("contact_email_click")}>{site.email}</a></p>
     {model.social.length > 0 && (
       <ul class="site-footer__social" aria-label={t.footerSocial}>
         {model.social.map((s) => (

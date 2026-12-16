@@ -315,3 +315,19 @@
 .downloads--shots img { width: 100%; }
 .faq__item summary::after { content: "+"; margin-left: auto; padding-left: var(--space-3); font-size: var(--font-size-3); line-height: 1; }
 .faq__item[open] summary::after { content: "\2212"; }
+
+/* Faixa de consentimento e preferências (FR-076, FR-077): fixa sobre a base, sem empurrar o conteúdo */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.consent { position: fixed; inset-inline: 0; bottom: 0; z-index: var(--z-sticky); background: var(--color-surface); color: var(--color-text); border-top: var(--border-width) solid var(--color-border-strong); box-shadow: var(--shadow-raised); max-height: 70vh; overflow-y: auto; }
+.consent[hidden] { display: none; }
+.consent__inner { max-width: var(--container-wide); margin-inline: auto; padding: var(--space-4); display: grid; gap: var(--space-3); }
+.consent__title { margin: 0; font-weight: var(--font-weight-heavy); font-size: var(--font-size-2); }
+.consent__body { margin: 0; max-width: 70ch; font-size: var(--font-size-sm); }
+.consent__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.consent__actions .btn { flex: 1 1 8rem; min-height: var(--target-min); }
+@media (min-width: 900px) { .consent__inner { grid-template-columns: 1fr auto; align-items: center; } .consent__title { grid-column: 1 / -1; } }
+html.has-consent-banner { scroll-padding-bottom: 14rem; }
+.link-button { font: inherit; color: var(--color-brand); background: none; border: 0; padding: 0; min-height: var(--target-min); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.link-button:hover { color: var(--color-text); }
+.link-button[hidden] { display: none; }
+.site-footer__privacy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }

@@ -1,0 +1,9 @@
+---
+// Controle permanente do rodapé para rever e revogar a escolha (FR-077). Nasce escondido: o script o mostra,
+// então nunca existe um botão que não faz nada.
+import { consentTexts } from "../i18n/consent.ts";
+import type { Lang } from "../i18n/lang.ts";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<button type="button" class="link-button" data-consent-open hidden>{consentTexts[lang].preferences}</button>

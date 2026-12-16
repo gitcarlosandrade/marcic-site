@@ -21,6 +21,8 @@ export interface SiteConfig {
   symbol: "a" | "b";
   /** Modo de publicação para avaliação: todas as páginas saem com `noindex` (ver shared/release-mode.json). */
   noindex: boolean;
+  /** Identificador GA4 desta publicação; ausente = sem medição, sem faixa e CSP só do próprio domínio (ADR-0010). */
+  measurementId?: string;
   /** Mostra a barra fina de progresso de leitura no topo (Tech). */
   scrollProgress?: boolean;
   /** Ano inicial do "©" (fixo, para o build ser determinístico). */

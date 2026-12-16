@@ -4,6 +4,7 @@ import Base from "@marcic/ui/layouts/Base.astro";
 import Hero from "@marcic/ui/components/Hero.astro";
 import Section from "@marcic/ui/components/Section.astro";
 import Button from "@marcic/ui/components/Button.astro";
+import { trackAttrs } from "@marcic/ui/lib/track-attrs.ts";
 import ServiceItem from "@marcic/ui/components/ServiceItem.astro";
 import CaseBand from "@marcic/ui/components/CaseBand.astro";
 import PhoneFan from "@marcic/ui/components/PhoneFan.astro";
@@ -38,20 +39,20 @@ const shots = ["01_duelo", "02_chefes", "05_vitoria"].map((scene, i) => ({
 <Base site={site} lang={lang} title={page.title} description={page.description} path="/">
   <div class="container">
     <Hero split kicker={page.hero.kicker} title={page.hero.title} lead={page.hero.lead}>
-      <Button href={mail()} variant="primary">{page.hero.cta}</Button>
+      <Button href={mail()} variant="primary" track={trackAttrs("contact_email_click")}>{page.hero.cta}</Button>
     </Hero>
   </div>
   <Section id="servicos" title={page.services.title} split>
     <p data-reveal>{page.services.intro}</p>
     <ol class="service-list">
       {page.services.items.map((s) => (
-        <ServiceItem name={s.name} href={mail(s.subject)} problemLabel={page.services.problemLabel} problem={s.problem} whenLabel={page.services.whenLabel} when={s.when} />
+        <ServiceItem name={s.name} service={s.id} href={mail(s.subject)} problemLabel={page.services.problemLabel} problem={s.problem} whenLabel={page.services.whenLabel} when={s.when} />
       ))}
     </ol>
   </Section>
   <CaseBand id="produtos" eyebrow={page.products.eyebrow} title={page.products.caseTitle} facts={page.products.facts}>
     <p slot="text">{page.products.intro}</p>
-    <Button slot="actions" href={gamesUrl} variant="accent">{page.products.linkLabel}</Button>
+    <Button slot="actions" href={gamesUrl} variant="accent" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.products.linkLabel}</Button>
     <PhoneFan shots={shots} sizes="(min-width: 600px) 15.5rem, 42vw" />
   </CaseBand>
   <Section id="quem-somos" title={page.about.title} split>

@@ -5,6 +5,7 @@ import Hero from "@marcic/ui/components/Hero.astro";
 import Section from "@marcic/ui/components/Section.astro";
 import SplitText from "@marcic/ui/components/SplitText.astro";
 import Button from "@marcic/ui/components/Button.astro";
+import { trackAttrs } from "@marcic/ui/lib/track-attrs.ts";
 import OrbDuel from "@marcic/ui/components/OrbDuel.astro";
 import BossLine from "@marcic/ui/components/BossLine.astro";
 import PhoneFan from "@marcic/ui/components/PhoneFan.astro";
@@ -41,7 +42,7 @@ const shots = [["01_duelo", 0], ["03_dourada", 2], ["05_vitoria", 4]].map(([scen
   <div class="stage">
     <div class="container">
       <Hero variant="stage" split kicker={page.hero.kicker} title={page.hero.title} lead={page.hero.lead}>
-        <Button href={localizedPath(lang, "/picoorb/")} variant="primary">{page.hero.cta}</Button>
+        <Button href={localizedPath(lang, "/picoorb/")} variant="primary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.hero.cta}</Button>
         <Button href="#contato" variant="secondary">{page.hero.secondaryCta}</Button>
       </Hero>
     </div>
@@ -61,7 +62,7 @@ const shots = [["01_duelo", 0], ["03_dourada", 2], ["05_vitoria", 4]].map(([scen
         <ul class="feature-list">
           {game.about.features.slice(0, 3).map((f) => (<li><strong>{f.title}</strong>{f.text}</li>))}
         </ul>
-        <Button href={localizedPath(lang, "/picoorb/")} variant="primary">{page.games.cardCta}</Button>
+        <Button href={localizedPath(lang, "/picoorb/")} variant="primary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.games.cardCta}</Button>
       </div>
       <PhoneFan variant="row" shots={shots} sizes="(min-width: 900px) 14rem, 30vw" />
     </div>
