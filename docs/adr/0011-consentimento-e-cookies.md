@@ -1,6 +1,6 @@
 # ADR-0011: Consentimento próprio, por site, e escopo dos cookies
 
-- Status: **Proposed** (2026-12-16)
+- Status: **Accepted** (2026-12-16)
 - Date: 2026-12-16
 - Drivers: FR-076, FR-077, FR-080, FR-081, NFR-019, NFR-021, NFR-022, NFR-027, AC-061 a AC-065, AC-085, AC-089
 

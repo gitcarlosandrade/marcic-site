@@ -200,7 +200,7 @@ Sem rolagem horizontal de 320 a 1920 px; reflow a 320 px com zoom de 400 % sem p
 7. A arte dos personagens ainda não tem derivados no repositório; a ferramenta de mídia (`tools/media`) precisa ser estendida para eles (ADR-0004).
 
 ## 14. Extensão: medição, conversão e SEO (proposta, Tier 2; item de aprovação próprio)
-- Status: **proposta**, 2026-12-16, parte de [architecture/seo-analytics-acquisition.md](../architecture/seo-analytics-acquisition.md). **Sem nova direção visual e sem token novo de cor, tipografia ou espaçamento**: tudo reutiliza os tokens e componentes das seções 3 a 8. Os tokens existentes que os componentes abaixo usam: `--color-*` (superfície, texto, borda, foco, ação), `--font-*`, `--space-*`, `--radius-*`, `--shadow-*`, `--motion-*`. Se a implementação precisar de algo que não exista, entra aqui antes (regra da seção 12).
+- Status: **aprovada pelo usuário em 2026-12-16** (junto com a arquitetura), parte de [architecture/seo-analytics-acquisition.md](../architecture/seo-analytics-acquisition.md). **Sem nova direção visual e sem token novo de cor, tipografia ou espaçamento**: tudo reutiliza os tokens e componentes das seções 3 a 8. Os tokens existentes que os componentes abaixo usam: `--color-*` (superfície, texto, borda, foco, ação), `--font-*`, `--space-*`, `--radius-*`, `--shadow-*`, `--motion-*`. Se a implementação precisar de algo que não exista, entra aqui antes (regra da seção 12).
 - Todos os textos vêm do conteúdo por idioma (seção 12). Todos funcionam sem JavaScript, exceto o que está dito.
 
 | Componente | Variantes | Estados (padrão / hover / foco / ativo / desativado / carregando / erro) | Acessibilidade e responsivo |

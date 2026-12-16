@@ -1,6 +1,6 @@
 # ADR-0013: Ativos de conversão do PicoOrb (lojas, QR, vídeo, imprensa) sem terceiros novos
 
-- Status: **Proposed** (2026-12-16)
+- Status: **Accepted** (2026-12-16)
 - Date: 2026-12-16
 - Drivers: FR-092 a FR-096, NFR-021, NFR-024, NFR-026, AC-078 a AC-081; D-9 (captação agressiva, sem verba, sem captura de e-mail)
 

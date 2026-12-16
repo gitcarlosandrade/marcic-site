@@ -1,6 +1,6 @@
 # ADR-0010: CSP gerada por site e fronteira de terceiros
 
-- Status: **Proposed** (2026-12-16)
+- Status: **Accepted** (2026-12-16)
 - Date: 2026-12-16
 - Drivers: NFR-020, NFR-019, NFR-008, FR-075, AC-084; restrição do [ADR-0001](0001-hospedagem-e-dns.md) (GitHub Pages: só `<meta>` CSP, sem cabeçalhos)
 

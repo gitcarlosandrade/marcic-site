@@ -1,6 +1,6 @@
 # Arquitetura: SEO, medição, consentimento e conversão (PicoOrb e Marcic Tech)
 
-- Status: **Proposta, aguardando aprovação** (2026-12-16). Extensão de [sites-marcic.md](sites-marcic.md); o que não está aqui continua como lá.
+- Status: **Aprovada pelo usuário em 2026-12-16** ("Sim"). As decisões em aberto do §9 seguem com o padrão proposto até ele responder. Extensão de [sites-marcic.md](sites-marcic.md); o que não está aqui continua como lá.
 - Especificação: [seo-analytics-acquisition.md](../requirements/seo-analytics-acquisition.md) rev. 5.1 (aprovada com alterações em 2026-12-16)
 - ADRs propostos: [0009 medição](../adr/0009-medicao-ga4-consent-mode-avancado.md) · [0010 CSP e terceiros](../adr/0010-csp-e-terceiros.md) · [0011 consentimento e escopo dos cookies](../adr/0011-consentimento-e-cookies.md) · [0012 SEO e dados estruturados](../adr/0012-seo-e-dados-estruturados.md) · [0013 ativos de conversão](../adr/0013-ativos-de-conversao.md)
 - Escopo de UI: Tier 2, dentro do design system aprovado; componentes novos em [design-system.md §14](../design/design-system.md) (item de aprovação próprio). Sem nova direção visual.

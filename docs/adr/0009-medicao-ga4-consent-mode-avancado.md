@@ -1,6 +1,6 @@
 # ADR-0009: Medição com Google Analytics 4 em Consent Mode avançado, por `gtag.js` direto e adaptador
 
-- Status: **Proposed** (2026-12-16)
+- Status: **Accepted** (2026-12-16)
 - Date: 2026-12-16
 - Drivers: FR-075 a FR-082, FR-100, NFR-019, NFR-020, NFR-021, decisões D-1 e D-7 do proprietário (analytics completo; modo avançado)
 - Altera: NFR-007, NFR-008, FR-027, AC-017, AC-027 (rev. 5.1 da especificação); [ADR-0001](0001-hospedagem-e-dns.md) (CSP sem terceiros)

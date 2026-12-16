@@ -1,6 +1,6 @@
 # ADR-0012: SEO gerado do conteúdo, dados estruturados fiéis e imagens de compartilhamento offline
 
-- Status: **Proposed** (2026-12-16)
+- Status: **Accepted** (2026-12-16)
 - Date: 2026-12-16
 - Drivers: FR-083 a FR-088, FR-091, FR-096, NFR-023, NFR-024, NFR-025, AC-070 a AC-077; ADR-0005 (idiomas e URLs)
 
