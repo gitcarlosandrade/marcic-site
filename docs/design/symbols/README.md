@@ -1,22 +1,23 @@
-# Propostas de símbolo (R-08, refeitas para a direção visual rev. 2) — escolha até 2026-12-24
+# Propostas de símbolo (R-08, 2ª rodada) — escolha até 2026-12-24
 
-Duas propostas por marca, desenhadas para as paletas novas (Tech sem laranja; Games em amarelo, ciano e rosa). Hoje o site usa a variante **A** das duas, só para você ver aplicada (**provisório; a escolha é sua**). Trocar é uma linha (`symbol` em `sites/<marca>/src/site.ts`) e `node tools/brand/build.mjs` regera o favicon e estes arquivos.
-Os desenhos nascem de `packages/ui/src/brand/symbols.mjs`; as cores vêm dos tokens `--symbol-*` de cada tema. Nada aqui é definitivo.
+A primeira rodada (formas simples desenhadas à mão) foi **recusada pelo proprietário em 2026-12-16** ("não gostei, de nenhuma"; motivo: o estilo do desenho). Esta rodada muda a abordagem: a Tech parte da **letra real da fonte dos títulos**, e a Games usa o **visual do jogo** (adesivo e orbe brilhante).
+Hoje o site usa a variante **A** das duas, só para você ver aplicada (**provisório; a escolha é sua**). Trocar é uma linha (`symbol` em `sites/<marca>/src/site.ts`) e `node tools/brand/build.mjs` regera o favicon e estes arquivos.
+Os desenhos nascem de `packages/ui/src/brand/symbols.mjs` (a letra M vem de `glyphs.mjs`, extraída de Instrument Serif por `tools/brand/glyph.mjs`); as cores vêm dos tokens `--symbol-*` de cada tema.
 
 ![Comparativo: 96, 32 e 16 px e junto do nome](comparativo.png)
 
-## Marcic Tech — editorial e acolhedora
+## Marcic Tech — editorial
 
-| A — Arcos | B — Selo |
+| A — M com ponto | B — M itálico |
 |---|---|
 | ![Tech A](tech-a.svg) | ![Tech B](tech-b.svg) |
-| Um "m" de dois arcos, como duas pessoas lado a lado, em tinta, com um ponto verde-petróleo. Combina com o título em serifa. | O mesmo "m", em papel, sobre um selo verde-petróleo. Mais forte em tamanho pequeno e como ícone de app. |
+| O M da Instrument Serif, a fonte dos títulos, com o ponto verde-petróleo da direção visual (o mesmo da marca em texto). Discreto e editorial; no favicon de 16 px os traços finos da serifa perdem força (engrossei levemente). | O M em itálico, o mesmo itálico que destaca palavras nos títulos, em papel sobre um selo verde-petróleo. Mais forte em tamanho pequeno e como ícone de app. |
 
-## Marcic Games — peça do estúdio (separada do PicoOrb)
+## Marcic Games — visual do jogo (separado do PicoOrb)
 
-| A — Bloco | B — Peças |
+| A — M adesivo | B — Orbe |
 |---|---|
 | ![Games A](games-a.svg) | ![Games B](games-b.svg) |
-| Peça amarela com a sombra dura do botão do jogo e um "M" em zigue-zague, com uma bolinha ciano. Lê bem até em 16 px. | Círculo rosa, quadrado ciano e uma bolinha amarela, como peças soltas. Mais leve e brincalhona, porém perde a leitura em 16 px (favicon). |
+| M gordo em amarelo, com contorno escuro e sombra rosa deslocada, como um adesivo; combina com o botão amarelo de sombra dura. Lê bem em 16 px. | Esfera ciano brilhante, como os orbes do jogo, com uma faísca amarela. Mais "jogo", porém é um ponto de cor: não diz "M" nem "Games" sozinho. |
 
-Recomendação: **Tech B** (o selo se sustenta no favicon) ou **A** se preferir o traço editorial; **Games A**. Observação honesta: são propostas de um não-ilustrador, em SVG simples. Para um logotipo final, diga o que gostou ou não e eu refino.
+Recomendação: **Tech B** (se sustenta no favicon) ou **A** se preferir o traço editorial; **Games A**. Se ainda não for isso, diga o que falta (forma, peso, cor, ideia) em uma frase e eu refaço.

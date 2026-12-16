@@ -1,44 +1,56 @@
-// Símbolos das duas marcas (R-08, refeitos para a direção visual rev. 2): duas propostas por marca,
+// Símbolos das duas marcas (R-08, 2ª rodada: refeitos depois da recusa do desenho anterior): duas propostas por marca,
 // escolha do proprietário até 2026-12-24. Cada símbolo é uma função das cores: no site recebe
 // `var(--symbol-*)` (definidos no tema de cada marca); nos arquivos soltos, hexadecimais.
-// Área do desenho: 48 x 48. Tech = editorial e acolhedora, sem laranja; Games = peça de jogo, em amarelo, ciano e rosa.
+// Área do desenho: 48 x 48. Tech = a letra M da própria fonte dos títulos; Games = adesivo e orbe do jogo, em amarelo, ciano e rosa.
+
+import { GLYPH_M, GLYPH_M_ITALIC } from "./glyphs.mjs";
 
 /** @typedef {{ ink: string, one: string, two: string, three: string, edge: string }} Colors */
 
+/** Letra da fonte (eixo y para cima) encaixada numa caixa: altura `h` (unidades do desenho), centro em `cx`, linha de base em `base`. */
+const placeGlyph = (g, { h, cx, base }) => {
+  const [x0, y0, x1, y1] = g.bbox;
+  const k = h / (y1 - y0);
+  const tx = cx - ((x0 + x1) / 2) * k;
+  return `translate(${+tx.toFixed(2)} ${+(base + y0 * k).toFixed(2)}) scale(${+k.toFixed(5)} ${+(-k).toFixed(5)})`;
+};
+
 export const SYMBOLS = {
   tech: {
-    // A "arcos": um "m" feito de dois arcos, como duas pessoas lado a lado, com um ponto verde-petróleo.
+    // A "ponto final": o M da Instrument Serif (a fonte dos títulos) com o ponto verde-petróleo da direção visual.
     a: {
-      name: "Arcos",
+      name: "M com ponto",
       body: (c) =>
-        `<path d="M9 39V25a7.5 7.5 0 0 1 15 0v14M24 25a7.5 7.5 0 0 1 15 0v14" fill="none" stroke="${c.one}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>` +
-        `<circle cx="37" cy="10" r="4" fill="${c.two}"/>`,
+        `<path transform="${placeGlyph(GLYPH_M, { h: 32, cx: 19, base: 41 })}" d="${GLYPH_M.d}" fill="${c.one}" stroke="${c.one}" stroke-width="18" stroke-linejoin="round"/>` +
+        `<circle cx="40" cy="38" r="4" fill="${c.two}"/>`,
     },
-    // B "selo": o mesmo "m" de dois arcos, em papel, sobre um selo verde-petróleo de cantos arredondados.
+    // B "selo": o M em itálico (o mesmo itálico que destaca as palavras dos títulos), em papel, sobre um selo verde-petróleo.
     b: {
-      name: "Selo",
+      name: "M itálico",
       body: (c) =>
-        `<rect x="4" y="4" width="40" height="40" rx="11" fill="${c.two}"/>` +
-        `<path d="M13 35V25a6 6 0 0 1 12 0v10M25 25a6 6 0 0 1 12 0v10" fill="none" stroke="${c.three}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+        `<rect x="2" y="2" width="44" height="44" rx="12" fill="${c.two}"/>` +
+        `<path transform="${placeGlyph(GLYPH_M_ITALIC, { h: 27, cx: 24, base: 35.5 })}" d="${GLYPH_M_ITALIC.d}" fill="${c.three}" stroke="${c.three}" stroke-width="14" stroke-linejoin="round"/>`,
     },
   },
   games: {
-    // A "bloco": peça amarela com a sombra dura do botão do jogo e um "M" em zigue-zague.
+    // A "M adesivo": M gordo em amarelo, com contorno escuro e sombra rosa deslocada, como um adesivo do jogo.
     a: {
-      name: "Bloco",
-      body: (c) =>
-        `<rect x="6" y="10" width="36" height="34" rx="9" fill="${c.edge}"/>` +
-        `<rect x="6" y="5" width="36" height="34" rx="9" fill="${c.one}"/>` +
-        `<path d="M14 31V16l10 9 10-9v15" fill="none" stroke="${c.ink}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>` +
-        `<circle cx="40" cy="8" r="5" fill="${c.two}"/>`,
+      name: "M adesivo",
+      body: (c) => {
+        const m = "M11 36V13.5L24 27l13-13.5V36";
+        const line = (w, col, dx = 0, dy = 0) => `<path d="${m}" transform="translate(${dx} ${dy})" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+        return line(13, c.three, 2.2, 3) + line(13, c.ink) + line(8.4, c.one);
+      },
     },
-    // B "peças": círculo rosa, quadrado ciano e uma bolinha amarela, como peças soltas sobre a mesa.
+    // B "orbe": esfera ciano brilhante, como os orbes do jogo, com uma faísca amarela.
     b: {
-      name: "Peças",
+      name: "Orbe",
       body: (c) =>
-        `<rect x="19" y="19" width="24" height="24" rx="6" fill="${c.two}" stroke="${c.ink}" stroke-width="2.5"/>` +
-        `<circle cx="18" cy="19" r="13" fill="${c.three}" stroke="${c.ink}" stroke-width="2.5"/>` +
-        `<circle cx="38" cy="9" r="5.5" fill="${c.one}" stroke="${c.ink}" stroke-width="2.5"/>`,
+        `<defs><radialGradient id="mg-orb" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.28" stop-color="${c.two}"/><stop offset="1" stop-color="${c.two}"/></radialGradient>` +
+        `<radialGradient id="mg-shade" cx="50%" cy="50%" r="50%"><stop offset="0.7" stop-color="${c.ink}" stop-opacity="0"/><stop offset="1" stop-color="${c.ink}" stop-opacity="0.55"/></radialGradient></defs>` +
+        `<circle cx="22" cy="26" r="17" fill="url(#mg-orb)"/><circle cx="22" cy="26" r="17" fill="url(#mg-shade)"/>` +
+        `<ellipse cx="16.5" cy="18.5" rx="5" ry="3" transform="rotate(-30 16.5 18.5)" fill="#fff" opacity="0.85"/>` +
+        `<path d="M38 4l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="${c.one}" stroke="${c.ink}" stroke-width="1.4" stroke-linejoin="round"/>`,
     },
   },
 };
