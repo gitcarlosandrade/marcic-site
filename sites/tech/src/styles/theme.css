@@ -1,12 +1,21 @@
-/* Tema da Marcic Tech: "calor editorial" (docs/design/visual-direction.md §5).
+/* Tema da Marcic Tech: "editorial leve" (docs/design/visual-direction.md §6, revisão 2).
    Valores de cor medidos em docs/design/design-system.md §4; o verificador de contraste
-   (tools/checks) lê este arquivo e falha se algum par exigido ficar abaixo do mínimo. */
+   (tools/checks) lê este arquivo e falha se algum par exigido ficar abaixo do mínimo.
+   Instrument Serif tem um único peso (400): ênfase só por itálico e cor, nunca negrito simulado. */
 @font-face {
-  font-family: "Fraunces Variable";
+  font-family: "Instrument Serif";
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: url("@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 400;
+  src: url("@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
 }
 @font-face {
@@ -19,46 +28,49 @@
 }
 
 :root {
+  color-scheme: light;
+
   /* Fontes */
-  --font-heading: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-heading: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-body: "DM Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-bold: 600;
-  --font-weight-heavy: 700;
+  --font-weight-heavy: 400; /* títulos: peso único da Instrument Serif */
 
-  /* Cor (tema claro) */
-  --color-bg: #faf8f5;
+  /* Cor (só tema claro) */
+  --color-bg: #f3efe6;
   --color-surface: #ffffff;
-  --color-surface-sunken: #f1ede6;
-  --color-text: #1c1b1a;
-  --color-text-muted: #55524d;
-  --color-border: #d9d3c9;
-  --color-border-strong: #6b665f;
-  --color-primary: #0b6e75;
-  --color-primary-hover: #095a60;
-  --color-on-primary: #ffffff;
-  --color-accent: #f26b1d;
-  --color-accent-hover: #e85f10;
-  --color-on-accent: #1c1b1a;
-  --color-secondary: #7fe0d0;
-  --color-on-secondary: #0f2a2c;
-  --color-band: #0f2a2c;
-  --color-on-band: #f4f1ea;
+  --color-surface-sunken: #ebe5d6;
+  --color-text: #15140f;
+  --color-text-muted: #615d52;
+  --color-border: #d8d1bf;
+  --color-border-strong: #615d52;
+  --color-brand: #0b5f63;
+  --color-primary: #15140f;
+  --color-primary-hover: #34322b;
+  --color-on-primary: #f3efe6;
+  --color-accent: #7fd8cf;
+  --color-accent-hover: #a0e6de;
+  --color-on-accent: #15140f;
+  --color-band: #15140f;
+  --color-on-band: #f3efe6;
+  --color-band-accent: #7fd8cf;
   --color-success: #1e7b3a;
   --color-warning: #8a5a00;
   --color-error: #b3261e;
-  --color-info: #0b6e75;
-  --color-focus: #1c1b1a;
+  --color-info: #0b5f63;
+  --color-focus: #15140f;
 
   /* Forma */
   --radius-sm: 0.5rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.75rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.875rem;
   --radius-pill: 999px;
   --border-width: 1px;
   --shadow-none: none;
-  --shadow-raised: 0 8px 24px rgb(28 27 26 / 0.1);
-  --shadow-hard: none;
+  --shadow-raised: 0 8px 24px rgb(21 20 15 / 0.1);
+  --shadow-press: none;
+  --shadow-glow: none;
   --container-wide: 68rem;
 }

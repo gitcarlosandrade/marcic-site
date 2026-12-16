@@ -34,11 +34,13 @@
   --z-sticky: 100;
   --z-skip-link: 1000;
 
-  /* Movimento */
+  /* Movimento (design system §3 e §10); a revelação e o resto do movimento vão a 0 com prefers-reduced-motion */
   --duration-fast: 80ms;
-  --duration-normal: 120ms;
-  --duration-slow: 200ms;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-normal: 200ms;
+  --duration-slow: 500ms;
+  --duration-reveal: 800ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
 
   /* Alvo mínimo de toque (acima do mínimo de 24 px do WCAG 2.2) */
   --target-min: 2.75rem;
@@ -52,5 +54,6 @@
     --duration-fast: 0ms;
     --duration-normal: 0ms;
     --duration-slow: 0ms;
+    --duration-reveal: 0ms;
   }
 }

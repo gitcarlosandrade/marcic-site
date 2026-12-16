@@ -27,8 +27,8 @@ h3 { font-size: var(--font-size-2); }
 
 p, ul, ol { margin: 0 0 var(--space-4); max-width: var(--measure); }
 
-a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 0.2em; }
-a:hover { color: var(--color-primary-hover); }
+a { color: var(--color-brand); text-decoration: underline; text-underline-offset: 0.2em; }
+a:hover { color: var(--color-text); }
 
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 

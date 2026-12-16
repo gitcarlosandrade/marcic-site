@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkContent, unexplainedTerms } from "../src/checks/content.mjs";
 import { auditPage, checkDist } from "../src/checks/dist.mjs";
-import { checkImageBudget } from "../src/checks/assets.mjs";
+import { checkHeroBudget, checkImageBudget, readHeroManifest } from "../src/checks/assets.mjs";
 import { checkAppAds, checkGamesPublishFiles, checkLegalLock, checkRetiredRoutes, sha256 } from "../src/checks/files.mjs";
 
 const tmp = () => mkdtempSync(join(tmpdir(), "marcic-checks-"));
@@ -198,4 +198,26 @@ test("página de URL única: canonical próprio, sem hreflang, três seções", 
   const comHreflang = single.replace("</head>", '<link rel="alternate" hreflang="en" href="https://x/"></head>');
   assert.match(auditPage("picoorb/privacy/index.html", comHreflang, ORIGIN).join(), /não deve declarar hreflang/);
   assert.match(auditPage("picoorb/privacy/index.html", single.replace('<section id="es"></section>', ""), ORIGIN).join(), /falta a seção #es/);
+});
+
+/* ---------- personagens do topo (R-02, NFR-005 rev. 3) ---------- */
+test("topo da Games dentro de 150 KB passa", () => {
+  const sizes = { "pico-512.webp": 30 * 1024, "golden-dragon-512.webp": 41 * 1024 };
+  assert.equal(checkHeroBudget({ hero: Object.keys(sizes) }, (f) => sizes[f] ?? null).status, "ok");
+});
+test("falha de propósito: topo da Games acima de 150 KB", () => {
+  const r = checkHeroBudget({ hero: ["a.webp", "b.webp"] }, () => 80 * 1024);
+  assert.equal(r.status, "fail");
+  assert.match(r.problems.join("\n"), /acima de 150 KB/);
+});
+test("falha de propósito: arquivo do topo ausente e manifest sem hero", () => {
+  assert.match(checkHeroBudget({ hero: ["x.webp"] }, () => null).problems.join("\n"), /x\.webp: arquivo ausente/);
+  assert.equal(checkHeroBudget({}, () => 1).status, "fail");
+});
+test("o manifest real dos personagens existe e cabe no orçamento", () => {
+  const dir = tmp();
+  assert.equal(readHeroManifest(dir), null);
+  const real = readHeroManifest(join(import.meta.dirname, "..", "..", "..", "sites", "games", "public"));
+  assert.ok(real, "sites/games/public/img/characters/manifest.json deve existir");
+  assert.equal(checkHeroBudget(real.manifest, real.sizeOf).status, "ok");
 });

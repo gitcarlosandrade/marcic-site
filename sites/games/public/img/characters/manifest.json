@@ -1,0 +1,190 @@
+{
+  "widths": [
+    256,
+    512
+  ],
+  "hero": [
+    "pico-512.webp",
+    "golden-dragon-512.webp"
+  ],
+  "files": [
+    {
+      "id": "pico",
+      "file": "pico-256.webp",
+      "width": 256,
+      "bytes": 12852
+    },
+    {
+      "id": "pico",
+      "file": "pico-512.webp",
+      "width": 512,
+      "bytes": 29612
+    },
+    {
+      "id": "orrix",
+      "file": "orrix-256.webp",
+      "width": 256,
+      "bytes": 16840
+    },
+    {
+      "id": "orrix",
+      "file": "orrix-512.webp",
+      "width": 512,
+      "bytes": 48946
+    },
+    {
+      "id": "pixel-cat",
+      "file": "pixel-cat-256.webp",
+      "width": 256,
+      "bytes": 11336
+    },
+    {
+      "id": "pixel-cat",
+      "file": "pixel-cat-512.webp",
+      "width": 512,
+      "bytes": 25584
+    },
+    {
+      "id": "neon-owl",
+      "file": "neon-owl-256.webp",
+      "width": 256,
+      "bytes": 12876
+    },
+    {
+      "id": "neon-owl",
+      "file": "neon-owl-512.webp",
+      "width": 512,
+      "bytes": 28454
+    },
+    {
+      "id": "frost-yeti",
+      "file": "frost-yeti-256.webp",
+      "width": 256,
+      "bytes": 13170
+    },
+    {
+      "id": "frost-yeti",
+      "file": "frost-yeti-512.webp",
+      "width": 512,
+      "bytes": 28896
+    },
+    {
+      "id": "shadow-ninja",
+      "file": "shadow-ninja-256.webp",
+      "width": 256,
+      "bytes": 10356
+    },
+    {
+      "id": "shadow-ninja",
+      "file": "shadow-ninja-512.webp",
+      "width": 512,
+      "bytes": 24862
+    },
+    {
+      "id": "mecha-knight",
+      "file": "mecha-knight-256.webp",
+      "width": 256,
+      "bytes": 15918
+    },
+    {
+      "id": "mecha-knight",
+      "file": "mecha-knight-512.webp",
+      "width": 512,
+      "bytes": 39970
+    },
+    {
+      "id": "golden-dragon",
+      "file": "golden-dragon-256.webp",
+      "width": 256,
+      "bytes": 16912
+    },
+    {
+      "id": "golden-dragon",
+      "file": "golden-dragon-512.webp",
+      "width": 512,
+      "bytes": 41008
+    }
+  ],
+  "characters": [
+    {
+      "id": "pico",
+      "kind": "pico",
+      "name": "Pico",
+      "alt": {
+        "pt-BR": "Pico, a raposa do PicoOrb, com óculos futuristas e os punhos para cima, comemorando.",
+        "en": "Pico, the PicoOrb fox, wearing futuristic goggles with fists raised, celebrating.",
+        "es": "Pico, el zorro de PicoOrb, con gafas futuristas y los puños en alto, celebrando."
+      }
+    },
+    {
+      "id": "orrix",
+      "kind": "boss",
+      "name": "Orrix",
+      "alt": {
+        "pt-BR": "Orrix, o primeiro chefe: um planetário mecânico de cobre e verde-petróleo, com anéis, engrenagens e um grande olho âmbar.",
+        "en": "Orrix, the first boss: a mechanical orrery of copper and teal with rings, gears and one big amber eye.",
+        "es": "Orrix, el primer jefe: un planetario mecánico de cobre y verde azulado, con anillos, engranajes y un gran ojo ámbar."
+      }
+    },
+    {
+      "id": "pixel-cat",
+      "kind": "boss",
+      "name": "Pixel Cat",
+      "alt": {
+        "pt-BR": "Pixel Cat, chefe gato magenta com olhos de estrela ciano.",
+        "en": "Pixel Cat, a magenta cat boss with cyan star-shaped eyes.",
+        "es": "Pixel Cat, un jefe gato magenta con ojos de estrella cian."
+      }
+    },
+    {
+      "id": "neon-owl",
+      "kind": "boss",
+      "name": "Neon Owl",
+      "alt": {
+        "pt-BR": "Neon Owl, chefe coruja azul-violeta com olhos laranja.",
+        "en": "Neon Owl, a blue-violet owl boss with orange eyes.",
+        "es": "Neon Owl, un jefe búho azul violeta con ojos naranja."
+      }
+    },
+    {
+      "id": "frost-yeti",
+      "kind": "boss",
+      "name": "Frost Yeti",
+      "alt": {
+        "pt-BR": "Frost Yeti, chefe de pelo branco com chifres de gelo e braços cruzados.",
+        "en": "Frost Yeti, a white-furred boss with ice horns and crossed arms.",
+        "es": "Frost Yeti, un jefe de pelaje blanco con cuernos de hielo y brazos cruzados."
+      }
+    },
+    {
+      "id": "shadow-ninja",
+      "kind": "boss",
+      "name": "Shadow Ninja",
+      "alt": {
+        "pt-BR": "Shadow Ninja, chefe ninja de capuz escuro, armadura preta e olhos vermelhos.",
+        "en": "Shadow Ninja, a ninja boss with a dark hood, black armor and red eyes.",
+        "es": "Shadow Ninja, un jefe ninja con capucha oscura, armadura negra y ojos rojos."
+      }
+    },
+    {
+      "id": "mecha-knight",
+      "kind": "boss",
+      "name": "Mecha Knight",
+      "alt": {
+        "pt-BR": "Mecha Knight, chefe com armadura azul e detalhes dourados.",
+        "en": "Mecha Knight, a boss in blue armor with gold details.",
+        "es": "Mecha Knight, un jefe con armadura azul y detalles dorados."
+      }
+    },
+    {
+      "id": "golden-dragon",
+      "kind": "boss",
+      "name": "Golden Dragon",
+      "alt": {
+        "pt-BR": "Golden Dragon, chefe dragão dourado com crina vermelha e asas alaranjadas.",
+        "en": "Golden Dragon, a golden dragon boss with a red mane and orange wings.",
+        "es": "Golden Dragon, un jefe dragón dorado con melena roja y alas anaranjadas."
+      }
+    }
+  ]
+}

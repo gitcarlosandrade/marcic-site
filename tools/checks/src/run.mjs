@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { checkTheme } from "./contrast.mjs";
 import { checkContent, loadSiteContent } from "./checks/content.mjs";
 import { checkDist } from "./checks/dist.mjs";
-import { checkImageBudget, imagesIn } from "./checks/assets.mjs";
+import { checkHeroBudget, checkImageBudget, imagesIn, readHeroManifest } from "./checks/assets.mjs";
 import { checkAppAds, checkGamesPublishFiles, checkLegalLock, checkRedirects, readReleaseMode } from "./checks/files.mjs";
 import { ok, fail } from "./result.mjs";
 
@@ -26,6 +26,8 @@ for (const site of Object.keys(sites)) {
   results.push(checkDist(site, dist(site), sites[site], { noindex: release.evaluation }));
   results.push(checkImageBudget(site, imagesIn(dist(site))));
 }
+const hero = readHeroManifest(dist("games"));
+results.push(hero ? checkHeroBudget(hero.manifest, hero.sizeOf) : fail("personagens do topo (games)", ["img/characters/manifest.json ausente (rode tools/media/characters.mjs)"]));
 results.push(checkGamesPublishFiles(dist("games")));
 results.push(checkAppAds(dist("tech"), dist("games")));
 results.push(checkLegalLock(root));

@@ -43,13 +43,13 @@ Fonte de verdade (a criar): `packages/ui/src/styles/tokens.css` (estrutura e val
 | `--color-primary` / hover / on | `#15140F` / `#34322B` / `#F3EFE6` | `#FFC72C` / `#FFD557` / `#1A1033` |
 | `--color-accent` / on | `#7FD8CF` (só sobre a faixa) / `#15140F` | `#38D5FF` / `#120A33` |
 | `--color-band` / on / accent | `#15140F` / `#F3EFE6` / `#7FD8CF` | `#1B0F4F` / `#FFFFFF` / `#FFC72C` |
-| `--color-success` / `warning` / `error` | `#1E7B3A` / `#8A5A00` / `#B3261E` | `#4ADE80` / `#FFC72C` / `#FF7A7A` (a medir antes do uso) |
+| `--color-success` / `warning` / `error` | `#1E7B3A` / `#8A5A00` / `#B3261E` | `#4ADE80` / `#FFC72C` / `#FF7A7A` (medidas em 4) |
 | `--color-info` | `#0B5F63` | `#38D5FF` |
 | `--color-focus` | `#15140F` (anel 3 px, afastamento 2 px) | `#FFC72C` (anel 3 px, afastamento 2 px) |
-O laranja da revisão 1 foi removido da Tech. Os valores de sucesso, aviso e erro do Games escuro **não foram medidos** e precisam ser medidos antes do uso: o `Notice` de erro da página 404 depende deles.
+O laranja da revisão 1 foi removido da Tech. Os valores de sucesso, aviso e erro do Games escuro foram medidos em 2026-12-16 (§4); o `Notice` de erro da página 404 depende deles. O Games também declara `--color-primary-edge` (`#B98A00`), a cor da sombra inferior do botão amarelo, e `--color-accent-hover` (`#6FE0FF`); a Tech declara `--color-accent-hover` (`#A0E6DE`).
 
 ## 4. Registro de contraste
-Valores calculados com a fórmula de luminância relativa do WCAG 2.2 (script em Python executado em 2026-12-16). Texto precisa de ≥ 4,5:1 e elementos de interface de ≥ 3:1. Quando o mesmo cálculo for incorporado às verificações do projeto (ADR-0007), este quadro passa a ser gerado.
+Valores calculados com a fórmula de luminância relativa do WCAG 2.2 (script em Python executado em 2026-12-16). Texto precisa de ≥ 4,5:1 e elementos de interface de ≥ 3:1. Desde R-03 o mesmo cálculo roda em `tools/checks/src/contrast.mjs` (`npm run verify` e `npm test -w tools/checks`): 24 pares na Tech e 27 na Games são conferidos a cada mudança de tema; o quadro abaixo é o registro humano.
 
 **Marcic Tech**
 | Par | Razão | Texto ≥ 4,5 | UI ≥ 3 |
@@ -81,7 +81,21 @@ Valores calculados com a fórmula de luminância relativa do WCAG 2.2 (script em
 | Borda tracejada dos selos "em breve" `#6C58C8` sobre `#1B0F4F` | 3,15 | n/a | Sim (por pouco; é decoração, o texto carrega o sentido) |
 | Anel de foco amarelo sobre `#120A33` | 12,05 | n/a | Sim |
 
-**Não medidos ainda:** texto sobre as imagens das telas e dos personagens (o texto não fica sobre arte), cores de sucesso, aviso e erro do Games, e qualquer cor que o `/visual-qa` mude.
+**Medidos na implementação (R-03), sobre o fundo de cada site**
+| Par | Razão | Resultado |
+|---|---|---|
+| Games: sucesso `#4ADE80` / aviso `#FFC72C` / erro `#FF7A7A` / informação `#38D5FF` sobre `#120A33` | 10,79 / 12,05 / 7,45 / 10,86 | Texto, sim |
+| Games: botão em hover, `#1A1033` sobre `#FFD557` | 12,79 | Sim |
+| Games: `#120A33` sobre ciano em hover `#6FE0FF` | 12,34 | Sim |
+| Games: texto suave `#CFC4FF` sobre superfície `#1B0F4F` / rebaixada `#0C0720` / brilho `#2A1470` | 10,58 / 12,18 / 9,07 | Sim |
+| Games: rosa `#FF4F9A` sobre superfície `#1B0F4F` / brilho `#2A1470` | 5,57 / 4,77 | Texto, sim |
+| Games: borda forte `#6C58C8` sobre superfície `#1B0F4F` | 3,15 | Interface, sim (por pouco) |
+| Tech: texto suave `#615D52` sobre rebaixada `#EBE5D6` / superfície `#FFFFFF` | 5,23 / 6,57 | Sim |
+| Tech: marca `#0B5F63` sobre rebaixada `#EBE5D6` / superfície `#FFFFFF` | 5,90 / 7,42 | Sim |
+| Tech: sucesso `#1E7B3A` / aviso `#8A5A00` / erro `#B3261E` / informação `#0B5F63` sobre papel | 4,63 / 5,16 / 5,70 / 6,46 | Texto, sim |
+| Tech: `#15140F` sobre menta em hover `#A0E6DE` | 13,06 | Sim |
+
+**Não medidos ainda:** texto sobre as imagens das telas e dos personagens (o texto não fica sobre arte) e qualquer cor que o `/visual-qa` mude.
 
 ## 5. Tipografia
 | Item | Tech | Games |

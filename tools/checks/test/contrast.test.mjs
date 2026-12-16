@@ -12,8 +12,18 @@ test("razão de contraste conhecida: preto sobre branco é 21:1", () => {
   assert.equal(Math.round(contrastRatio("#000000", "#ffffff") * 100) / 100, 21);
 });
 
-test("razão de contraste conhecida: laranja da Tech sobre o fundo é 2,87:1 (nunca texto)", () => {
-  assert.equal(contrastRatio("#f26b1d", "#faf8f5").toFixed(2), "2.87");
+test("razão de contraste conhecida: a linha decorativa da Tech sobre o papel é 1,33:1 (nunca limite único)", () => {
+  assert.equal(contrastRatio("#d8d1bf", "#f3efe6").toFixed(2), "1.33");
+});
+
+test("razão de contraste conhecida: branco sobre o fundo do palco da Games é 18,80:1", () => {
+  assert.equal(contrastRatio("#ffffff", "#120a33").toFixed(2), "18.80");
+});
+
+test("a Games exige o token do brilho do palco; a Tech não", () => {
+  const css = theme("games").replace(/--color-bg-glow:[^;]+;/, "");
+  assert.deepEqual(checkTheme(css, "games").missing, ["bg-glow"]);
+  assert.deepEqual(checkTheme(theme("tech"), "tech").missing, []);
 });
 
 test("o analisador lê tokens de cor e ignora o resto", () => {

@@ -1,6 +1,6 @@
 import releaseMode from "../../../shared/release-mode.json";
 import type { SiteConfig } from "@marcic/ui/config.ts";
-import headingFont from "@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url";
+import headingFont from "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url";
 import bodyFont from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
 
 export const site: SiteConfig = {
