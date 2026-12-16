@@ -1,8 +1,9 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
-import { pageSchema } from "@marcic/ui/content/schema.ts";
+import { gamesHomeSchema, gameSchema } from "@marcic/ui/content/schema.ts";
 
-// Um arquivo YAML por idioma e por página: `src/content/pages/<idioma>/<página>.yaml`.
+// Um arquivo YAML por idioma: `src/content/<coleção>/<idioma>/<nome>.yaml` (ids como "pt-br/home").
 export const collections = {
-  pages: defineCollection({ loader: glob({ pattern: "**/*.yaml", base: "./src/content/pages" }), schema: pageSchema }),
+  home: defineCollection({ loader: glob({ pattern: "**/*.yaml", base: "./src/content/home" }), schema: gamesHomeSchema }),
+  picoorb: defineCollection({ loader: glob({ pattern: "**/*.yaml", base: "./src/content/picoorb" }), schema: gameSchema }),
 };

@@ -1,0 +1,16 @@
+---
+import Base from "@marcic/ui/layouts/Base.astro";
+import LegalDocument from "@marcic/ui/components/LegalDocument.astro";
+import pt from "../../../../../../shared/legal/privacy.pt.html?raw";
+import en from "../../../../../../shared/legal/privacy.en.html?raw";
+import es from "../../../../../../shared/legal/privacy.es.html?raw";
+import "../../../styles/theme.css";
+import { site } from "../../../site.ts";
+
+// Texto legal travado por hash (legal.lock.json): vem de shared/legal e não é reescrito aqui.
+const title = "PicoOrb Privacy Policy — Marcic Games";
+const description = "Privacy policy of PicoOrb in Português, English and Español.";
+---
+<Base site={site} lang="en" title={title} description={description} path="/picoorb/privacy/" singleUrl>
+  <LegalDocument html={{ pt, en, es }} />
+</Base>

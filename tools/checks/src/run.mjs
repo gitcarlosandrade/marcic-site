@@ -6,7 +6,7 @@ import { checkTheme } from "./contrast.mjs";
 import { checkContent, loadSiteContent } from "./checks/content.mjs";
 import { checkDist } from "./checks/dist.mjs";
 import { checkImageBudget, imagesIn } from "./checks/assets.mjs";
-import { checkAppAds, checkGamesPublishFiles, checkLegalLock, checkRedirects } from "./checks/files.mjs";
+import { checkAppAds, checkGamesPublishFiles, checkLegalLock, checkRedirects, readReleaseMode } from "./checks/files.mjs";
 import { ok, fail } from "./result.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -14,19 +14,25 @@ const publish = process.argv.includes("--publish");
 const sites = { tech: "https://marcic.tech", games: "https://games.marcic.tech" };
 const dist = (s) => join(root, "sites", s, "dist");
 
+const release = readReleaseMode(root);
 const results = [];
+if (release.problems.length) results.push(fail("modo de publicação", release.problems));
+else if (release.evaluation) results.push(ok("modo de publicação", [`AVALIAÇÃO até ${release.until}: rascunhos permitidos, noindex obrigatório`]));
 for (const site of Object.keys(sites)) {
   const css = readFileSync(join(root, "sites", site, "src", "styles", "theme.css"), "utf8");
   const t = checkTheme(css, site);
   results.push(t.ok ? ok(`contraste (${site})`, [`${t.results.length} pares`]) : fail(`contraste (${site})`, [...t.missing.map((m) => `falta token ${m}`), ...t.failures.map((f) => `${f.fg}/${f.bg} ${f.ratio.toFixed(2)}:1 < ${f.min}`)]));
-  results.push(checkContent(site, loadSiteContent(join(root, "sites", site, "src", "content", "pages")), { publish }));
-  results.push(checkDist(site, dist(site), sites[site]));
+  results.push(checkContent(site, loadSiteContent(join(root, "sites", site, "src", "content")), { publish, allowDrafts: release.evaluation }));
+  results.push(checkDist(site, dist(site), sites[site], { noindex: release.evaluation }));
   results.push(checkImageBudget(site, imagesIn(dist(site))));
 }
 results.push(checkGamesPublishFiles(dist("games")));
 results.push(checkAppAds(dist("tech"), dist("games")));
 results.push(checkLegalLock(root));
-results.push(checkRedirects(root));
+// Decisão registrada: os redirecionamentos de /picoorb/ só entram depois que games.marcic.tech estiver no ar (docs/sdd-status.md).
+const redirects = checkRedirects(root);
+if (release.evaluation && redirects.status === "pending") results.push(ok(redirects.name, ["adiado até a Games estar no ar; marcic.tech segue servindo as páginas atuais"]));
+else results.push(redirects);
 
 let blocked = false;
 for (const r of results) {

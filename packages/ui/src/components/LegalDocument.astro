@@ -1,0 +1,26 @@
+---
+// Documento legal em três seções (#pt, #en, #es) numa URL única, com seletor fixo no topo (FR-065).
+// O texto vem de `shared/legal/*.html`, travado por hash: este componente nunca o modifica.
+interface Props {
+  /** Fragmentos HTML já lidos (`?raw`), por idioma. */
+  html: { pt: string; en: string; es: string };
+}
+const { html } = Astro.props;
+const sections = [
+  { id: "pt", lang: "pt-BR", label: "Português", html: html.pt },
+  { id: "en", lang: "en", label: "English", html: html.en },
+  { id: "es", lang: "es", label: "Español", html: html.es },
+] as const;
+---
+<div class="legal">
+  <nav class="legal__switcher" aria-label="Idioma do documento / Document language / Idioma del documento">
+    <ul>
+      {sections.map((s) => (
+        <li><a href={`#${s.id}`} lang={s.lang} hreflang={s.lang}>{s.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+  {sections.map((s) => (
+    <section id={s.id} lang={s.lang} class="legal__section" set:html={s.html} />
+  ))}
+</div>

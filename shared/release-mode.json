@@ -1,0 +1,5 @@
+{
+  "mode": "evaluation",
+  "until": "2027-01-03",
+  "note": "Publicação para avaliação do proprietário (pedido de 2026-12-16): textos ainda em rascunho podem ir ao ar, mas todas as páginas saem com noindex. O modo expira sozinho em `until`; depois disso a publicação exige conteúdo aprovado e páginas indexáveis."
+}

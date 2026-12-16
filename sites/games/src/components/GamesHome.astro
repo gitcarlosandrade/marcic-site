@@ -1,0 +1,36 @@
+---
+import { getEntry } from "astro:content";
+import Base from "@marcic/ui/layouts/Base.astro";
+import Hero from "@marcic/ui/components/Hero.astro";
+import Section from "@marcic/ui/components/Section.astro";
+import Button from "@marcic/ui/components/Button.astro";
+import ContactBlock from "@marcic/ui/components/ContactBlock.astro";
+import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
+import { localizedPath, type Lang } from "@marcic/ui/i18n/lang.ts";
+import "../styles/theme.css";
+import { site } from "../site.ts";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const id = contentId(lang, "home");
+const page = requireEntry(await getEntry("home", id), id).data;
+const techUrl = new URL(localizedPath(lang, "/"), "https://marcic.tech").href;
+---
+<Base site={site} lang={lang} title={page.title} description={page.description} path="/">
+  <div class="container">
+    <Hero title={page.hero.title} lead={page.hero.lead} />
+  </div>
+  <Section id="jogos" title={page.games.title}>
+    <article class="game-card">
+      <h3>PicoOrb</h3>
+      <p>{page.games.cardText}</p>
+      <p><span class="pill">{page.games.soon}</span></p>
+      <div><Button href={localizedPath(lang, "/picoorb/")} variant="primary">{page.games.cardCta}</Button></div>
+    </article>
+  </Section>
+  <Section id="estudio" title={page.studio.title} tone="band">
+    <p>{page.studio.text}</p>
+    <Button href={techUrl} variant="accent">{page.studio.linkLabel}</Button>
+  </Section>
+  <ContactBlock site={site} lang={lang} intro={page.contact.intro} />
+</Base>

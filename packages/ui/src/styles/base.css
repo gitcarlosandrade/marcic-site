@@ -2,8 +2,8 @@
    Os componentes (T-13) acrescentam seus próprios arquivos. */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Sem rolagem suave: os apps abrem a política em /picoorb/privacy/#es e o salto precisa ser exato e imediato. */
+html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;

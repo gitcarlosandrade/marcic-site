@@ -19,12 +19,18 @@ interface Props {
   description: string;
   /** Caminho da página sem prefixo de idioma, por exemplo "/" ou "/picoorb/". */
   path: string;
+  /**
+   * Página de URL única com as três línguas em seções (#pt, #en, #es), como a política e o suporte:
+   * o canonical é o próprio caminho, não há `hreflang` e o seletor vira âncoras.
+   */
+  singleUrl?: boolean;
 }
 
-const { site, lang, title, description, path } = Astro.props;
+const { site, lang, title, description, path, singleUrl = false } = Astro.props;
 const astroSite = Astro.site;
 if (!astroSite) throw new Error("`site` precisa estar definido em astro.config.mjs (usado no canonical e no hreflang).");
-const alternates = alternatesFor(path);
+const alternates = singleUrl ? { "pt-BR": "#pt", en: "#en", es: "#es" } : alternatesFor(path);
+const canonicalPath = singleUrl ? path : alternates[lang];
 const absolute = (p: string) => new URL(p, astroSite).href;
 const csp =
   "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'";
@@ -35,13 +41,15 @@ const csp =
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content={csp} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={absolute(alternates[lang])} />
-    {(Object.keys(alternates) as Lang[]).map((l) => (
+    <link rel="canonical" href={absolute(canonicalPath)} />
+    {!singleUrl && (Object.keys(alternates) as Lang[]).map((l) => (
       <link rel="alternate" hreflang={l} href={absolute(alternates[l])} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={absolute(alternates["pt-BR"])} />
+    {!singleUrl && <link rel="alternate" hreflang="x-default" href={absolute(alternates["pt-BR"])} />}
+    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
     {site.preloadFonts.map((href) => (
       <link rel="preload" as="font" type="font/woff2" href={href} crossorigin="anonymous" />
     ))}
@@ -49,10 +57,10 @@ const csp =
   </head>
   <body>
     <a class="skip-link" href="#main">{ui[lang].skipToContent}</a>
-    <Header site={site} lang={lang} alternates={alternates} />
+    <Header site={site} lang={lang} alternates={alternates} hideSwitcher={singleUrl} />
     <main id="main"><slot /></main>
     <Footer site={site} lang={lang} />
-    <LanguageSuggestion current={lang} alternates={alternates} />
+    {!singleUrl && <LanguageSuggestion current={lang} alternates={alternates} />}
     <script src="../scripts/lang.js"></script>
   </body>
 </html>

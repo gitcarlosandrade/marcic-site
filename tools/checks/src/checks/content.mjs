@@ -18,9 +18,12 @@ export const CONTROL_TERMS = [
 /** Marcas de que a frase explica o termo (parênteses, travessão, dois-pontos ou fórmulas de reformulação). */
 const GLOSS = /\(|—|–|:|\bou seja\b|\bisto é\b|\bthat is\b|\bi\.e\.|\bin other words\b|\bes decir\b|\bo sea\b/i;
 
+/** Caminhos de chaves (a.b.c); vetores expandem por índice (a.0.b), então listas de tamanhos diferentes divergem. */
 export function keyPaths(value, prefix = "") {
-  if (value === null || typeof value !== "object" || Array.isArray(value)) return [prefix];
-  return Object.entries(value).flatMap(([k, v]) => keyPaths(v, prefix ? `${prefix}.${k}` : k));
+  if (value === null || typeof value !== "object") return [prefix];
+  const entries = Array.isArray(value) ? value.map((v, i) => [String(i), v]) : Object.entries(value);
+  if (entries.length === 0) return [prefix];
+  return entries.flatMap(([k, v]) => keyPaths(v, prefix ? `${prefix}.${k}` : k));
 }
 
 export function stringLeaves(value, out = []) {
@@ -45,21 +48,23 @@ export function unexplainedTerms(text, terms = CONTROL_TERMS) {
   return found;
 }
 
-/** Lê `<contentDir>/<idioma>/*.yaml` de um site. */
-export function loadSiteContent(contentDir) {
-  const byLang = {};
-  for (const lang of LANG_DIRS) {
-    const dir = join(contentDir, lang);
-    byLang[lang] = {};
-    if (!existsSync(dir)) continue;
-    for (const f of readdirSync(dir).filter((n) => n.endsWith(".yaml")).sort()) {
-      byLang[lang][f] = parse(readFileSync(join(dir, f), "utf8"));
+/** Lê `<contentRoot>/<coleção>/<idioma>/*.yaml` de um site; a chave do arquivo é "coleção/nome.yaml". */
+export function loadSiteContent(contentRoot) {
+  const byLang = Object.fromEntries(LANG_DIRS.map((l) => [l, {}]));
+  if (!existsSync(contentRoot)) return byLang;
+  for (const collection of readdirSync(contentRoot).sort()) {
+    for (const lang of LANG_DIRS) {
+      const dir = join(contentRoot, collection, lang);
+      if (!existsSync(dir)) continue;
+      for (const f of readdirSync(dir).filter((n) => n.endsWith(".yaml")).sort()) {
+        byLang[lang][`${collection}/${f}`] = parse(readFileSync(join(dir, f), "utf8"));
+      }
     }
   }
   return byLang;
 }
 
-export function checkContent(site, byLang, { publish = false } = {}) {
+export function checkContent(site, byLang, { publish = false, allowDrafts = false } = {}) {
   const name = `conteúdo (${site})`;
   const problems = [];
   const notes = [];
@@ -77,7 +82,8 @@ export function checkContent(site, byLang, { publish = false } = {}) {
       const doc = byLang[l]?.[f];
       if (!doc) continue;
       if (doc.status === "draft") {
-        (publish ? problems : notes).push(`${l}/${f}: status draft${publish ? " (bloqueia a publicação)" : ""}`);
+        const blocks = publish && !allowDrafts;
+        (blocks ? problems : notes).push(`${l}/${f}: status draft${blocks ? " (bloqueia a publicação)" : ""}`);
       }
       for (const text of stringLeaves(doc)) {
         for (const { term, sentence } of unexplainedTerms(text)) {

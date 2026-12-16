@@ -1,0 +1,62 @@
+---
+// Modelo padrão de página de jogo (FR-044): um jogo novo precisa só do conteúdo e desta chamada.
+import { getEntry } from "astro:content";
+import Base from "@marcic/ui/layouts/Base.astro";
+import Hero from "@marcic/ui/components/Hero.astro";
+import Section from "@marcic/ui/components/Section.astro";
+import Button from "@marcic/ui/components/Button.astro";
+import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
+import type { Lang } from "@marcic/ui/i18n/lang.ts";
+import "../styles/theme.css";
+import { site } from "../site.ts";
+
+interface Props { lang: Lang; slug: string; path: string; shots: string[] }
+const { lang, slug, path, shots } = Astro.props;
+const id = contentId(lang, slug);
+const game = requireEntry(await getEntry("picoorb", id), id).data;
+const fileLang = lang === "pt-BR" ? "pt" : lang;
+if (game.gallery.alts.length !== shots.length) {
+  throw new Error(`A galeria tem ${shots.length} imagens e ${game.gallery.alts.length} textos alternativos em ${lang}.`);
+}
+---
+<Base site={site} lang={lang} title={game.title} description={game.description} path={path}>
+  <div class="container">
+    <Hero title={game.hero.title} lead={game.hero.lead}>
+      <span class="pill">{game.state.label}</span>
+    </Hero>
+    <p>{game.state.text}</p>
+  </div>
+  <Section id="sobre" title={game.about.title}>
+    <div class="prose">
+      <p>{game.about.intro}</p>
+      <p>{game.about.how}</p>
+    </div>
+    <h3>{game.about.featuresTitle}</h3>
+    <ul class="feature-list">
+      {game.about.features.map((f) => (<li><strong>{f.title}</strong>{f.text}</li>))}
+    </ul>
+    <div class="prose"><p>{game.about.closing}</p></div>
+  </Section>
+  <Section id="capturas" title={game.gallery.title} tone="sunken">
+    <ul class="shots">
+      {shots.map((scene, i) => (
+        <li>
+          <img
+            src={`/img/picoorb/${scene}_${fileLang}_360.webp`}
+            srcset={`/img/picoorb/${scene}_${fileLang}_360.webp 360w, /img/picoorb/${scene}_${fileLang}_720.webp 720w`}
+            sizes="(min-width: 600px) 12rem, 45vw"
+            width="360" height="782"
+            alt={game.gallery.alts[i]}
+            loading="lazy" decoding="async"
+          />
+        </li>
+      ))}
+    </ul>
+  </Section>
+  <Section id="ajuda" title={game.links.title}>
+    <div class="link-row">
+      <Button href="/picoorb/privacy/" variant="secondary">{game.links.privacy}</Button>
+      <Button href="/picoorb/support/" variant="secondary">{game.links.support}</Button>
+    </div>
+  </Section>
+</Base>

@@ -1,0 +1,17 @@
+status: "draft"
+title: "Marcic Games — juegos rápidos y divertidos"
+description: "Marcic Games es un estudio de Marcic Tech que hace juegos rápidos, coloridos y divertidos para celular. Conoce PicoOrb."
+hero:
+  title: "Juegos rápidos, coloridos y divertidos"
+  lead: "Marcic Games es un estudio de Marcic Tech que hace juegos para celular que empiezas a jugar en segundos."
+games:
+  title: "Nuestros juegos"
+  cardText: "Un arcade de reflejos: toca los orbes, esquiva las bombas y enfrenta a 7 jefes."
+  soon: "Próximamente en iOS y Android"
+  cardCta: "Conocer PicoOrb"
+studio:
+  title: "El estudio"
+  text: "Marcic Games es un estudio de Marcic Tech, empresa brasileña con registro de empresa (CNPJ) activo desde 2014."
+  linkLabel: "Conocer Marcic Tech"
+contact:
+  intro: "¿Dudas sobre los juegos u otro tema? Escríbenos."

@@ -72,3 +72,18 @@ export function checkRedirects(root) {
   const retired = existsSync(retiredPath) ? JSON.parse(readFileSync(retiredPath, "utf8")) : [];
   return checkRetiredRoutes(previous, current, retired);
 }
+
+/**
+ * Modo de publicação (shared/release-mode.json). "evaluation" deixa rascunhos irem ao ar para o proprietário avaliar,
+ * mas só com noindex em todas as páginas, e expira sozinho na data `until`. Qualquer outro valor é o modo normal.
+ */
+export function readReleaseMode(root, today = new Date()) {
+  const path = join(root, "shared", "release-mode.json");
+  if (!existsSync(path)) return { evaluation: false, problems: [] };
+  const cfg = JSON.parse(readFileSync(path, "utf8"));
+  if (cfg.mode !== "evaluation") return { evaluation: false, problems: [] };
+  const until = new Date(`${cfg.until}T23:59:59Z`);
+  if (Number.isNaN(until.getTime())) return { evaluation: false, problems: ["release-mode.json: `until` precisa ser uma data AAAA-MM-DD"] };
+  if (today > until) return { evaluation: false, problems: [`modo de avaliação expirou em ${cfg.until}: aprove o conteúdo e troque o modo`] };
+  return { evaluation: true, until: cfg.until, problems: [] };
+}

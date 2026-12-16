@@ -1,3 +1,4 @@
+import releaseMode from "../../../shared/release-mode.json";
 import type { SiteConfig } from "@marcic/ui/config.ts";
 import headingFont from "@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url";
 import bodyFont from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
@@ -7,8 +8,14 @@ export const site: SiteConfig = {
   name: "Marcic Tech",
   origin: "https://marcic.tech",
   email: "carlos@marcic.tech",
-  nav: [{ path: "/#contato", label: { "pt-BR": "Contato", en: "Contact", es: "Contacto" } }],
+  nav: [
+    { path: "/#servicos", label: { "pt-BR": "Serviços", en: "Services", es: "Servicios" } },
+    { path: "/#produtos", label: { "pt-BR": "Produtos", en: "Products", es: "Productos" } },
+    { path: "/#contato", label: { "pt-BR": "Contato", en: "Contact", es: "Contacto" } },
+  ],
   preloadFonts: [headingFont, bodyFont],
+  symbol: "a",
+  noindex: releaseMode.mode === "evaluation",
   copyrightYear: 2026,
   legalOwner: "Marcic Tech",
   // razaoSocial, cnpj e social entram quando o proprietário informar (FR-009, FR-010).

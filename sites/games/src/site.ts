@@ -1,3 +1,4 @@
+import releaseMode from "../../../shared/release-mode.json";
 import type { SiteConfig } from "@marcic/ui/config.ts";
 import headingFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
 import bodyFont from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
@@ -7,8 +8,13 @@ export const site: SiteConfig = {
   name: "Marcic Games",
   origin: "https://games.marcic.tech",
   email: "carlos@marcic.tech",
-  nav: [{ path: "/#contato", label: { "pt-BR": "Contato", en: "Contact", es: "Contacto" } }],
+  nav: [
+    { path: "/picoorb/", label: { "pt-BR": "PicoOrb", en: "PicoOrb", es: "PicoOrb" } },
+    { path: "/#contato", label: { "pt-BR": "Contato", en: "Contact", es: "Contacto" } },
+  ],
   preloadFonts: [headingFont, bodyFont],
+  symbol: "a",
+  noindex: releaseMode.mode === "evaluation",
   copyrightYear: 2026,
   legalOwner: "Marcic Games",
   studioOf: { name: "Marcic Tech", href: "https://marcic.tech/" },

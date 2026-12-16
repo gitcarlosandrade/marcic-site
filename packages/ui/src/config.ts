@@ -17,6 +17,10 @@ export interface SiteConfig {
   nav: NavItem[];
   /** URLs (já com hash, vindas de `?url`) das fontes usadas acima da dobra, pré-carregadas para evitar salto de layout. */
   preloadFonts: string[];
+  /** Variante do símbolo em uso (ver packages/ui/src/brand/symbols.mjs). */
+  symbol: "a" | "b";
+  /** Modo de publicação para avaliação: todas as páginas saem com `noindex` (ver shared/release-mode.json). */
+  noindex: boolean;
   /** Ano inicial do "©" (fixo, para o build ser determinístico). */
   copyrightYear: number;
   /** Linha legal depois do ano (ex.: "Marcic Tech"). */

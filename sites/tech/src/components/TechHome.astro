@@ -1,0 +1,57 @@
+---
+import { getEntry } from "astro:content";
+import Base from "@marcic/ui/layouts/Base.astro";
+import Hero from "@marcic/ui/components/Hero.astro";
+import Section from "@marcic/ui/components/Section.astro";
+import Button from "@marcic/ui/components/Button.astro";
+import ContactBlock from "@marcic/ui/components/ContactBlock.astro";
+import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
+import { localizedPath, type Lang } from "@marcic/ui/i18n/lang.ts";
+import "../styles/theme.css";
+import { site } from "../site.ts";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const id = contentId(lang, "home");
+const page = requireEntry(await getEntry("home", id), id).data;
+const mail = (subject?: string) => `mailto:${site.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
+// A Marcic Games é outro site: o idioma segue o do visitante.
+const gamesUrl = `${new URL(localizedPath(lang, "/"), "https://games.marcic.tech").href}`;
+---
+<Base site={site} lang={lang} title={page.title} description={page.description} path="/">
+  <div class="container">
+    <Hero title={page.hero.title} lead={page.hero.lead}>
+      <Button href={mail()} variant="primary">{page.hero.cta}</Button>
+    </Hero>
+  </div>
+  <Section id="servicos" title={page.services.title}>
+    <p>{page.services.intro}</p>
+    <ol class="service-list">
+      {page.services.items.map((s) => (
+        <li class="service">
+          <h3 class="service__name">{s.name}</h3>
+          <div class="service__body">
+            <dl>
+              <dt>{page.services.problemLabel}</dt>
+              <dd>{s.problem}</dd>
+              <dt>{page.services.whenLabel}</dt>
+              <dd>{s.when}</dd>
+            </dl>
+            <div class="service__cta"><Button href={mail(s.subject)} variant="secondary">{page.services.cta}</Button></div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+  <Section id="produtos" title={page.products.title} tone="band">
+    <p>{page.products.intro}</p>
+    <Button href={gamesUrl} variant="accent">{page.products.linkLabel}</Button>
+  </Section>
+  <Section id="quem-somos" title={page.about.title}>
+    <div class="prose"><p>{page.about.text}</p></div>
+  </Section>
+  <Section id="privacidade" title={page.privacy.title} tone="sunken">
+    <div class="prose"><p>{page.privacy.text}</p></div>
+  </Section>
+  <ContactBlock site={site} lang={lang} intro={page.contact.intro} title={page.contact.title} />
+</Base>

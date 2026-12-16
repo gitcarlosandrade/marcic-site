@@ -1,19 +1,4 @@
 ---
-import { getEntry } from "astro:content";
-import Base from "@marcic/ui/layouts/Base.astro";
-import Hero from "@marcic/ui/components/Hero.astro";
-import ContactBlock from "@marcic/ui/components/ContactBlock.astro";
-import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
-import "../styles/theme.css";
-import { site } from "../site.ts";
-
-const lang = "pt-BR";
-const id = contentId(lang, "home");
-const page = requireEntry(await getEntry("pages", id), id).data;
+import GamesHome from "../components/GamesHome.astro";
 ---
-<Base site={site} lang={lang} title={page.title} description={page.description} path="/">
-  <div class="container">
-    <Hero title={page.hero.title} lead={page.hero.lead} />
-  </div>
-  <ContactBlock site={site} lang={lang} intro={page.contactIntro} />
-</Base>
+<GamesHome lang="pt-BR" />

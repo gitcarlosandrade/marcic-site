@@ -120,3 +120,64 @@ html:has(.lang-suggestion:not([hidden])) { scroll-padding-bottom: 10rem; }
 .notice--error { border-color: var(--color-error); }
 
 @media (min-width: 600px) { .section { padding-block: var(--space-8); } }
+
+/* Documento legal: seletor fixo no topo e margem para a âncora não ficar sob ele */
+.legal { max-width: var(--container-text); margin-inline: auto; padding: 0 var(--space-4) var(--space-7); }
+.legal__switcher {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: var(--color-bg);
+  border-bottom: var(--border-width) solid var(--color-border);
+  padding-block: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+.legal__switcher ul { list-style: none; margin: 0; padding: 0; max-width: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.legal__switcher a { display: inline-flex; align-items: center; min-height: var(--target-min); font-weight: var(--font-weight-bold); }
+.legal__section { scroll-margin-top: 5rem; padding-block: var(--space-5) var(--space-6); border-bottom: var(--border-width) solid var(--color-border); }
+.legal__section:last-child { border-bottom: 0; }
+.legal__section ul, .legal__section ol { padding-inline-start: var(--space-5); }
+.legal__section code { font-size: 0.95em; }
+.legal__section .meta { color: var(--color-text-muted); }
+
+/* Logo com símbolo */
+.logo { gap: var(--space-2); }
+.logo__symbol { display: inline-flex; width: 2rem; height: 2rem; flex: none; }
+.logo__symbol svg { width: 100%; height: 100%; }
+
+/* Serviços (Tech): linhas editoriais numeradas, não grade de cartões iguais */
+.service-list { list-style: none; margin: var(--space-5) 0 0; padding: 0; max-width: none; counter-reset: service; }
+.service { counter-increment: service; border-top: var(--border-width) solid var(--color-border); padding-block: var(--space-5); display: grid; gap: var(--space-3) var(--space-6); }
+.service:last-child { border-bottom: var(--border-width) solid var(--color-border); }
+.service__name { margin: 0; font-size: var(--font-size-3); }
+.service__name::before { content: counter(service, decimal-leading-zero); display: block; font-family: var(--font-body); font-size: var(--font-size-0); color: var(--color-text-muted); font-weight: var(--font-weight-bold); }
+.service__body dl { margin: 0; }
+.service__body dt { font-weight: var(--font-weight-bold); margin-top: var(--space-3); }
+.service__body dt:first-child { margin-top: 0; }
+.service__body dd { margin: var(--space-1) 0 0; max-width: var(--measure); }
+.service__cta { margin-top: var(--space-4); }
+@media (min-width: 900px) { .service { grid-template-columns: 1fr 2fr; } }
+
+/* Texto corrido em seções simples */
+.prose { max-width: var(--measure); }
+.prose p { max-width: none; }
+
+/* Games: cartão do jogo e capturas */
+.game-card { display: grid; gap: var(--space-4); padding: var(--space-5); background: var(--color-surface); border: var(--border-width) solid var(--color-text); border-radius: var(--radius-md); box-shadow: var(--shadow-hard); max-width: 40rem; }
+.game-card h3 { margin: 0; }
+.game-card p { margin: 0; }
+.pill { display: inline-block; padding: var(--space-1) var(--space-3); border: var(--border-width) solid var(--color-text); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-on-accent); font-weight: var(--font-weight-bold); }
+.feature-list { list-style: none; margin: var(--space-4) 0; padding: 0; max-width: var(--measure); display: grid; gap: var(--space-3); }
+.feature-list strong { display: block; }
+.shots { list-style: none; margin: var(--space-4) 0 0; padding: 0; max-width: none; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.shots img { display: block; width: 100%; height: auto; border: var(--border-width) solid var(--color-text); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+.link-row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+
+/* Avaliação (apenas no modo de avaliação) */
+.eval-grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); margin-top: var(--space-5); }
+.eval-card { background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-5); }
+.eval-card svg { display: block; }
+.eval-sizes { display: flex; align-items: end; gap: var(--space-4); margin-top: var(--space-3); }
+
+.notfound { padding-block: var(--space-6); border-bottom: var(--border-width) solid var(--color-border); }
+.notfound:last-child { border-bottom: 0; }

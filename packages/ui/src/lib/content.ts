@@ -9,10 +9,14 @@ export function draftIds(entries: StatusEntry[]): string[] {
   return entries.filter((e) => e.status === "draft").map((e) => e.id).sort();
 }
 
-/** Caminhos de chaves (a.b.c) de um objeto de conteúdo; vetores contam como folha. */
+/** Caminhos de chaves (a.b.c) de um objeto de conteúdo; vetores expandem por índice (a.0.b). */
 export function keyPaths(value: unknown, prefix = ""): string[] {
-  if (value === null || typeof value !== "object" || Array.isArray(value)) return [prefix];
-  return Object.entries(value as Record<string, unknown>).flatMap(([k, v]) => keyPaths(v, prefix ? `${prefix}.${k}` : k));
+  if (value === null || typeof value !== "object") return [prefix];
+  const entries: [string, unknown][] = Array.isArray(value)
+    ? value.map((v, i): [string, unknown] => [String(i), v])
+    : Object.entries(value as Record<string, unknown>);
+  if (entries.length === 0) return [prefix];
+  return entries.flatMap(([k, v]) => keyPaths(v, prefix ? `${prefix}.${k}` : k));
 }
 
 /** Compara as chaves dos três idiomas; devolve o que falta em cada um em relação à união (AC-002). */

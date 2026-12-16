@@ -1,0 +1,21 @@
+---
+// 404 trilíngue: o GitHub Pages serve um único 404.html por site, sem saber o idioma do visitante.
+import Base from "../layouts/Base.astro";
+import type { SiteConfig } from "../config";
+import { ui } from "../i18n/ui";
+
+interface Props { site: SiteConfig }
+const { site } = Astro.props;
+const langs = ["pt-BR", "en", "es"] as const;
+const prefix = { "pt-BR": "", en: "en/", es: "es/" } as const;
+---
+<Base site={site} lang="pt-BR" title={`${ui["pt-BR"].notFoundTitle} · Page not found · Página no encontrada`} description={ui.en.notFoundTitle} path="/404.html" singleUrl>
+  <div class="container prose">
+    {langs.map((l) => (
+      <section lang={l} class="notfound">
+        <h1>{ui[l].notFoundTitle}</h1>
+        <p><a href={`/${prefix[l]}`}>{ui[l].backHome}</a></p>
+      </section>
+    ))}
+  </div>
+</Base>

@@ -60,7 +60,8 @@ test("rede social com URL vazia não vira link (AC-013)", () => {
 });
 
 test("conteúdo: caminhos de chaves e lacunas entre idiomas", () => {
-  assert.deepEqual(keyPaths({ a: 1, b: { c: 2, d: [1] } }).sort(), ["a", "b.c", "b.d"]);
+  assert.deepEqual(keyPaths({ a: 1, b: { c: 2, d: [1] } }).sort(), ["a", "b.c", "b.d.0"]);
+  assert.deepEqual(parityGaps({ "pt-BR": { l: [1, 2] }, en: { l: [1] }, es: { l: [1, 2] } }), { en: ["l.1"] }, "lista com tamanho diferente diverge");
   const full = { t: "x", hero: { title: "x", lead: "y" } };
   assert.deepEqual(parityGaps({ "pt-BR": full, en: full, es: full }), {});
   assert.deepEqual(parityGaps({ "pt-BR": full, en: { t: "x", hero: { title: "x" } }, es: full }), { en: ["hero.lead"] });

@@ -14,23 +14,29 @@ const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "
 /** Idioma esperado pelo caminho; null = página que escolhe o próprio idioma (ex.: 404 trilíngue). */
 export function expectedLang(file) {
   if (file === "404.html") return null;
+  if (isSingleUrlPage(file)) return "en";
   if (file.startsWith("en/")) return "en";
   if (file.startsWith("es/")) return "es";
   return "pt-BR";
+}
+
+/** Política e suporte: uma URL só com três seções (#pt, #en, #es); o idioma do <html> é o da página-base, sem hreflang. */
+export function isSingleUrlPage(file) {
+  return /^picoorb\/(privacy|support)\/index\.html$/.test(file);
 }
 
 export function routeOf(file) {
   return "/" + file.replace(/index\.html$/, "");
 }
 
-export function auditPage(file, html, origin) {
+export function auditPage(file, html, origin, { noindex = false } = {}) {
   const problems = [];
   const P = (m) => problems.push(`${file}: ${m}`);
 
   const lang = attr(tags(html, "html")[0] ?? "", "lang");
   const want = expectedLang(file);
   if (!lang) P("falta `lang` em <html>");
-  else if (want && lang !== want) P(`lang="${lang}" mas o caminho pede "${want}"`);
+  else if (want && lang !== want && !isSingleUrlPage(file)) P(`lang="${lang}" mas o caminho pede "${want}"`);
 
   if (!/<title>\s*\S[^<]*<\/title>/i.test(html)) P("falta <title> com texto");
   const metas = tags(html, "meta");
@@ -45,7 +51,22 @@ export function auditPage(file, html, origin) {
     if (/unsafe-inline|unsafe-eval/.test(cspValue)) P("CSP permite código em linha");
   }
 
-  if (want !== null) {
+  const robots = metas.find((m) => attr(m, "name") === "robots");
+  const hasNoindex = /noindex/i.test(attr(robots ?? "", "content") ?? "");
+  if (noindex && !hasNoindex) P("modo de avaliação exige <meta name=\"robots\" content=\"noindex\"> em todas as páginas");
+  if (!noindex && hasNoindex) P("página com noindex fora do modo de avaliação");
+
+  if (want !== null && isSingleUrlPage(file)) {
+    const links = tags(html, "link");
+    const canonical = links.find((l) => attr(l, "rel") === "canonical");
+    const expectedCanonical = new URL(routeOf(file), origin).href;
+    if (!canonical) P("falta link canonical");
+    else if (attr(canonical, "href") !== expectedCanonical) P(`canonical "${attr(canonical, "href")}" diverge de "${expectedCanonical}"`);
+    if (links.some((l) => attr(l, "hreflang"))) P("página de URL única não deve declarar hreflang");
+    for (const id of ["pt", "en", "es"]) {
+      if (!new RegExp(`<section\\b[^>]*\\bid=["']${id}["']`, "i").test(html)) P(`falta a seção #${id}`);
+    }
+  } else if (want !== null) {
     const links = tags(html, "link");
     const canonical = links.find((l) => attr(l, "rel") === "canonical");
     const expectedCanonical = new URL(routeOf(file), origin).href;
@@ -109,7 +130,7 @@ export function auditLinks(file, html, distFiles, readHtml, origin) {
   return problems;
 }
 
-export function checkDist(site, distDir, origin) {
+export function checkDist(site, distDir, origin, { noindex = false } = {}) {
   const name = `HTML gerado (${site})`;
   if (!existsSync(distDir)) return fail(name, [`pasta ${distDir} não existe; rode o build antes`]);
   const files = walk(distDir);
@@ -118,6 +139,6 @@ export function checkDist(site, distDir, origin) {
   const readHtml = (f) => { if (!cache.has(f)) cache.set(f, readFileSync(join(distDir, f), "utf8")); return cache.get(f); };
   const pages = files.filter((f) => f.endsWith(".html"));
   if (pages.length === 0) return fail(name, ["nenhuma página HTML gerada"]);
-  const problems = pages.flatMap((f) => [...auditPage(f, readHtml(f), origin), ...auditLinks(f, readHtml(f), set, readHtml, origin)]);
+  const problems = pages.flatMap((f) => [...auditPage(f, readHtml(f), origin, { noindex }), ...auditLinks(f, readHtml(f), set, readHtml, origin)]);
   return problems.length ? fail(name, problems, [`${pages.length} páginas`]) : ok(name, [`${pages.length} páginas`]);
 }

@@ -9,12 +9,14 @@ interface Props {
   site: SiteConfig;
   lang: Lang;
   alternates: Record<Lang, string>;
+  /** Páginas de URL única têm o próprio seletor por âncoras. */
+  hideSwitcher?: boolean;
 }
-const { site, lang, alternates } = Astro.props;
+const { site, lang, alternates, hideSwitcher = false } = Astro.props;
 ---
 <header class="site-header">
   <div class="site-header__inner">
-    <Logo name={site.name} href={localizedPath(lang, "/")} />
+    <Logo name={site.name} href={localizedPath(lang, "/")} brand={site.id} variant={site.symbol} />
     {site.nav.length > 0 && (
       <nav class="site-nav" aria-label={ui[lang].mainNavLabel}>
         <ul>
@@ -24,6 +26,6 @@ const { site, lang, alternates } = Astro.props;
         </ul>
       </nav>
     )}
-    <LanguageSwitcher current={lang} alternates={alternates} />
+    {!hideSwitcher && <LanguageSwitcher current={lang} alternates={alternates} />}
   </div>
 </header>

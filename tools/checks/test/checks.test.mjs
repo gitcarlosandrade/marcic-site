@@ -161,3 +161,41 @@ test("URLs antigas: remover uma rota sem retirement.json bloqueia (AC-041, AC-05
   assert.match(r.problems[0], /\/picoorb\/support\/: removida sem registro/);
   assert.equal(checkRetiredRoutes(antigas, ["/picoorb/privacy/", "/picoorb/"], [{ path: "/picoorb/support/" }]).status, "ok");
 });
+
+/* ---------- modo de avaliação, URL única, listas ---------- */
+import { readReleaseMode } from "../src/checks/files.mjs";
+const releaseRoot = (cfg) => {
+  const dir = tmp();
+  put(dir, "shared/release-mode.json", JSON.stringify(cfg));
+  return dir;
+};
+test("modo de avaliação vale até a data e expira sozinho", () => {
+  const dir = releaseRoot({ mode: "evaluation", until: "2027-01-03" });
+  assert.equal(readReleaseMode(dir, new Date("2026-12-20T00:00:00Z")).evaluation, true);
+  const late = readReleaseMode(dir, new Date("2027-01-04T12:00:00Z"));
+  assert.equal(late.evaluation, false);
+  assert.match(late.problems.join(), /expirou/);
+});
+test("sem arquivo ou com outro modo, vale o modo normal", () => {
+  assert.equal(readReleaseMode(tmp()).evaluation, false);
+  assert.equal(readReleaseMode(releaseRoot({ mode: "normal" })).evaluation, false);
+});
+test("no modo de avaliação toda página precisa de noindex; fora dele, não pode ter", () => {
+  const withNoindex = good('').replace("<title>", '<meta name="robots" content="noindex, nofollow"><title>');
+  assert.deepEqual(auditPage("index.html", withNoindex, ORIGIN, { noindex: true }), []);
+  assert.match(auditPage("index.html", good(), ORIGIN, { noindex: true }).join(), /exige .*noindex/);
+  assert.match(auditPage("index.html", withNoindex, ORIGIN, { noindex: false }).join(), /noindex fora do modo de avaliação/);
+});
+test("rascunho passa na publicação só quando o modo de avaliação permite", () => {
+  const byLang = trio({ "pt-BR": { "home.yaml": page({ status: "draft" }) }, en: { "home.yaml": page({ status: "draft" }) }, es: { "home.yaml": page({ status: "draft" }) } });
+  assert.equal(checkContent("x", byLang, { publish: true }).status, "fail");
+  assert.equal(checkContent("x", byLang, { publish: true, allowDrafts: true }).status, "ok");
+});
+test("página de URL única: canonical próprio, sem hreflang, três seções", () => {
+  const sections = ["pt", "en", "es"].map((id) => `<section id="${id}"></section>`).join("");
+  const single = `<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'"><title>T</title><meta name="description" content="d"><link rel="canonical" href="${ORIGIN}/picoorb/privacy/"></head><body><main>${sections}</main></body></html>`;
+  assert.deepEqual(auditPage("picoorb/privacy/index.html", single, ORIGIN), []);
+  const comHreflang = single.replace("</head>", '<link rel="alternate" hreflang="en" href="https://x/"></head>');
+  assert.match(auditPage("picoorb/privacy/index.html", comHreflang, ORIGIN).join(), /não deve declarar hreflang/);
+  assert.match(auditPage("picoorb/privacy/index.html", single.replace('<section id="es"></section>', ""), ORIGIN).join(), /falta a seção #es/);
+});
