@@ -64,7 +64,11 @@ export function loadSiteContent(contentRoot) {
   return byLang;
 }
 
-export function checkContent(site, byLang, { publish = false, allowDrafts = false } = {}) {
+/**
+ * `mustBeApproved`: prefixos de arquivo (ex.: "privacy/") que nunca podem estar em rascunho, nem no modo de avaliação.
+ * Com medição ligada a nota de privacidade precisa estar aprovada (AC-090).
+ */
+export function checkContent(site, byLang, { publish = false, allowDrafts = false, mustBeApproved = [] } = {}) {
   const name = `conteúdo (${site})`;
   const problems = [];
   const notes = [];
@@ -82,8 +86,9 @@ export function checkContent(site, byLang, { publish = false, allowDrafts = fals
       const doc = byLang[l]?.[f];
       if (!doc) continue;
       if (doc.status === "draft") {
-        const blocks = publish && !allowDrafts;
-        (blocks ? problems : notes).push(`${l}/${f}: status draft${blocks ? " (bloqueia a publicação)" : ""}`);
+        const required = mustBeApproved.some((prefix) => f.startsWith(prefix));
+        const blocks = required || (publish && !allowDrafts);
+        (blocks ? problems : notes).push(`${l}/${f}: status draft${required ? " (a medição está ligada: este texto precisa estar aprovado)" : blocks ? " (bloqueia a publicação)" : ""}`);
       }
       for (const text of stringLeaves(doc)) {
         for (const { term, sentence } of unexplainedTerms(text)) {

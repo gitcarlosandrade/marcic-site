@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { readFileSync } from "node:fs";
 import { checkTheme } from "./contrast.mjs";
 import { checkContent, loadSiteContent } from "./checks/content.mjs";
-import { checkDist } from "./checks/dist.mjs";
+import { checkDist, isMeasured } from "./checks/dist.mjs";
 import { checkExperience, serviceWordProblems } from "./checks/experience.mjs";
 import { checkHeroBudget, checkImageBudget, checkPressBudget, checkVideoBudget, imagesIn, pressFilesIn, readHeroManifest, videosIn } from "./checks/assets.mjs";
 import { checkAppAds, checkGamesPublishFiles, checkLegalLock, checkRedirects, readReleaseMode } from "./checks/files.mjs";
@@ -26,7 +26,8 @@ for (const site of Object.keys(sites)) {
   const siteContent = loadSiteContent(join(root, "sites", site, "src", "content"));
   const wordProblems = serviceWordProblems(siteContent);
   results.push(wordProblems.length ? fail(`textos dos serviços (${site})`, wordProblems) : ok(`textos dos serviços (${site})`, ["até 60 palavras por serviço"]));
-  results.push(checkContent(site, siteContent, { publish, allowDrafts: release.evaluation }));
+  const measured = isMeasured(dist(site));
+  results.push(checkContent(site, siteContent, { publish, allowDrafts: release.evaluation, mustBeApproved: measured ? ["privacy/"] : [] }));
   results.push(checkDist(site, dist(site), sites[site], { noindex: release.evaluation }));
   results.push(checkImageBudget(site, imagesIn(dist(site))));
   results.push(checkPressBudget(site, pressFilesIn(dist(site))));

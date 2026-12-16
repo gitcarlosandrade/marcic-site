@@ -1,0 +1,28 @@
+---
+// Nota de privacidade do site (FR-079): seções fixas do conteúdo; `{email}` vira o endereço do site.
+import Hero from "./Hero.astro";
+import Section from "./Section.astro";
+interface Props {
+  email: string;
+  page: {
+    hero: { title: string; lead: string };
+    version: number;
+    updated: string;
+    versionLabel: string;
+    updatedLabel: string;
+    sections: { id: string; title: string; body: string[] }[];
+  };
+}
+const { email, page } = Astro.props;
+const fill = (t: string) => t.replaceAll("{email}", email);
+---
+<div class="container">
+  <Hero variant="plain" title={page.hero.title} lead={page.hero.lead} />
+  <p class="privacy-meta">{page.versionLabel} {page.version} · {page.updatedLabel} <time datetime={page.updated}>{page.updated}</time></p>
+</div>
+{page.sections.map((s) => (
+  <Section id={s.id} title={s.title}>
+    <div class="prose">{s.body.map((p) => (<p>{fill(p)}</p>))}</div>
+  </Section>
+))}
+<slot />

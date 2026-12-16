@@ -1,0 +1,59 @@
+status: "draft"
+title: "Privacidade e medição — Marcic Tech"
+description: "O que a Marcic Tech mede neste site, quem recebe os dados, por quanto tempo e como recusar ou mudar de ideia."
+hero:
+  title: "Privacidade e medição"
+  lead: "Em linguagem simples: o que este site mede, quem recebe, por quanto tempo e como você escolhe."
+summary: "Este site mede as visitas com o Google Analytics. Se você aceitar, ele grava cookies; se recusar, não grava, mas o Google ainda recebe sinais de acesso sem cookie. Usamos o seu e-mail apenas para responder à mensagem que você enviar. A hospedagem registra os acessos, como o endereço de rede de quem visita, por segurança e funcionamento."
+summaryLink: "Ler a nota de privacidade"
+version: 1
+updated: "2026-12-16"
+versionLabel: "Versão do texto"
+updatedLabel: "Atualizado em"
+sections:
+  - id: "controller"
+    title: "Quem é o responsável"
+    body:
+      - "A Marcic Tech é a responsável por este site (marcic.tech). Para qualquer assunto de privacidade, escreva para {email}."
+  - id: "measured"
+    title: "O que medimos e para quê"
+    body:
+      - "Medimos quais páginas são visitadas, de onde vem a visita e quando alguém clica no e-mail de contato, em um botão de loja ou na troca de idioma. Serve para entender o que ajuda quem nos visita e melhorar o site."
+      - "Não medimos o que você digita nem o seu e-mail. Este site não tem formulário nem cadastro."
+  - id: "recipients"
+    title: "Quem recebe os dados"
+    body:
+      - "A medição é feita com o Google Analytics 4, do Google. Os dados são enviados ao Google. Não usamos Google Ads, remarketing nem outras ferramentas de anúncio, e os recursos de publicidade do Google ficam desligados."
+  - id: "accepted"
+    title: "Se você aceitar"
+    body:
+      - "O Google Analytics grava cookies no seu navegador (_ga e um cookie com o código da nossa propriedade), com um identificador do navegador que não é o seu nome nem o seu e-mail, e passamos a medir os eventos descritos acima. Os cookies valem só para este endereço e duram até 180 dias."
+      - "Se você aceitar também no outro site da Marcic (games.marcic.tech), as duas visitas podem ser reconhecidas como a mesma jornada."
+  - id: "refused"
+    title: "Se você recusar ou não responder"
+    body:
+      - "Nenhum cookie de medição é gravado. Mesmo assim, o Google ainda recebe sinais de acesso sem cookie e sem identificador persistente: o endereço de rede, dados do navegador (como o tipo de aparelho, o idioma e o navegador), a página visitada, a página de origem e o momento do acesso."
+      - "Não afirmamos que esses sinais sejam anônimos: o endereço de rede é dado pessoal pela LGPD. Recusar impede os cookies e a medição de eventos, não impede esse envio."
+  - id: "legal-basis"
+    title: "Base legal"
+    body:
+      - "Se você aceitar, a base é o seu consentimento (LGPD, art. 7º, I), que você pode retirar quando quiser."
+      - "Se você recusar ou não responder, os sinais sem cookie se baseiam no nosso interesse legítimo em saber, de forma agregada, se o site é usado (LGPD, art. 7º, IX). Você pode se opor escrevendo para {email}."
+  - id: "transfer"
+    title: "Transferência internacional"
+    body:
+      - "O Google pode tratar os dados em outros países, inclusive nos Estados Unidos (LGPD, art. 33)."
+  - id: "retention"
+    title: "Por quanto tempo"
+    body:
+      - "Os dados de eventos ficam na ferramenta de medição por 2 meses e depois são apagados. Os cookies duram até 180 dias. A sua escolha fica guardada no seu navegador por até 12 meses; depois disso perguntamos de novo."
+  - id: "choices"
+    title: "Como recusar ou mudar de ideia"
+    body:
+      - "Use “Preferências de privacidade”, no rodapé de qualquer página. Ao recusar depois de ter aceitado, os cookies de medição deste site são apagados e a escolha passa a valer em todas as páginas dele."
+      - "A escolha é separada em cada site: responder em marcic.tech não vale no outro."
+  - id: "email-hosting"
+    title: "E-mail e registro de acessos"
+    body:
+      - "Usamos o seu e-mail apenas para responder à mensagem que você enviar."
+      - "A hospedagem do site (GitHub Pages) registra os acessos, como o endereço de rede de quem visita, por segurança e funcionamento."

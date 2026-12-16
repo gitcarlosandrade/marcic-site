@@ -1,0 +1,19 @@
+---
+// Nota de privacidade do site (FR-079), nos três idiomas.
+import { getEntry } from "astro:content";
+import Base from "@marcic/ui/layouts/Base.astro";
+import PrivacyNote from "@marcic/ui/components/PrivacyNote.astro";
+import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
+import type { Lang } from "@marcic/ui/i18n/lang.ts";
+import "../styles/theme.css";
+import { site } from "../site.ts";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const id = contentId(lang, "privacy");
+const page = requireEntry(await getEntry("privacy", id), id).data;
+---
+<Base site={site} lang={lang} title={page.title} description={page.description} path="/privacidade/">
+  <PrivacyNote email={site.email} page={page}>
+  </PrivacyNote>
+</Base>

@@ -20,6 +20,9 @@ const id = contentId(lang, "home");
 const page = requireEntry(await getEntry("home", id), id).data;
 const mail = (subject?: string) => `mailto:${site.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
 // A Marcic Games é outro site: o idioma segue o do visitante.
+// Com medição ligada, "sem cookies nem análise" deixa de ser verdade: vale o resumo da nota de privacidade (FR-079).
+const noteId = contentId(lang, "privacy");
+const note = site.measurementId ? requireEntry(await getEntry("privacy", noteId), noteId).data : undefined;
 const gamesUrl = `${new URL(localizedPath(lang, "/"), "https://games.marcic.tech").href}`;
 const fileLang = lang === "pt-BR" ? "pt" : lang;
 const altAt = (alts: string[], i: number) => {
@@ -59,7 +62,11 @@ const shots = ["01_duelo", "02_chefes", "05_vitoria"].map((scene, i) => ({
     <p class="about__statement" data-reveal>{page.about.text}</p>
   </Section>
   <Section id="privacidade" title={page.privacy.title} tone="sunken">
-    <div class="prose"><p>{page.privacy.text}</p></div>
+    {note ? (
+      <div class="prose"><p>{note.summary} <a href={localizedPath(lang, "/privacidade/")}>{note.summaryLink}</a></p></div>
+    ) : (
+      <div class="prose"><p>{page.privacy.text}</p></div>
+    )}
   </Section>
   <ContactBlock site={site} lang={lang} intro={page.contact.intro} title={page.contact.title} />
 </Base>

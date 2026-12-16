@@ -42,6 +42,8 @@ jobs:
         run: npm run verify
       - name: HTML válido
         run: npm run lint:html
+      - name: Medição e consentimento no navegador (Google bloqueado, determinístico)
+        run: npm run verify:browser
       - name: Acessibilidade, SEO e desempenho (Lighthouse, com orçamentos)
         run: npm run lighthouse
       - name: Guardar os relatórios do Lighthouse (para diagnóstico)

@@ -5,7 +5,8 @@ import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { checkContent, unexplainedTerms } from "../src/checks/content.mjs";
-import { auditPage, checkDist } from "../src/checks/dist.mjs";
+import { auditMeasurement, auditPage, checkDist } from "../src/checks/dist.mjs";
+import { buildCsp } from "../../../packages/ui/src/lib/csp.ts";
 import { auditExperience, cssBlocks, firstLoadBytes, jsGzipBytes, motionCssProblems, serviceWordProblems, checkExperience } from "../src/checks/experience.mjs";
 import { checkHeroBudget, checkImageBudget, checkPressBudget, checkVideoBudget, imagesIn, readHeroManifest } from "../src/checks/assets.mjs";
 import { checkAppAds, checkGamesPublishFiles, checkLegalLock, checkRetiredRoutes, sha256 } from "../src/checks/files.mjs";
@@ -51,7 +52,8 @@ test("palavra que apenas contém o termo não dispara ('rapidamente' contém 'ap
 
 /* ---------- HTML gerado ---------- */
 const ORIGIN = "https://marcic.tech";
-const good = (extra = "", lang = "pt-BR", route = "/") => `<!doctype html><html lang="${lang}"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'"><title>Oi</title><meta name="description" content="d"><link rel="canonical" href="${ORIGIN}${route}"><link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/"><link rel="alternate" hreflang="en" href="${ORIGIN}/en/"><link rel="alternate" hreflang="es" href="${ORIGIN}/es/"><link rel="alternate" hreflang="x-default" href="${ORIGIN}/"></head><body><a href="#main">p</a><main id="main">${extra}</main></body></html>`;
+const CSP = buildCsp({ measurement: false });
+const good = (extra = "", lang = "pt-BR", route = "/") => `<!doctype html><html lang="${lang}"><head><meta http-equiv="Content-Security-Policy" content="${CSP}"><title>Oi</title><meta name="description" content="d"><link rel="canonical" href="${ORIGIN}${route}"><link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/"><link rel="alternate" hreflang="en" href="${ORIGIN}/en/"><link rel="alternate" hreflang="es" href="${ORIGIN}/es/"><link rel="alternate" hreflang="x-default" href="${ORIGIN}/"></head><body><a href="#main">p</a><main id="main">${extra}</main></body></html>`;
 
 test("página correta não tem problemas (AC-009)", () => {
   assert.deepEqual(auditPage("index.html", good(), ORIGIN), []);
@@ -83,7 +85,7 @@ test("falha de propósito: CSP ausente ou permissiva", () => {
   assert.match(auditPage("index.html", frouxa, ORIGIN).join("\n"), /permite código em linha/);
 });
 test("404 trilíngue é isento de lang por caminho e de canonical", () => {
-  const html = `<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="script-src 'self'"><title>x</title><meta name="description" content="d"></head><body></body></html>`;
+  const html = `<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="${CSP}"><title>x</title><meta name="description" content="d"></head><body></body></html>`;
   assert.deepEqual(auditPage("404.html", html, ORIGIN), []);
 });
 test("link interno quebrado e âncora inexistente reprovam (AC-054)", () => {
@@ -195,7 +197,7 @@ test("rascunho passa na publicação só quando o modo de avaliação permite", 
 });
 test("página de URL única: canonical próprio, sem hreflang, três seções", () => {
   const sections = ["pt", "en", "es"].map((id) => `<section id="${id}"></section>`).join("");
-  const single = `<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'"><title>T</title><meta name="description" content="d"><link rel="canonical" href="${ORIGIN}/picoorb/privacy/"></head><body><main>${sections}</main></body></html>`;
+  const single = `<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="${CSP}"><title>T</title><meta name="description" content="d"><link rel="canonical" href="${ORIGIN}/picoorb/privacy/"></head><body><main>${sections}</main></body></html>`;
   assert.deepEqual(auditPage("picoorb/privacy/index.html", single, ORIGIN), []);
   const comHreflang = single.replace("</head>", '<link rel="alternate" hreflang="en" href="https://x/"></head>');
   assert.match(auditPage("picoorb/privacy/index.html", comHreflang, ORIGIN).join(), /não deve declarar hreflang/);
@@ -313,4 +315,70 @@ test("vídeos: ≤ 6 MB cada e ≤ 15 MB no total (ADR-0013, AC-081)", () => {
   const three = ["a", "b", "c"].map((n) => ({ path: `video/${n}.mp4`, bytes: 4.9 * 1048576 }));
   assert.equal(checkVideoBudget("x", three).status, "ok");
   assert.equal(checkVideoBudget("x", [...three, { path: "video/d.mp4", bytes: 4.9 * 1048576 }]).status, "fail");
+});
+
+/* ---------- medição, CSP e JSON-LD (A-27; AC-084, AC-090, AC-091) ---------- */
+const measuredHead = `<meta name="marcic-ga" content="G-TEST123456" data-consent-version="1">`;
+const measuredBody = `<div data-consent-banner hidden></div><button data-consent-open hidden></button><a href="/privacidade/">Privacidade</a>`;
+const withMeasurement = (html, { csp = buildCsp({ measurement: true }), head = measuredHead, body = measuredBody } = {}) =>
+  html.replace(CSP, csp).replace("</head>", `${head}</head>`).replace("</body>", `${body}</body>`);
+
+test("com medição, a CSP esperada, a faixa, as preferências e o link da nota passam (AC-090)", () => {
+  assert.deepEqual(auditPage("index.html", withMeasurement(good()), ORIGIN), []);
+});
+test("falha de propósito: CSP da medição fora da lista do ADR-0010 (mutação na CSP)", () => {
+  const frouxa = withMeasurement(good(), { csp: buildCsp({ measurement: true }) + "; img-src https://*.google.com" });
+  assert.match(auditPage("index.html", frouxa, ORIGIN).join("\n"), /CSP diverge da esperada/);
+  const extra = withMeasurement(good(), { csp: buildCsp({ measurement: true }).replace("script-src 'self'", "script-src 'self' https://cdn.example") });
+  assert.match(auditPage("index.html", extra, ORIGIN).join("\n"), /CSP diverge da esperada/);
+});
+test("falha de propósito: medição ligada com a CSP sem o Google, ou sem medição com a CSP do Google (AC-084)", () => {
+  assert.match(auditPage("index.html", withMeasurement(good(), { csp: CSP }), ORIGIN).join("\n"), /CSP diverge/);
+  assert.match(auditPage("index.html", good().replace(CSP, buildCsp({ measurement: true })), ORIGIN).join("\n"), /CSP diverge/);
+});
+test("falha de propósito: medição sem faixa, sem preferências ou sem link da nota (AC-090)", () => {
+  assert.match(auditPage("index.html", withMeasurement(good(), { body: "" }), ORIGIN).join("\n"), /sem a faixa/);
+  assert.match(auditPage("index.html", withMeasurement(good(), { body: `<div data-consent-banner></div><a href="/privacidade/">x</a>` }), ORIGIN).join("\n"), /sem o controle/);
+  assert.match(auditPage("index.html", withMeasurement(good(), { body: `<div data-consent-banner></div><button data-consent-open></button>` }), ORIGIN).join("\n"), /sem link para a nota/);
+});
+test("falha de propósito: faixa ou referência ao Google sem medição (AC-091)", () => {
+  assert.match(auditPage("index.html", good(`<div data-consent-banner></div>`), ORIGIN).join("\n"), /sem medição configurada/);
+  assert.match(auditPage("index.html", good(`<p>https://www.googletagmanager.com/gtag/js</p>`), ORIGIN).join("\n"), /referência ao Google/);
+});
+test("falha de propósito: preconnect e dns-prefetch para o Google são proibidos (ADR-0010)", () => {
+  const html = (rel) => withMeasurement(good(), { head: `${measuredHead}<link rel="${rel}" href="https://www.googletagmanager.com">` });
+  assert.match(auditPage("index.html", html("preconnect"), ORIGIN).join("\n"), /preconnect\/dns-prefetch/);
+  assert.match(auditPage("index.html", html("dns-prefetch"), ORIGIN).join("\n"), /preconnect\/dns-prefetch/);
+});
+test("JSON-LD é o único script em linha aceito; qualquer outro continua proibido (ADR-0010)", () => {
+  assert.deepEqual(auditPage("index.html", good(`<script type="application/ld+json">{"@context":"https://schema.org"}</script>`), ORIGIN), []);
+  assert.match(auditPage("index.html", good(`<script>alert(1)</script>`), ORIGIN).join("\n"), /<script> em linha/);
+  assert.match(auditPage("index.html", good(`<script type="module">alert(1)</script>`), ORIGIN).join("\n"), /<script> em linha/);
+});
+test("medição é tudo ou nada: páginas sem o meta, nota ausente ou script de medição ausente reprovam (AC-090)", () => {
+  const pagesAll = ["index.html", "en/index.html", "es/index.html", "privacidade/index.html", "en/privacidade/index.html", "es/privacidade/index.html"];
+  const withScript = (src) => `<html><head>${measuredHead}</head><body><script type="module" src="${src}"></script></body></html>`;
+  const without = `<html><head></head><body></body></html>`;
+  const files = { "_astro/m.js": "const a='marcic-ga'" };
+  assert.deepEqual(auditMeasurement(pagesAll, () => withScript("/_astro/m.js"), (f) => files[f]), []);
+  assert.match(auditMeasurement(pagesAll, (f) => (f === "en/index.html" ? without : withScript("/_astro/m.js")), (f) => files[f]).join("\n"), /só em parte das páginas/);
+  assert.match(auditMeasurement(pagesAll.slice(0, 4), () => withScript("/_astro/m.js"), (f) => files[f]).join("\n"), /sem a nota de privacidade/);
+  assert.match(auditMeasurement(pagesAll, () => withScript("/_astro/other.js"), () => "nada").join("\n"), /nenhum script/);
+  assert.deepEqual(auditMeasurement(pagesAll, () => without, () => undefined), [], "sem medição em nenhuma página não há o que exigir");
+});
+test("com medição, a nota de privacidade em rascunho reprova mesmo no modo de avaliação (AC-090)", () => {
+  const d = trio({ es: { "privacy/privacy.yaml": page({ status: "draft" }) }, en: { "privacy/privacy.yaml": page() }, "pt-BR": { "privacy/privacy.yaml": page() } });
+  assert.equal(checkContent("x", d, { allowDrafts: true }).status, "ok");
+  const r = checkContent("x", d, { allowDrafts: true, mustBeApproved: ["privacy/"] });
+  assert.equal(r.status, "fail");
+  assert.match(r.problems.join("\n"), /a medição está ligada/);
+});
+
+test("sem medição, um .js com o endereço do Google no dist reprova (AC-091)", () => {
+  const dir = mkdtempSync(join(tmpdir(), "dist-"));
+  put(dir, "index.html", good());
+  put(dir, "_astro/m.js", "const u='https://www.googletagmanager.com/gtag/js'");
+  const r = checkDist("x", dir, ORIGIN);
+  assert.equal(r.status, "fail");
+  assert.match(r.problems.join("\n"), /script de medição presente sem medição configurada/);
 });

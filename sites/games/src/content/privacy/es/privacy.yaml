@@ -1,0 +1,63 @@
+status: "draft"
+title: "Privacidad y medición — Marcic Games"
+description: "Qué mide Marcic Games en este sitio, quién recibe los datos, por cuánto tiempo y cómo rechazar o cambiar de opinión."
+hero:
+  title: "Privacidad y medición"
+  lead: "En lenguaje simple: qué mide este sitio, quién lo recibe, por cuánto tiempo y cómo eliges."
+summary: "Este sitio mide las visitas con Google Analytics. Si aceptas, guarda cookies; si rechazas, no las guarda, pero Google sigue recibiendo señales de acceso sin cookies. Usamos tu correo solo para responder al mensaje que envíes. El alojamiento registra los accesos, como la dirección de red de quien visita, por seguridad y funcionamiento."
+summaryLink: "Leer la nota de privacidad"
+version: 1
+updated: "2026-12-16"
+versionLabel: "Versión del texto"
+updatedLabel: "Actualizado el"
+sections:
+  - id: "controller"
+    title: "Quién es el responsable"
+    body:
+      - "Marcic Games es la responsable de este sitio (games.marcic.tech). Para cualquier asunto de privacidad, escribe a {email}."
+  - id: "measured"
+    title: "Qué medimos y para qué"
+    body:
+      - "Medimos qué páginas se visitan, de dónde viene la visita y cuándo alguien hace clic en el correo de contacto, en un botón de tienda o en el cambio de idioma. Sirve para entender qué ayuda a quienes nos visitan y mejorar el sitio."
+      - "No medimos lo que escribes ni tu correo. Este sitio no tiene formularios ni registro."
+  - id: "recipients"
+    title: "Quién recibe los datos"
+    body:
+      - "La medición se hace con Google Analytics 4, de Google. Los datos se envían a Google. No usamos Google Ads, remarketing ni otras herramientas de publicidad, y las funciones de publicidad de Google están desactivadas."
+  - id: "accepted"
+    title: "Si aceptas"
+    body:
+      - "Google Analytics guarda cookies en tu navegador (_ga y una cookie con el código de nuestra propiedad), con un identificador del navegador que no es tu nombre ni tu correo, y empezamos a medir los eventos descritos arriba. Las cookies valen solo para esta dirección y duran hasta 180 días."
+      - "Si aceptas también en el otro sitio de Marcic (marcic.tech), las dos visitas pueden reconocerse como el mismo recorrido."
+  - id: "refused"
+    title: "Si rechazas o no respondes"
+    body:
+      - "No se guarda ninguna cookie de medición. Aun así, Google sigue recibiendo señales de acceso sin cookies y sin identificador persistente: la dirección de red, datos del navegador (como el tipo de dispositivo, el idioma y el navegador), la página visitada, la página de origen y el momento del acceso."
+      - "No afirmamos que esas señales sean anónimas: la dirección de red es dato personal según la ley brasileña (LGPD). Rechazar impide las cookies y la medición de eventos, no impide ese envío."
+  - id: "legal-basis"
+    title: "Base legal"
+    body:
+      - "Si aceptas, la base es tu consentimiento (LGPD, art. 7, I), que puedes retirar cuando quieras."
+      - "Si rechazas o no respondes, las señales sin cookies se basan en nuestro interés legítimo en saber, de forma agregada, si el sitio se usa (LGPD, art. 7, IX). Puedes oponerte escribiendo a {email}."
+  - id: "transfer"
+    title: "Transferencia internacional"
+    body:
+      - "Google puede tratar los datos en otros países, incluidos los Estados Unidos (LGPD, art. 33)."
+  - id: "retention"
+    title: "Por cuánto tiempo"
+    body:
+      - "Los datos de eventos permanecen en la herramienta de medición 2 meses y luego se eliminan. Las cookies duran hasta 180 días. Tu elección se guarda en tu navegador hasta 12 meses; después volvemos a preguntar."
+  - id: "choices"
+    title: "Cómo rechazar o cambiar de opinión"
+    body:
+      - "Usa “Preferencias de privacidad”, en el pie de cualquier página. Si rechazas después de haber aceptado, se borran las cookies de medición de este sitio y la elección vale para todas sus páginas."
+      - "La elección es independiente en cada sitio: responder en games.marcic.tech no vale en el otro."
+  - id: "email-hosting"
+    title: "Correo y registro de accesos"
+    body:
+      - "Usamos tu correo solo para responder al mensaje que envíes."
+      - "El alojamiento del sitio (GitHub Pages) registra los accesos, como la dirección de red de quien visita, por seguridad y funcionamiento."
+  - id: "children"
+    title: "Niños y adolescentes"
+    body:
+      - "PicoOrb puede ser jugado por niños y adolescentes. Este sitio no pide registro ni datos personales y no crea perfiles. Si eres responsable de un menor y tienes dudas, escribe a {email}."

@@ -1,0 +1,15 @@
+---
+// Nota de privacidade do site (FR-079): `/privacidade/`, `/en/privacidade/` e `/es/privacidade/`.
+// Só existe quando há medição configurada: sem ela a nota descreveria algo que o site não faz.
+import PrivacyPage from "../components/PrivacyPage.astro";
+import { site } from "../site.ts";
+import type { Lang } from "@marcic/ui/i18n/lang.ts";
+
+export function getStaticPaths() {
+  if (site.measurementId === undefined) return [];
+  const routes: [string, Lang][] = [["privacidade", "pt-BR"], ["en/privacidade", "en"], ["es/privacidade", "es"]];
+  return routes.map(([notice, lang]) => ({ params: { notice }, props: { lang } }));
+}
+const { lang } = Astro.props;
+---
+<PrivacyPage lang={lang} />

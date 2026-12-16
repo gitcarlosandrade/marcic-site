@@ -115,3 +115,28 @@ export const pressSchema = z.object({
   }),
   contact: z.object({ title: text, text }),
 });
+
+/** Seções obrigatórias da nota de privacidade (FR-079, AC-066): faltar uma derruba o build. */
+export const PRIVACY_SECTION_IDS = ["controller", "measured", "recipients", "accepted", "refused", "legal-basis", "transfer", "retention", "choices", "email-hosting"] as const;
+
+/** Nota de privacidade do site (FR-079): versionada; cada versão fica no Git (ADR-0009, decisão 8). */
+export const privacySchema = z
+  .object({
+    ...base,
+    hero,
+    /** Parágrafo curto para a página inicial da Tech quando há medição (substitui "sem cookies nem análise"). */
+    summary: text,
+    summaryLink: text,
+    version: z.number().int().positive(),
+    updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    versionLabel: text,
+    updatedLabel: text,
+    /** `{email}` vira o endereço do site. */
+    sections: z.array(z.object({ id: z.string().regex(/^[a-z-]+$/), title: text, body: z.array(text).min(1) })).min(PRIVACY_SECTION_IDS.length),
+  })
+  .superRefine((value, ctx) => {
+    const have = new Set(value.sections.map((s) => s.id));
+    for (const id of PRIVACY_SECTION_IDS) {
+      if (!have.has(id)) ctx.addIssue({ code: "custom", path: ["sections"], message: `Falta a seção obrigatória "${id}".` });
+    }
+  });

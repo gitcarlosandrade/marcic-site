@@ -19,3 +19,7 @@ const t = consentTexts[lang];
   </div>
 </div>
 <p class="visually-hidden" role="status" data-consent-status></p>
+<script>
+  // O arquivo de medição só entra na página (e no `dist`) onde esta faixa é renderizada, isto é, com medição configurada.
+  import "../consent/measure.js";
+</script>

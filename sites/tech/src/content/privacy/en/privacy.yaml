@@ -1,0 +1,59 @@
+status: "draft"
+title: "Privacy and measurement — Marcic Tech"
+description: "What Marcic Tech measures on this site, who receives the data, for how long, and how to refuse or change your mind."
+hero:
+  title: "Privacy and measurement"
+  lead: "In plain language: what this site measures, who receives it, for how long, and how you choose."
+summary: "This site measures visits with Google Analytics. If you accept, it stores cookies; if you refuse, it does not, but Google still receives access signals without cookies. We use your email only to reply to the message you send. The hosting records accesses, such as the visitor's network address, for security and operation."
+summaryLink: "Read the privacy notice"
+version: 1
+updated: "2026-12-16"
+versionLabel: "Text version"
+updatedLabel: "Updated on"
+sections:
+  - id: "controller"
+    title: "Who is responsible"
+    body:
+      - "Marcic Tech is responsible for this website (marcic.tech). For anything about privacy, write to {email}."
+  - id: "measured"
+    title: "What we measure and why"
+    body:
+      - "We measure which pages are visited, where the visit comes from, and when someone clicks the contact email, a store button or the language switch. This helps us understand what is useful to visitors and improve the site."
+      - "We do not measure what you type or your email address. This site has no forms and no sign-up."
+  - id: "recipients"
+    title: "Who receives the data"
+    body:
+      - "Measurement uses Google Analytics 4, from Google. The data is sent to Google. We do not use Google Ads, remarketing or other advertising tools, and Google's advertising features are turned off."
+  - id: "accepted"
+    title: "If you accept"
+    body:
+      - "Google Analytics stores cookies in your browser (_ga and a cookie with our property code), with a browser identifier that is neither your name nor your email, and we start measuring the events described above. The cookies apply only to this address and last up to 180 days."
+      - "If you also accept on the other Marcic site (games.marcic.tech), the two visits may be recognized as the same journey."
+  - id: "refused"
+    title: "If you refuse or do not answer"
+    body:
+      - "No measurement cookie is stored. Even so, Google still receives access signals without cookies and without a persistent identifier: the network address, browser data (such as device type, language and browser), the page visited, the referring page and the time of access."
+      - "We do not claim these signals are anonymous: under Brazil's data protection law (LGPD) a network address is personal data. Refusing prevents cookies and event measurement; it does not prevent this transmission."
+  - id: "legal-basis"
+    title: "Legal basis"
+    body:
+      - "If you accept, the basis is your consent (LGPD, art. 7, I), which you may withdraw at any time."
+      - "If you refuse or do not answer, the signals without cookies rest on our legitimate interest in knowing, in aggregate, whether the site is used (LGPD, art. 7, IX). You may object by writing to {email}."
+  - id: "transfer"
+    title: "International transfer"
+    body:
+      - "Google may process the data in other countries, including the United States (LGPD, art. 33)."
+  - id: "retention"
+    title: "How long"
+    body:
+      - "Event data stays in the measurement tool for 2 months and is then deleted. Cookies last up to 180 days. Your choice is stored in your browser for up to 12 months; after that we ask again."
+  - id: "choices"
+    title: "How to refuse or change your mind"
+    body:
+      - "Use “Privacy preferences” in the footer of any page. If you refuse after having accepted, this site's measurement cookies are deleted and the choice applies to all its pages."
+      - "The choice is separate on each site: answering on marcic.tech does not carry over to the other one."
+  - id: "email-hosting"
+    title: "Email and access logs"
+    body:
+      - "We use your email only to reply to the message you send."
+      - "The site's hosting (GitHub Pages) records accesses, such as the visitor's network address, for security and operation."

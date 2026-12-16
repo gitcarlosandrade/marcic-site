@@ -3,6 +3,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join, posix } from "node:path";
 import { walk } from "../fs.mjs";
+import { buildCsp } from "../../../../packages/ui/src/lib/csp.ts";
 import { ok, fail } from "../result.mjs";
 
 const attr = (tag, name) => {
@@ -45,10 +46,28 @@ export function auditPage(file, html, origin, { noindex = false } = {}) {
 
   const csp = metas.find((m) => (attr(m, "http-equiv") ?? "").toLowerCase() === "content-security-policy");
   const cspValue = csp ? attr(csp, "content") ?? "" : "";
+  // Medição ligada nesta página = o <meta name="marcic-ga"> existe (ADR-0010: a CSP muda junto com ela).
+  const measured = metas.some((m) => attr(m, "name") === "marcic-ga");
   if (!csp) P("falta a política CSP (meta)");
   else {
     if (!/script-src 'self'/.test(cspValue)) P("CSP sem `script-src 'self'`");
     if (/unsafe-inline|unsafe-eval/.test(cspValue)) P("CSP permite código em linha");
+    const expected = buildCsp({ measurement: measured });
+    if (cspValue !== expected) P(`CSP diverge da esperada (${measured ? "com" : "sem"} medição): "${cspValue}"`);
+  }
+  const hasBanner = /\bdata-consent-banner\b/.test(html);
+  const hasPreferences = /\bdata-consent-open\b/.test(html);
+  const hasNoteLink = /<a\b[^>]*\bhref=["'][^"']*\/privacidade\/["']/i.test(html);
+  if (measured) {
+    if (!hasBanner) P("medição ligada sem a faixa de consentimento (AC-090)");
+    if (!hasPreferences) P("medição ligada sem o controle \"Preferências de privacidade\" (AC-090)");
+    if (!hasNoteLink) P("medição ligada sem link para a nota de privacidade (AC-090)");
+  } else {
+    if (hasBanner || hasPreferences) P("faixa ou preferências de consentimento sem medição configurada");
+    if (/googletagmanager|google-analytics/i.test(html)) P("referência ao Google sem medição configurada");
+  }
+  for (const l of tags(html, "link")) {
+    if (/preconnect|dns-prefetch/.test(attr(l, "rel") ?? "") && /google|doubleclick|gstatic/i.test(attr(l, "href") ?? "")) P(`preconnect/dns-prefetch para o Google é proibido (ADR-0010): ${attr(l, "href")}`);
   }
 
   const robots = metas.find((m) => attr(m, "name") === "robots");
@@ -80,7 +99,9 @@ export function auditPage(file, html, origin, { noindex = false } = {}) {
     }
   }
 
-  if (/<script\b(?![^>]*\bsrc=)[^>]*>/i.test(html)) P("<script> em linha (bloqueado pela CSP)");
+  // Único script em linha aceito: bloco de dados JSON-LD, que não executa código (ADR-0010).
+  const inline = [...html.matchAll(/<script\b(?![^>]*\bsrc=)([^>]*)>/gi)].filter((m) => !/\btype\s*=\s*["']application\/ld\+json["']/i.test(m[1]));
+  if (inline.length > 0) P("<script> em linha (bloqueado pela CSP)");
   if (/<style\b/i.test(html)) P("<style> em linha (bloqueado pela CSP)");
   if (/\sstyle\s*=\s*["']/i.test(html.replace(/<!--[\s\S]*?-->/g, ""))) P("atributo style em linha (bloqueado pela CSP)");
   if (/\son[a-z]+\s*=\s*["']/i.test(html)) P("manipulador de evento em linha (bloqueado pela CSP)");
@@ -130,6 +151,30 @@ export function auditLinks(file, html, distFiles, readHtml, origin) {
   return problems;
 }
 
+/** Há medição em alguma página do `dist`? (usado também pelo `run.mjs` para exigir a nota aprovada.) */
+export function isMeasured(distDir) {
+  if (!existsSync(distDir)) return false;
+  return walk(distDir).filter((f) => f.endsWith(".html")).some((f) => /<meta\b[^>]*\bname=["']marcic-ga["']/i.test(readFileSync(join(distDir, f), "utf8")));
+}
+
+/**
+ * Medição é tudo ou nada no site (AC-090): ou todas as páginas têm o <meta>, a faixa e o script de consentimento,
+ * ou nenhuma tem; com medição, a nota de privacidade existe nos três idiomas.
+ */
+export function auditMeasurement(pages, readHtml, readFile) {
+  const problems = [];
+  const measured = pages.filter((f) => /<meta\b[^>]*\bname=["']marcic-ga["']/i.test(readHtml(f)));
+  if (measured.length === 0) return problems;
+  const missing = pages.filter((f) => !measured.includes(f) && !/^404\.html$/.test(f));
+  if (missing.length > 0) problems.push(`medição só em parte das páginas; faltam: ${missing.slice(0, 5).join(", ")}`);
+  for (const note of ["privacidade/index.html", "en/privacidade/index.html", "es/privacidade/index.html"]) {
+    if (!pages.includes(note)) problems.push(`medição ligada sem a nota de privacidade: falta ${note} (AC-090)`);
+  }
+  const bundle = measured.some((f) => [...readHtml(f).matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].some((m) => (readFile(m[1].replace(/^\//, "")) ?? "").includes("marcic-ga")));
+  if (!bundle) problems.push("medição ligada, mas nenhum script da página contém o arquivo de consentimento (measure.js)");
+  return problems;
+}
+
 export function checkDist(site, distDir, origin, { noindex = false } = {}) {
   const name = `HTML gerado (${site})`;
   if (!existsSync(distDir)) return fail(name, [`pasta ${distDir} não existe; rode o build antes`]);
@@ -140,5 +185,12 @@ export function checkDist(site, distDir, origin, { noindex = false } = {}) {
   const pages = files.filter((f) => f.endsWith(".html"));
   if (pages.length === 0) return fail(name, ["nenhuma página HTML gerada"]);
   const problems = pages.flatMap((f) => [...auditPage(f, readHtml(f), origin, { noindex }), ...auditLinks(f, readHtml(f), set, readHtml, origin)]);
+  problems.push(...auditMeasurement(pages, readHtml, (f) => (set.has(f) ? readFileSync(join(distDir, f), "utf8") : undefined)));
+  // Sem medição não pode sobrar arquivo de medição no ar (AC-084, AC-091).
+  if (!isMeasured(distDir)) {
+    for (const f of files.filter((n) => n.endsWith(".js"))) {
+      if (/googletagmanager|google-analytics/i.test(readFileSync(join(distDir, f), "utf8"))) problems.push(`${f}: script de medição presente sem medição configurada`);
+    }
+  }
   return problems.length ? fail(name, problems, [`${pages.length} páginas`]) : ok(name, [`${pages.length} páginas`]);
 }

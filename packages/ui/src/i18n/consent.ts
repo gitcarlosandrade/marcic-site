@@ -22,7 +22,7 @@ export const consentTexts: Record<Lang, ConsentTexts> = {
   "pt-BR": {
     title: "Privacidade e medição",
     body: "Usamos o Google Analytics para entender quais páginas ajudam quem nos visita. Se você aceitar, ele grava cookies e mede o seu uso. Se recusar, não grava cookies, mas o Google ainda recebe sinais de acesso sem cookie e sem identificador persistente, com o endereço de rede e dados do navegador, como o tipo de aparelho e a página de origem. Você pode mudar de ideia quando quiser em “Preferências de privacidade”, no rodapé.",
-    more: "Saiba mais",
+    more: "Ler a nota de privacidade",
     notice: "Privacidade",
     accept: "Aceitar",
     refuse: "Recusar",
@@ -33,7 +33,7 @@ export const consentTexts: Record<Lang, ConsentTexts> = {
   en: {
     title: "Privacy and measurement",
     body: "We use Google Analytics to understand which pages help our visitors. If you accept, it stores cookies and measures how you use the site. If you refuse, it stores no cookies, but Google still receives access signals without cookies and without a persistent identifier, including your network address and browser data such as device type and the referring page. You can change your mind at any time in “Privacy preferences” in the footer.",
-    more: "Learn more",
+    more: "Read the privacy notice",
     notice: "Privacy",
     accept: "Accept",
     refuse: "Refuse",
@@ -44,7 +44,7 @@ export const consentTexts: Record<Lang, ConsentTexts> = {
   es: {
     title: "Privacidad y medición",
     body: "Usamos Google Analytics para entender qué páginas ayudan a quienes nos visitan. Si aceptas, guarda cookies y mide tu uso. Si rechazas, no guarda cookies, pero Google aún recibe señales de acceso sin cookies y sin identificador persistente, con la dirección de red y datos del navegador, como el tipo de dispositivo y la página de origen. Puedes cambiar de opinión cuando quieras en “Preferencias de privacidad”, en el pie de página.",
-    more: "Más información",
+    more: "Leer el aviso de privacidad",
     notice: "Privacidad",
     accept: "Aceptar",
     refuse: "Rechazar",
