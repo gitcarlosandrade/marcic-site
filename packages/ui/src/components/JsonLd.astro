@@ -1,0 +1,8 @@
+---
+// Bloco de dados estruturados. É dado, não código: a CSP não o bloqueia e a verificação do build o aceita como o
+// único "script em linha" permitido (ADR-0010).
+import { serializeJsonLd, type JsonLd } from "../seo/jsonld.ts";
+interface Props { data: JsonLd }
+const { data } = Astro.props;
+---
+<script type="application/ld+json" set:html={serializeJsonLd(data)} />

@@ -1,7 +1,7 @@
 # Medição: roteiro de configuração e leitura (GA4)
 
 > Status: **proposta para sua conferência** (A-2A e A-52 do plano). Escrito em 2026-12-16. Os nomes dos menus do Google mudam; se algum não bater, o objetivo de cada passo está escrito ao lado.
-> Código, decisões e limites: [ADR-0009](../adr/0009-medicao-ga4-consent-mode-avancado.md), [ADR-0011](../adr/0011-consentimento-por-site-e-cookies.md), [arquitetura §11](../architecture/seo-analytics-acquisition.md).
+> Código, decisões e limites: [ADR-0009](../adr/0009-medicao-ga4-consent-mode-avancado.md), [ADR-0011](../adr/0011-consentimento-e-cookies.md), [arquitetura §11](../architecture/seo-analytics-acquisition.md).
 
 ## 1. O que já está pronto no código
 - Faixa de consentimento, "Preferências de privacidade" no rodapé, notas `/privacidade/` (3 idiomas, em rascunho até você aprovar) e o carregamento do Google em modo avançado.

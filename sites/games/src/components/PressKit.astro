@@ -36,7 +36,7 @@ const symbol = kit.files.find((f) => f.kind === "symbol");
 if (!emblem || !symbol) throw new Error("Faltam o emblema e o símbolo no kit de imprensa.");
 const mail = `mailto:${site.email}`;
 ---
-<Base site={site} lang={lang} title={page.title} description={page.description} path="/picoorb/imprensa/">
+<Base site={site} lang={lang} title={page.title} description={page.description} path="/picoorb/imprensa/" ogKey="picoorb">
   <div class="container">
     <Hero variant="plain" title={page.hero.title} lead={page.hero.lead} />
   </div>

@@ -1,0 +1,17 @@
+{
+  "tech": {
+    "pt-BR": "Marcic Tech: aplicativos, sites e sistemas online",
+    "en": "Marcic Tech: apps, websites and online systems",
+    "es": "Marcic Tech: aplicaciones, sitios web y sistemas en línea"
+  },
+  "games": {
+    "pt-BR": "Marcic Games: jogos rápidos e divertidos",
+    "en": "Marcic Games: fast, fun games",
+    "es": "Marcic Games: juegos rápidos y divertidos"
+  },
+  "picoorb": {
+    "pt-BR": "PicoOrb: arcade de reflexo para celular com sete chefes",
+    "en": "PicoOrb: a mobile reflex arcade with seven bosses",
+    "es": "PicoOrb: arcade de reflejos para el móvil con siete jefes"
+  }
+}

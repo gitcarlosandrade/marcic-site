@@ -13,6 +13,8 @@ import BossLine from "@marcic/ui/components/BossLine.astro";
 import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
 import { parseGameData } from "@marcic/ui/lib/stores.ts";
 import { localizedPath, type Lang } from "@marcic/ui/i18n/lang.ts";
+import { breadcrumbs, faqPage, videoGame } from "@marcic/ui/seo/jsonld.ts";
+import { ogImageFor } from "@marcic/ui/seo/meta.ts";
 import gameData from "../data/picoorb.json";
 import "../styles/theme.css";
 import { site } from "../site.ts";
@@ -28,8 +30,24 @@ const fileLang = lang === "pt-BR" ? "pt" : lang;
 if (game.gallery.alts.length !== shots.length) {
   throw new Error(`A galeria tem ${shots.length} imagens e ${game.gallery.alts.length} textos alternativos em ${lang}.`);
 }
+const pageUrl = new URL(localizedPath(lang, path), site.origin).href;
+const { ios, android } = store.stores;
+const jsonLd = [
+  // Só o que a página mostra: as lojas entram quando o jogo está publicado; nenhuma nota nem avaliação (FR-086).
+  videoGame({
+    name: game.name, description: game.description, url: pageUrl,
+    image: ogImageFor(site.origin, "picoorb", lang, game.name).url,
+    publisher: site, languages: ["pt-BR", "en", "es"],
+    ...(store.state === "available" && ios && android ? { stores: { ios, android } } : {}),
+  }),
+  breadcrumbs([
+    { name: site.name, url: new URL(localizedPath(lang, "/"), site.origin).href },
+    { name: game.name, url: pageUrl },
+  ]),
+  faqPage(game.faq.items),
+];
 ---
-<Base site={site} lang={lang} title={game.title} description={game.description} path={path}>
+<Base site={site} lang={lang} title={game.title} description={game.description} path={path} ogKey="picoorb" jsonLd={jsonLd}>
   <div class="stage">
     <div class="container">
       <Hero variant="stage" split kicker={game.state.label} title={game.hero.title} lead={game.hero.lead}>

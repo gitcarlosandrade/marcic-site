@@ -9,6 +9,7 @@
     "./content/*": "./src/content/*",
     "./i18n/*": "./src/i18n/*",
     "./lib/*": "./src/lib/*",
+    "./seo/*": "./src/seo/*",
     "./styles/*": "./src/styles/*",
     "./scripts/*": "./src/scripts/*",
     "./config.ts": "./src/config.ts"

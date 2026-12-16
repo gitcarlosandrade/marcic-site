@@ -5,6 +5,7 @@ import { join, posix } from "node:path";
 import { walk } from "../fs.mjs";
 import { buildCsp } from "../../../../packages/ui/src/lib/csp.ts";
 import { ok, fail } from "../result.mjs";
+import { auditRobotsAndSitemap, auditSeoPage, auditUniqueness } from "./seo.mjs";
 
 const attr = (tag, name) => {
   const m = tag.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i"));
@@ -185,6 +186,15 @@ export function checkDist(site, distDir, origin, { noindex = false } = {}) {
   const pages = files.filter((f) => f.endsWith(".html"));
   if (pages.length === 0) return fail(name, ["nenhuma página HTML gerada"]);
   const problems = pages.flatMap((f) => [...auditPage(f, readHtml(f), origin, { noindex }), ...auditLinks(f, readHtml(f), set, readHtml, origin)]);
+  const readBinary = (f) => (set.has(f) ? readFileSync(join(distDir, f)) : undefined);
+  for (const f of pages) problems.push(...auditSeoPage(f, readHtml(f), { origin, lang: expectedLang(f), readBinary }));
+  problems.push(...auditUniqueness(pages, readHtml));
+  const sitemap = readBinary("sitemap-0.xml")?.toString("utf8") ?? "";
+  problems.push(...auditRobotsAndSitemap({
+    noindex, origin, pages, readHtml,
+    robots: readBinary("robots.txt")?.toString("utf8"),
+    sitemapUrls: [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]),
+  }));
   problems.push(...auditMeasurement(pages, readHtml, (f) => (set.has(f) ? readFileSync(join(distDir, f), "utf8") : undefined)));
   // Sem medição não pode sobrar arquivo de medição no ar (AC-084, AC-091).
   if (!isMeasured(distDir)) {

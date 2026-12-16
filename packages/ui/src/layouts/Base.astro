@@ -14,6 +14,10 @@ import Footer from "../components/Footer.astro";
 import ScrollProgress from "../components/ScrollProgress.astro";
 import { buildCsp } from "../lib/csp.ts";
 import { CONSENT_TEXT_VERSION } from "../i18n/consent.ts";
+import JsonLd from "../components/JsonLd.astro";
+import { buildMeta, ogImageFor } from "../seo/meta.ts";
+import { organization, webSite, type JsonLd as JsonLdData } from "../seo/jsonld.ts";
+import ogAlt from "../seo/og-alt.json";
 
 interface Props {
   site: SiteConfig;
@@ -27,9 +31,13 @@ interface Props {
    * o canonical é o próprio caminho, não há `hreflang` e o seletor vira âncoras.
    */
   singleUrl?: boolean;
+  /** Imagem de compartilhamento: `img/og/<chave>-<idioma>.jpg` (tools/brand/og.mjs). Padrão: a marca do site. */
+  ogKey?: string;
+  /** Dados estruturados da página, além de Organization e WebSite (que a página inicial já recebe). */
+  jsonLd?: JsonLdData[];
 }
 
-const { site, lang, title, description, path, singleUrl = false } = Astro.props;
+const { site, lang, title, description, path, singleUrl = false, ogKey = site.id, jsonLd = [] } = Astro.props;
 const astroSite = Astro.site;
 if (!astroSite) throw new Error("`site` precisa estar definido em astro.config.mjs (usado no canonical e no hreflang).");
 const alternates = singleUrl ? { "pt-BR": "#pt", en: "#en", es: "#es" } : alternatesFor(path);
@@ -40,6 +48,10 @@ const csp = buildCsp({ measurement: site.measurementId !== undefined });
 // A faixa (e o script de medição dentro dela) só entra no grafo do build quando há medição: sem identificador,
 // nenhum arquivo de medição existe no `dist`.
 const ConsentBanner = site.measurementId ? (await import("../components/ConsentBanner.astro")).default : undefined;
+const altByLang = (ogAlt as Record<string, Record<Lang, string>>)[ogKey];
+if (!altByLang) throw new Error(`Sem texto alternativo para a imagem de compartilhamento "${ogKey}" (seo/og-alt.json).`);
+const metaTags = buildMeta({ siteName: site.name, lang, title, description, url: absolute(canonicalPath), image: ogImageFor(site.origin, ogKey, lang, altByLang[lang]) });
+const structured: JsonLdData[] = [...(path === "/" && !singleUrl ? [organization(site), webSite(site, lang)] : []), ...jsonLd];
 const linkerDomains = "marcic.tech,games.marcic.tech";
 ---
 <!doctype html>
@@ -56,6 +68,8 @@ const linkerDomains = "marcic.tech,games.marcic.tech";
       <link rel="alternate" hreflang={l} href={absolute(alternates[l])} />
     ))}
     {!singleUrl && <link rel="alternate" hreflang="x-default" href={absolute(alternates["pt-BR"])} />}
+    {metaTags.map((t) => (t.attr === "property" ? <meta property={t.key} content={t.content} /> : <meta name={t.key} content={t.content} />))}
+    {structured.map((data) => <JsonLd data={data} />)}
     {site.noindex && <meta name="robots" content="noindex, nofollow" />}
     {site.preloadFonts.map((href) => (
       <link rel="preload" as="font" type="font/woff2" href={href} crossorigin="anonymous" />
