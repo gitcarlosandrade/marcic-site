@@ -67,4 +67,51 @@ export const gameSchema = z.object({
   }),
   gallery: z.object({ title: text, alts: z.array(text).min(1) }),
   links: z.object({ title: text, privacy: text, support: text }),
+  /** Chamada para instalar (FR-092): o estado vem de `src/data/picoorb.json`; aqui só os textos. */
+  install: z.object({
+    /** Título da seção de instalação no fim da página. */
+    sectionTitle: text,
+    soon: text,
+    /** Aparece antes da data de lançamento, por exemplo "Lançamento em". */
+    launchPrefix: text,
+    ios: text,
+    android: text,
+    downloadLink: text,
+  }),
+  /** Perguntas frequentes visíveis na página (FR-096): de 4 a 6. */
+  faq: z.object({ title: text, items: z.array(z.object({ q: text, a: text })).min(4).max(6) }),
+  /** Vídeo curto opcional (FR-094): só aparece se `src/data/picoorb.json` trouxer o arquivo. */
+  video: z.object({ title: text, posterAlt: text, transcript: text }).optional(),
+});
+
+/** Página "Baixar" (FR-093): os dois botões sempre visíveis; o QR aponta para ela. */
+export const downloadSchema = z.object({
+  ...base,
+  hero,
+  yours: text,
+  stepsTitle: text,
+  steps: z.array(text).length(3),
+  qr: z.object({ title: text, hint: text, alt: text }),
+  back: text,
+});
+
+/** Kit de imprensa (FR-095): textos, fatos e arquivos. `{launch}` nos valores vira a data de lançamento. */
+export const pressSchema = z.object({
+  ...base,
+  hero,
+  facts: z.object({ title: text, items: z.array(z.object({ label: text, value: text })).min(4) }),
+  short: z.object({ title: text, text }),
+  long: z.object({ title: text, paragraphs: z.array(text).min(2) }),
+  assets: z.object({
+    title: text,
+    lead: text,
+    emblemTitle: text,
+    emblem: text,
+    symbol: text,
+    charactersTitle: text,
+    screenshotsTitle: text,
+    download: text,
+    fileInfo: text,
+  }),
+  contact: z.object({ title: text, text }),
 });

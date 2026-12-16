@@ -1,0 +1,10 @@
+{
+  "origin": "https://games.marcic.tech",
+  "path": "/picoorb/baixar/",
+  "campaigns": [
+    { "id": "pagina", "source": "qr", "medium": "site", "campaign": "picoorb_pagina" },
+    { "id": "imprensa", "source": "qr", "medium": "imprensa", "campaign": "picoorb_kit" },
+    { "id": "video", "source": "qr", "medium": "video", "campaign": "picoorb_video" },
+    { "id": "cartaz", "source": "qr", "medium": "impresso", "campaign": "picoorb_cartaz" }
+  ]
+}

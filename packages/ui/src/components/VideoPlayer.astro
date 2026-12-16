@@ -1,0 +1,15 @@
+---
+// Vídeo curto do jogo, do próprio site (ADR-0013): sem início automático, sem terceiros, carrega só ao clicar.
+// O vídeo só tem imagem e música do jogo; o texto abaixo descreve o que se vê (alternativa em texto, WCAG 1.2.1).
+import type { VideoData } from "../lib/stores.ts";
+interface Props { video: VideoData; posterAlt: string; transcript: string; title: string }
+const { video, posterAlt, transcript, title } = Astro.props;
+---
+<figure class="video">
+  <video controls preload="none" playsinline poster={video.poster} width={video.width} height={video.height} aria-label={title} data-track="video_start">
+    {video.webm && <source src={video.webm} type="video/webm" />}
+    <source src={video.mp4} type="video/mp4" />
+    <img src={video.poster} alt={posterAlt} width={video.width} height={video.height} />
+  </video>
+  <figcaption>{transcript}</figcaption>
+</figure>

@@ -5,6 +5,12 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "characters": "node characters.mjs"
+    "characters": "node characters.mjs",
+    "test": "node --test test/",
+    "qr": "node qr.mjs",
+    "press": "node press.mjs"
+  },
+  "devDependencies": {
+    "qrcode-generator": "2.0.4"
   }
 }

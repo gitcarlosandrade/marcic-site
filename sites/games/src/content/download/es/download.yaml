@@ -1,0 +1,17 @@
+status: "draft"
+title: "Descarga PicoOrb para iPhone y Android — Marcic Games"
+description: "Cómo descargar PicoOrb: botones de App Store y Google Play, y un código QR para abrirlo en el celular."
+hero:
+  title: "Descarga PicoOrb"
+  lead: "Elige tu tienda. PicoOrb es gratuito y funciona en iPhone, iPad y celulares Android."
+yours: "Tu dispositivo"
+stepsTitle: "Cómo descargar"
+steps:
+  - "Abre la tienda de tu dispositivo: App Store en iPhone y iPad, Google Play en Android."
+  - "Busca PicoOrb: Duelo de Jefes, de Marcic Games."
+  - "Toca instalar y juega. Sin registro."
+qr:
+  title: "¿Estás en la computadora?"
+  hint: "Apunta la cámara del celular al código para abrir la página de descarga."
+  alt: "Código QR que abre la página de descarga de PicoOrb."
+back: "Volver a la página de PicoOrb"

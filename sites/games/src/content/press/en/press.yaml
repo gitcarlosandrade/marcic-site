@@ -1,0 +1,45 @@
+status: "draft"
+title: "PicoOrb press kit — Marcic Games"
+description: "Text, key facts, logo, character art and screenshots of PicoOrb for press and content creators."
+hero:
+  title: "PicoOrb press kit"
+  lead: "Everything you need to cover PicoOrb: text, facts, art and screenshots, free to use in articles and videos about the game."
+facts:
+  title: "Quick facts"
+  items:
+    - label: "Game"
+      value: "PicoOrb: Boss Duel Arcade"
+    - label: "Genre"
+      value: "Reflex arcade for mobile"
+    - label: "Platforms"
+      value: "iPhone, iPad and Android"
+    - label: "Price"
+      value: "Free, with ads; no real-money purchases"
+    - label: "Launch"
+      value: "{launch}"
+    - label: "Languages"
+      value: "Portuguese, English and Spanish"
+    - label: "Studio"
+      value: "Marcic Games, a studio of Marcic Tech"
+short:
+  title: "Short description"
+  text: "Tap the orbs and defeat 7 bosses! Fast reflex arcade duels, free, for iPhone and Android."
+long:
+  title: "Long description"
+  paragraphs:
+    - "PicoOrb is a reflex arcade game: you and Pico face 7 bosses in quick duels, one tap at a time."
+    - "Bosses throw orbs in an arc toward Pico. Tap the orbs in mid-air to send the attack back, survive the 3 acts of the battle, and defeat the boss before Pico's hearts run out. The faster your reflexes, the more damage you deal."
+    - "Each boss, from Orrix to Golden Dragon, has their own rhythm, orbs and arena. There is a season leaderboard, daily missions, a daily wheel and the PicoPass with 30 reward levels. No sign-up: open and play."
+assets:
+  title: "Files to download"
+  lead: "Click a file to download it. The screenshots are in English, the language of this page."
+  emblemTitle: "Emblem and studio symbol"
+  emblem: "PicoOrb emblem"
+  symbol: "Marcic Games symbol"
+  charactersTitle: "Characters"
+  screenshotsTitle: "Screenshots"
+  download: "Download"
+  fileInfo: "{type}, {size}"
+contact:
+  title: "Press contact"
+  text: "Interviews, early-access keys and materials in other formats: write to"

@@ -1,0 +1,43 @@
+---
+// Página "Baixar" (FR-093): os botões das lojas, o QR para quem está no computador e o passo a passo.
+// O script só destaca a loja do aparelho; não redireciona (ADR-0013).
+import { getEntry } from "astro:content";
+import Base from "@marcic/ui/layouts/Base.astro";
+import Hero from "@marcic/ui/components/Hero.astro";
+import Section from "@marcic/ui/components/Section.astro";
+import Button from "@marcic/ui/components/Button.astro";
+import StoreButtons from "@marcic/ui/components/StoreButtons.astro";
+import QrBlock from "@marcic/ui/components/QrBlock.astro";
+import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
+import { parseGameData } from "@marcic/ui/lib/stores.ts";
+import { localizedPath, type Lang } from "@marcic/ui/i18n/lang.ts";
+import "../styles/theme.css";
+import { site } from "../site.ts";
+import gameData from "../data/picoorb.json";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const id = contentId(lang, "download");
+const page = requireEntry(await getEntry("download", id), id).data;
+const gameId = contentId(lang, "picoorb");
+const game = requireEntry(await getEntry("picoorb", gameId), gameId).data;
+const store = parseGameData(gameData);
+---
+<Base site={site} lang={lang} title={page.title} description={page.description} path="/picoorb/baixar/">
+  <div class="container">
+    <Hero variant="plain" title={page.hero.title} lead={page.hero.lead} />
+  </div>
+  <Section id="lojas" title={game.install.sectionTitle}>
+    <StoreButtons lang={lang} data={store} labels={{ ...game.install, yours: page.yours }} placement="download" withYours />
+  </Section>
+  <Section id="como" title={page.stepsTitle} tone="sunken">
+    <ol class="steps">
+      {page.steps.map((step) => (<li>{step}</li>))}
+    </ol>
+    <QrBlock src="/img/qr/pagina.svg" alt={page.qr.alt} title={page.qr.title} hint={page.qr.hint} />
+    <p><Button href={localizedPath(lang, "/picoorb/")} variant="secondary">{page.back}</Button></p>
+  </Section>
+</Base>
+<script>
+  import "@marcic/ui/scripts/store-highlight.js";
+</script>

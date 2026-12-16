@@ -1,0 +1,37 @@
+---
+// Botões das lojas (FR-092). Antes do lançamento mostra texto ("Em breve" e a data), nunca um botão que não leva a nada.
+import { formatLaunchDate, storeLinks, type GameData } from "../lib/stores.ts";
+import type { Lang } from "../i18n/lang.ts";
+
+interface Props {
+  lang: Lang;
+  data: GameData;
+  labels: { soon: string; launchPrefix: string; ios: string; android: string; yours?: string };
+  /** Onde o bloco está, para a medição (`data-track-placement`). */
+  placement: string;
+  /** Marca "Seu aparelho" (página Baixar). */
+  withYours?: boolean;
+}
+const { lang, data, labels, placement, withYours = false } = Astro.props;
+const links = storeLinks(data);
+const launch = formatLaunchDate(data.launchDate, lang);
+---
+{data.state === "available" ? (
+  <ul class="store-buttons">
+    {links.map((l) => (
+      <li>
+        <a class="store-btn" href={l.href} data-store={l.id} data-track="store_click" data-track-store={l.id} data-track-placement={placement} rel="noopener">
+          <span class="store-btn__name">{labels[l.id]}</span>
+          {withYours && labels.yours && <span class="store-btn__yours" data-yours-label hidden>{labels.yours}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <div class="store-soon">
+    <p class="store-soon__main"><span class="pill">{labels.soon}</span> <span>{labels.launchPrefix} <time datetime={data.launchDate}>{launch}</time></span></p>
+    <ul class="store-soon__list">
+      {links.map((l) => (<li data-store={l.id}>{labels[l.id]}{withYours && labels.yours && <span class="store-btn__yours" data-yours-label hidden> · {labels.yours}</span>}</li>))}
+    </ul>
+  </div>
+)}

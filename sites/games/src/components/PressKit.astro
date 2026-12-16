@@ -1,0 +1,82 @@
+---
+// Kit de imprensa do PicoOrb (FR-095): fatos, descrições e arquivos para baixar. Os arquivos são gerados por
+// tools/media/press.mjs e descritos em public/press/picoorb/manifest.json (tamanhos reais, nunca digitados à mão).
+import { getEntry } from "astro:content";
+import Base from "@marcic/ui/layouts/Base.astro";
+import Hero from "@marcic/ui/components/Hero.astro";
+import Section from "@marcic/ui/components/Section.astro";
+import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
+import { formatLaunchDate, parseGameData } from "@marcic/ui/lib/stores.ts";
+import type { Lang } from "@marcic/ui/i18n/lang.ts";
+import "../styles/theme.css";
+import { site } from "../site.ts";
+import gameData from "../data/picoorb.json";
+import kit from "../../public/press/picoorb/manifest.json";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const id = contentId(lang, "press");
+const page = requireEntry(await getEntry("press", id), id).data;
+const gameId = contentId(lang, "picoorb");
+const game = requireEntry(await getEntry("picoorb", gameId), gameId).data;
+const launch = formatLaunchDate(parseGameData(gameData).launchDate, lang);
+const code = lang === "pt-BR" ? "pt" : lang;
+const base = "/press/picoorb/";
+const size = (bytes: number) => (bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`);
+const info = (f: { type: string; bytes: number }) => page.assets.fileInfo.replace("{type}", f.type).replace("{size}", size(f.bytes));
+const scenes = ["01_duelo", "02_chefes", "03_dourada", "04_slowmo", "05_vitoria", "06_arenas"];
+const shots = scenes.map((scene, i) => {
+  const file = kit.files.find((f) => f.kind === "screenshot" && f.scene === scene && f.lang === lang);
+  if (!file) throw new Error(`Falta a captura ${scene} em ${lang} no kit de imprensa.`);
+  return { file, thumb: `/img/picoorb/${scene}_${code}_360.webp`, alt: game.gallery.alts[i] ?? "" };
+});
+const characters = kit.files.filter((f) => f.kind === "character");
+const emblem = kit.files.find((f) => f.kind === "emblem");
+const symbol = kit.files.find((f) => f.kind === "symbol");
+if (!emblem || !symbol) throw new Error("Faltam o emblema e o símbolo no kit de imprensa.");
+const mail = `mailto:${site.email}`;
+---
+<Base site={site} lang={lang} title={page.title} description={page.description} path="/picoorb/imprensa/">
+  <div class="container">
+    <Hero variant="plain" title={page.hero.title} lead={page.hero.lead} />
+  </div>
+  <Section id="fatos" title={page.facts.title} tone="sunken">
+    <dl class="facts">
+      {page.facts.items.map((f) => (<div><dt>{f.label}</dt><dd>{f.value.replace("{launch}", launch)}</dd></div>))}
+    </dl>
+  </Section>
+  <Section id="descricao" title={page.short.title}>
+    <div class="prose"><p>{page.short.text}</p></div>
+    <h3>{page.long.title}</h3>
+    <div class="prose">{page.long.paragraphs.map((p) => (<p>{p}</p>))}</div>
+  </Section>
+  <Section id="arquivos" title={page.assets.title} tone="sunken">
+    <p>{page.assets.lead}</p>
+    <h3>{page.assets.emblemTitle}</h3>
+    <ul class="downloads">
+      <li><a class="text-link" href={`${base}${emblem.file}`} download data-track="press_kit_download" data-track-file={emblem.file}>{page.assets.download}: {page.assets.emblem} ({info(emblem)})</a></li>
+      <li><a class="text-link" href={`${base}${symbol.file}`} download data-track="press_kit_download" data-track-file={symbol.file}>{page.assets.download}: {page.assets.symbol} ({info(symbol)})</a></li>
+    </ul>
+    <h3>{page.assets.charactersTitle}</h3>
+    <ul class="downloads downloads--grid">
+      {characters.map((c) => (
+        <li>
+          <img src={`/img/characters/${c.id}-256.webp`} alt="" width="96" height="96" loading="lazy" decoding="async" />
+          <a class="text-link" href={`${base}${c.file}`} download data-track="press_kit_download" data-track-file={c.file}>{page.assets.download}: {c.name} ({info(c)})</a>
+        </li>
+      ))}
+    </ul>
+    <h3>{page.assets.screenshotsTitle}</h3>
+    <ul class="downloads downloads--shots">
+      {shots.map((s) => (
+        <li>
+          <img src={s.thumb} alt={s.alt} width="120" height="260" loading="lazy" decoding="async" />
+          <a class="text-link" href={`${base}${s.file.file}`} download data-track="press_kit_download" data-track-file={s.file.file}>{page.assets.download} ({info(s.file)})</a>
+        </li>
+      ))}
+    </ul>
+  </Section>
+  <Section id="contato" title={page.contact.title}>
+    <p>{page.contact.text} <a class="text-link" href={mail}>{site.email}</a>.</p>
+  </Section>
+</Base>

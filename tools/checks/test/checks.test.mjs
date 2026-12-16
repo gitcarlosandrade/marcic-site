@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { checkContent, unexplainedTerms } from "../src/checks/content.mjs";
 import { auditPage, checkDist } from "../src/checks/dist.mjs";
 import { auditExperience, cssBlocks, firstLoadBytes, jsGzipBytes, motionCssProblems, serviceWordProblems, checkExperience } from "../src/checks/experience.mjs";
-import { checkHeroBudget, checkImageBudget, readHeroManifest } from "../src/checks/assets.mjs";
+import { checkHeroBudget, checkImageBudget, checkPressBudget, checkVideoBudget, imagesIn, readHeroManifest } from "../src/checks/assets.mjs";
 import { checkAppAds, checkGamesPublishFiles, checkLegalLock, checkRetiredRoutes, sha256 } from "../src/checks/files.mjs";
 
 const tmp = () => mkdtempSync(join(tmpdir(), "marcic-checks-"));
@@ -285,4 +285,32 @@ test("serviços: até 60 palavras passam; 61 falha", () => {
   const svc = (n) => ({ services: { items: [{ name: "S", problem: "a ".repeat(n - 1).trim(), when: "b" }] } });
   assert.deepEqual(serviceWordProblems({ "pt-BR": { "home.yaml": svc(60) } }), []);
   assert.match(serviceWordProblems({ en: { "home.yaml": svc(61) } }).join(), /en\/home.yaml: serviço "S" com 61 palavras/);
+});
+
+test("kit de imprensa: orçamento próprio, fora do teto das imagens da página (ADR-0013)", () => {
+  assert.equal(checkPressBudget("x", []).status, "ok");
+  assert.equal(checkPressBudget("x", [{ path: "press/a.png", bytes: 600 * 1024 }]).status, "ok");
+  assert.equal(checkPressBudget("x", [{ path: "press/a.png", bytes: 701 * 1024 }]).status, "fail");
+  const many = Array.from({ length: 16 }, (_, i) => ({ path: `press/${i}.png`, bytes: 690 * 1024 }));
+  assert.equal(checkPressBudget("x", many).status, "fail");
+});
+
+test("os arquivos do kit de imprensa não entram na conta das imagens da página", async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const dir = mkdtempSync(join(tmpdir(), "img-"));
+  mkdirSync(join(dir, "press", "picoorb"), { recursive: true });
+  writeFileSync(join(dir, "press", "picoorb", "a.png"), "x");
+  writeFileSync(join(dir, "b.png"), "x");
+  assert.deepEqual(imagesIn(dir).map((e) => e.path), ["b.png"]);
+});
+
+test("vídeos: ≤ 6 MB cada e ≤ 15 MB no total (ADR-0013, AC-081)", () => {
+  assert.equal(checkVideoBudget("x", []).status, "ok");
+  assert.equal(checkVideoBudget("x", [{ path: "video/a.mp4", bytes: 5 * 1048576 }]).status, "ok");
+  assert.equal(checkVideoBudget("x", [{ path: "video/a.mp4", bytes: 7 * 1048576 }]).status, "fail");
+  const three = ["a", "b", "c"].map((n) => ({ path: `video/${n}.mp4`, bytes: 4.9 * 1048576 }));
+  assert.equal(checkVideoBudget("x", three).status, "ok");
+  assert.equal(checkVideoBudget("x", [...three, { path: "video/d.mp4", bytes: 4.9 * 1048576 }]).status, "fail");
 });

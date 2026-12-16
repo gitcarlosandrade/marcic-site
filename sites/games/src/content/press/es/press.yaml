@@ -1,0 +1,45 @@
+status: "draft"
+title: "Kit de prensa de PicoOrb — Marcic Games"
+description: "Textos, datos, logotipo, arte de los personajes y capturas de pantalla de PicoOrb para prensa y creadores de contenido."
+hero:
+  title: "Kit de prensa de PicoOrb"
+  lead: "Todo lo que necesitas para hablar de PicoOrb: textos, datos, arte y capturas de pantalla, de uso libre en notas y videos sobre el juego."
+facts:
+  title: "Datos rápidos"
+  items:
+    - label: "Juego"
+      value: "PicoOrb: Duelo de Jefes"
+    - label: "Género"
+      value: "Arcade de reflejos para celular"
+    - label: "Plataformas"
+      value: "iPhone, iPad y Android"
+    - label: "Precio"
+      value: "Gratuito, con anuncios; sin compras con dinero real"
+    - label: "Lanzamiento"
+      value: "{launch}"
+    - label: "Idiomas"
+      value: "Portugués, inglés y español"
+    - label: "Estudio"
+      value: "Marcic Games, un estudio de Marcic Tech"
+short:
+  title: "Descripción corta"
+  text: "¡Toca los orbes y derrota a 7 jefes! Duelos arcade de reflejos rápidos, gratuitos, para iPhone y Android."
+long:
+  title: "Descripción larga"
+  paragraphs:
+    - "PicoOrb es un juego arcade de reflejos: tú y Pico enfrentan a 7 jefes en duelos rápidos, un toque a la vez."
+    - "Los jefes lanzan orbes en arco hacia Pico. Toca los orbes en el aire para devolver el ataque, sobrevive a los 3 actos de la batalla y derrota al jefe antes de que se acaben los corazones de Pico. Cuanto más rápidos tus reflejos, mayor el daño."
+    - "Cada jefe, de Orrix a Golden Dragon, tiene su propio ritmo, orbes y arena. Hay ranking de la temporada, misiones diarias, ruleta diaria y el PicoPass con 30 niveles de recompensas. Sin registro: abre y juega."
+assets:
+  title: "Archivos para descargar"
+  lead: "Haz clic en un archivo para descargarlo. Las capturas están en español, el idioma de esta página."
+  emblemTitle: "Emblema y símbolo del estudio"
+  emblem: "Emblema de PicoOrb"
+  symbol: "Símbolo de Marcic Games"
+  charactersTitle: "Personajes"
+  screenshotsTitle: "Capturas de pantalla"
+  download: "Descargar"
+  fileInfo: "{type}, {size}"
+contact:
+  title: "Contacto de prensa"
+  text: "Entrevistas, claves de acceso anticipado y materiales en otros formatos: escribe a"

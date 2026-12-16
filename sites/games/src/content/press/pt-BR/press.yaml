@@ -1,0 +1,45 @@
+status: "draft"
+title: "Kit de imprensa do PicoOrb — Marcic Games"
+description: "Textos, fatos, logotipo, arte dos personagens e capturas de tela do PicoOrb para imprensa e criadores de conteúdo."
+hero:
+  title: "Kit de imprensa do PicoOrb"
+  lead: "Tudo o que você precisa para falar do PicoOrb: textos, fatos, arte e capturas de tela, livres para uso em matérias e vídeos sobre o jogo."
+facts:
+  title: "Fatos rápidos"
+  items:
+    - label: "Jogo"
+      value: "PicoOrb: Duelo de Chefes"
+    - label: "Gênero"
+      value: "Arcade de reflexo para celular"
+    - label: "Plataformas"
+      value: "iPhone, iPad e Android"
+    - label: "Preço"
+      value: "Gratuito, com anúncios; sem compras com dinheiro real"
+    - label: "Lançamento"
+      value: "{launch}"
+    - label: "Idiomas"
+      value: "Português, inglês e espanhol"
+    - label: "Estúdio"
+      value: "Marcic Games, um estúdio da Marcic Tech"
+short:
+  title: "Descrição curta"
+  text: "Toque nos orbes e derrote 7 chefes! Duelos arcade de reflexo rápido, gratuitos, para iPhone e Android."
+long:
+  title: "Descrição longa"
+  paragraphs:
+    - "PicoOrb é um jogo arcade de reflexo: você e o Pico encaram 7 chefes em duelos rápidos, um toque de cada vez."
+    - "Os chefes lançam orbes em arco na direção do Pico. Toque nos orbes no ar para devolver o ataque, sobreviva aos 3 atos da batalha e derrote o chefe antes que os corações do Pico acabem. Quanto mais rápido o seu reflexo, maior o dano."
+    - "Cada chefe, de Orrix a Golden Dragon, tem ritmo, orbes e arena próprios. Há ranking da temporada, missões diárias, roleta diária e o PicoPass com 30 níveis de recompensas. Sem cadastro: abra e jogue."
+assets:
+  title: "Arquivos para baixar"
+  lead: "Clique em um arquivo para baixar. As capturas estão em português, a língua desta página."
+  emblemTitle: "Emblema e símbolo do estúdio"
+  emblem: "Emblema do PicoOrb"
+  symbol: "Símbolo da Marcic Games"
+  charactersTitle: "Personagens"
+  screenshotsTitle: "Capturas de tela"
+  download: "Baixar"
+  fileInfo: "{type}, {size}"
+contact:
+  title: "Contato de imprensa"
+  text: "Entrevistas, chaves de acesso antecipado e materiais em outros formatos: escreva para"

@@ -5,10 +5,15 @@ import Base from "@marcic/ui/layouts/Base.astro";
 import Hero from "@marcic/ui/components/Hero.astro";
 import Section from "@marcic/ui/components/Section.astro";
 import Button from "@marcic/ui/components/Button.astro";
+import StoreButtons from "@marcic/ui/components/StoreButtons.astro";
+import FaqList from "@marcic/ui/components/FaqList.astro";
+import VideoPlayer from "@marcic/ui/components/VideoPlayer.astro";
 import OrbDuel from "@marcic/ui/components/OrbDuel.astro";
 import BossLine from "@marcic/ui/components/BossLine.astro";
 import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
-import type { Lang } from "@marcic/ui/i18n/lang.ts";
+import { parseGameData } from "@marcic/ui/lib/stores.ts";
+import { localizedPath, type Lang } from "@marcic/ui/i18n/lang.ts";
+import gameData from "../data/picoorb.json";
 import "../styles/theme.css";
 import { site } from "../site.ts";
 import { bosses, character } from "../lib/characters.ts";
@@ -17,6 +22,8 @@ interface Props { lang: Lang; slug: string; path: string; shots: string[] }
 const { lang, slug, path, shots } = Astro.props;
 const id = contentId(lang, slug);
 const game = requireEntry(await getEntry("picoorb", id), id).data;
+const store = parseGameData(gameData);
+const downloadPath = localizedPath(lang, "/picoorb/baixar/");
 const fileLang = lang === "pt-BR" ? "pt" : lang;
 if (game.gallery.alts.length !== shots.length) {
   throw new Error(`A galeria tem ${shots.length} imagens e ${game.gallery.alts.length} textos alternativos em ${lang}.`);
@@ -25,7 +32,10 @@ if (game.gallery.alts.length !== shots.length) {
 <Base site={site} lang={lang} title={game.title} description={game.description} path={path}>
   <div class="stage">
     <div class="container">
-      <Hero variant="stage" split kicker={game.state.label} title={game.hero.title} lead={game.hero.lead} />
+      <Hero variant="stage" split kicker={game.state.label} title={game.hero.title} lead={game.hero.lead}>
+        <StoreButtons lang={lang} data={store} labels={game.install} placement="hero" />
+        <Button href={downloadPath} variant="secondary">{game.install.downloadLink}</Button>
+      </Hero>
     </div>
     <OrbDuel lang={lang} pico={character("pico", lang)} boss={character("golden-dragon", lang)} />
   </div>
@@ -61,7 +71,18 @@ if (game.gallery.alts.length !== shots.length) {
       ))}
     </ul>
   </Section>
-  <Section id="ajuda" title={game.links.title} tone="sunken">
+  {store.video && game.video && (
+    <Section id="video" title={game.video.title} tone="sunken">
+      <VideoPlayer video={store.video} posterAlt={game.video.posterAlt} transcript={game.video.transcript} title={game.video.title} />
+    </Section>
+  )}
+  <Section id="perguntas" title={game.faq.title}>
+    <FaqList items={game.faq.items} />
+  </Section>
+  <Section id="instalar" title={game.install.sectionTitle} tone="sunken">
+    <StoreButtons lang={lang} data={store} labels={game.install} placement="footer" />
+  </Section>
+  <Section id="ajuda" title={game.links.title}>
     <div class="link-row">
       <Button href="/picoorb/privacy/" variant="secondary">{game.links.privacy}</Button>
       <Button href="/picoorb/support/" variant="secondary">{game.links.support}</Button>

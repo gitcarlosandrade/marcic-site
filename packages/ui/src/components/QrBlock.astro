@@ -1,0 +1,10 @@
+---
+// QR code para abrir a página de download no celular. Só em telas largas; os botões das lojas continuam sendo o caminho principal.
+interface Props { src: string; alt: string; title: string; hint: string; size?: number }
+const { src, alt, title, hint, size = 176 } = Astro.props;
+---
+<aside class="qr" aria-label={title}>
+  <img src={src} alt={alt} width={size} height={size} loading="lazy" decoding="async" />
+  <p class="qr__title">{title}</p>
+  <p class="qr__hint">{hint}</p>
+</aside>
