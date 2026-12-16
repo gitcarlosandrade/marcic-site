@@ -96,9 +96,9 @@ Tamanhos: S ≤ 2 h, M ≤ meio dia, L ≈ 1 dia. Todas terminam com os comandos
 ### A5 · Planos (documentos)
 | ID | Tarefa | Depende de | ACs | Testes | Validação | Tam. | Risco | Status |
 |---|---|---|---|---|---|---|---|---|
-| A-50 | `docs/marketing/lancamento-picoorb.md`: calendário de 3 semanas antes a 4 depois de 2027-01-08; **pré-registro (Google Play) e pré-venda (App Store)** como alavancas (ação sua nas lojas); canais orgânicos (loja, comunidades, vídeo curto, imprensa de nicho, criadores pequenos sem pagamento), conteúdos prontos com UTM e QR, metas de instalação propostas | A-13, A-16 | AC-082 | revisão sua | leitura | M | "Agressivo" sem verba: limite de alcance explícito | ☐ |
-| A-51 | `docs/marketing/captacao-tech.md`: público, mensagem, palavras-chave em pt-BR, canais sem verba (busca, LinkedIn, indicações e parcerias, diretórios, o PicoOrb como prova), cadência em 1 a 2 h por semana, metas de 90 dias, ritual mensal | A-40 | AC-082 | revisão sua | leitura | M | Depende das respostas sobre o cliente-alvo e as redes (discovery §9) | ☐ |
-| A-52 | Finalizar `docs/marketing/medicao.md`: convenção de **UTM**, o que cada painel mostra (GA4, Search Console, App Store Connect, Play Console), os 6 números do relatório mensal | A-2A | AC-082, AC-069 | revisão sua | leitura | S | Baixo | ☐ |
+| A-50 | `docs/marketing/lancamento-picoorb.md`: calendário de 3 semanas antes a 4 depois de 2027-01-08; **pré-registro (Google Play) e pré-venda (App Store)** como alavancas (ação sua nas lojas); canais orgânicos (loja, comunidades, vídeo curto, imprensa de nicho, criadores pequenos sem pagamento), conteúdos prontos com UTM e QR, metas de instalação propostas | A-13, A-16 | AC-082 | revisão sua | leitura | M | "Agressivo" sem verba: limite de alcance explícito | ☑ |
+| A-51 | `docs/marketing/captacao-tech.md`: público, mensagem, palavras-chave em pt-BR, canais sem verba (busca, LinkedIn, indicações e parcerias, diretórios, o PicoOrb como prova), cadência em 1 a 2 h por semana, metas de 90 dias, ritual mensal | A-40 | AC-082 | revisão sua | leitura | M | Depende das respostas sobre o cliente-alvo e as redes (discovery §9) | ☑ |
+| A-52 | Finalizar `docs/marketing/medicao.md`: convenção de **UTM**, o que cada painel mostra (GA4, Search Console, App Store Connect, Play Console), os 6 números do relatório mensal | A-2A | AC-082, AC-069 | revisão sua | leitura | S | Baixo | ☑ |
 
 ### A6 · Endurecimento e documentação
 | ID | Tarefa | Depende de | ACs | Testes | Validação | Tam. | Risco | Status |
