@@ -16,3 +16,5 @@
 | 10 | Aprovação do proprietário e o "go" | ☐ | Sua |
 
 Para liberar: (1) aprovar textos → trocar `status` para `approved`; (2) passar os tokens e IDs; (3) responder "go" para A-65; (4) uma única mudança em `shared/release-mode.json` (`mode: "production"`); (5) enviar os sitemaps.
+
+> **Atualização 2026-12-17:** o proprietário deu o "go" e o modo foi trocado para `production` (A-65). Itens 1, 2, 7, 8 e 10 cumpridos (sem rascunhos; `noindex` removido; `robots.txt` com `Sitemap`). Seguem pendentes os itens 3 (teste de cartões), 4 (validadores externos) e 5 (Search Console: tokens e envio dos sitemaps).
