@@ -18,8 +18,8 @@ sections:
   - id: "measured"
     title: "What we measure and why"
     body:
-      - "We measure which pages are visited, where the visit comes from, and when someone clicks the contact email, a store button or the language switch. This helps us understand what is useful to visitors and improve the site."
-      - "We do not measure what you type or your email address. This site has no forms and no sign-up."
+      - "We measure which pages are visited, where the visit comes from, and when someone clicks the WhatsApp contact, a store button or the language switch. This helps us understand what is useful to visitors and improve the site."
+      - "We do not measure what you type or your phone number. This site has no forms and no sign-up."
   - id: "recipients"
     title: "Who receives the data"
     body:

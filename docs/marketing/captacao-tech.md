@@ -57,7 +57,7 @@ Metas de **90 dias** (hipóteses, sem histórico; revisar no 1º mês):
 
 | Indicador | Meta de 90 dias | Onde ler |
 |---|---|---|
-| Conversas iniciadas por e-mail | 5 | Sua caixa de entrada + `contact_email_click` no GA4 |
+| Conversas iniciadas por e-mail | 5 | Sua caixa de entrada + `contact_click` no GA4 |
 | Conversas que viraram proposta | 2 | Sua planilha de contatos |
 | Páginas de serviço indexadas e com impressões | as 5 | Search Console |
 | Parcerias ativas | 2 | Sua planilha |

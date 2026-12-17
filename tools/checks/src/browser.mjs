@@ -185,13 +185,13 @@ async function scenarios(browser, sites) {
       const switchLink = await p.page.$("[data-track='language_switch']");
       check(tag("eventos: o seletor de idioma está instrumentado"), Boolean(switchLink));
       if (switchLink) { await p.page.evaluate(() => document.addEventListener("click", (e) => { if (e.target.closest("a")) e.preventDefault(); }, true)); await switchLink.click(); }
-      const emailLink = await p.page.$("a[data-track='contact_email_click']");
+      const emailLink = await p.page.$("a[data-track='contact_click']");
       check(tag("eventos: o e-mail de contato está instrumentado"), Boolean(emailLink));
       if (emailLink) await emailLink.evaluate((e) => e.click());
       await sleep(300);
       const events = (await layer(p.page)).filter((a) => a[0] === "event");
       const names = events.map((e) => e[1]);
-      check(tag("eventos: cada ação emite exatamente 1 evento da lista, com parâmetros da lista"), names.filter((n) => n === "language_switch").length === (switchLink ? 1 : 0) && names.filter((n) => n === "contact_email_click").length === (emailLink ? 1 : 0) && names.every((n) => Object.keys(EVENTS).includes(n)), JSON.stringify(events));
+      check(tag("eventos: cada ação emite exatamente 1 evento da lista, com parâmetros da lista"), names.filter((n) => n === "language_switch").length === (switchLink ? 1 : 0) && names.filter((n) => n === "contact_click").length === (emailLink ? 1 : 0) && names.every((n) => Object.keys(EVENTS).includes(n)), JSON.stringify(events));
       check(tag("eventos: nenhum dado pessoal (nem e-mail) nos parâmetros"), !/@|marcic\.tech/.test(JSON.stringify(events)), JSON.stringify(events));
       const keys = await storageKeys(p.page);
       check(tag("aceitar: a medição não cria outra chave além de marcic-consent (ADR-0009, decisão 7)"), keys.local.join() === "marcic-consent" && keys.session.length === 0 && keys.idb.length === 0, JSON.stringify(keys));

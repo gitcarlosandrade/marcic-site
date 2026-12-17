@@ -7,6 +7,7 @@ import Section from "@marcic/ui/components/Section.astro";
 import Button from "@marcic/ui/components/Button.astro";
 import Breadcrumbs from "@marcic/ui/components/Breadcrumbs.astro";
 import { trackAttrs } from "@marcic/ui/lib/track-attrs.ts";
+import { whatsappLink } from "@marcic/ui/lib/whatsapp.ts";
 import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
 import { localizedPath, type Lang } from "@marcic/ui/i18n/lang.ts";
 import { breadcrumbs } from "@marcic/ui/seo/jsonld.ts";
@@ -22,7 +23,7 @@ const url = (p: string) => new URL(localizedPath(lang, p), site.origin).href;
 const fileLang = lang === "pt-BR" ? "pt" : lang;
 const gameUrl = new URL(localizedPath(lang, "/picoorb/"), "https://games.marcic.tech").href;
 const pressUrl = new URL(localizedPath(lang, "/picoorb/imprensa/"), "https://games.marcic.tech").href;
-const mail = `mailto:${site.email}?subject=${encodeURIComponent(page.links.contactSubject)}`;
+const mail = whatsappLink(site, lang, page.links.contactSubject);
 const shots = ["01_duelo", "02_chefes", "05_vitoria"].map((scene, i) => ({
   src: `/img/picoorb/${scene}_${fileLang}_360.webp`,
   srcset: `/img/picoorb/${scene}_${fileLang}_360.webp 360w, /img/picoorb/${scene}_${fileLang}_720.webp 720w`,
@@ -52,7 +53,7 @@ const jsonLd = [breadcrumbs([{ name: site.name, url: url("/") }, { name: page.br
     <p class="hero__actions">
       <Button href={gameUrl} variant="primary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.links.game}</Button>
       <Button href={pressUrl} variant="secondary" track={trackAttrs("brand_link_click", { target: "picoorb_press" })}>{page.links.press}</Button>
-      <Button href={mail} variant="secondary" track={trackAttrs("contact_email_click", { service: "case" })}>{page.links.contact}</Button>
+      <Button href={mail} variant="secondary" track={trackAttrs("contact_click", { service: "case", channel: "whatsapp" })}>{page.links.contact}</Button>
     </p>
   </Section>
 </Base>

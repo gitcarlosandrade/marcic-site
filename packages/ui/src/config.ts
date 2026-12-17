@@ -13,7 +13,10 @@ export interface SiteConfig {
   name: string;
   /** Origem pública do site, sem barra final (ex.: "https://marcic.tech"). */
   origin: string;
+  /** E-mail só para avisos legais, privacidade e suporte; o contato comercial é por WhatsApp. */
   email: string;
+  /** WhatsApp em dígitos com DDI e DDD (ex.: "5511974344993"). */
+  whatsapp: string;
   nav: NavItem[];
   /** URLs (já com hash, vindas de `?url`) das fontes usadas acima da dobra, pré-carregadas para evitar salto de layout. */
   preloadFonts: string[];

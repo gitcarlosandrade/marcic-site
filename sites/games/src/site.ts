@@ -10,6 +10,7 @@ export const site: SiteConfig = {
   name: "Marcic Games",
   origin: "https://games.marcic.tech",
   email: "carlos@marcic.tech",
+  whatsapp: "5511974344993",
   nav: [
     { path: "/picoorb/", label: { "pt-BR": "PicoOrb", en: "PicoOrb", es: "PicoOrb" } },
     { path: "/#contato", label: { "pt-BR": "Contato", en: "Contact", es: "Contacto" } },

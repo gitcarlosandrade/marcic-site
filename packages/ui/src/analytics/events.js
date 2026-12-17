@@ -3,7 +3,7 @@
 // letras, números, ponto, hífen e sublinhado, até 40 caracteres. Assim nem um e-mail (tem "@") nem um texto
 // digitado (tem espaço) conseguem passar como parâmetro.
 export const EVENTS = Object.freeze({
-  contact_email_click: ["service"],
+  contact_click: ["service", "channel"],
   brand_link_click: ["target"],
   store_click: ["store", "placement"],
   download_page_view: [],

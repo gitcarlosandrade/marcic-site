@@ -18,8 +18,8 @@ sections:
   - id: "measured"
     title: "Qué medimos y para qué"
     body:
-      - "Medimos qué páginas se visitan, de dónde viene la visita y cuándo alguien hace clic en el correo de contacto, en un botón de tienda o en el cambio de idioma. Sirve para entender qué ayuda a quienes nos visitan y mejorar el sitio."
-      - "No medimos lo que escribes ni tu correo. Este sitio no tiene formularios ni registro."
+      - "Medimos qué páginas se visitan, de dónde viene la visita y cuándo alguien hace clic en el contacto por WhatsApp, en un botón de tienda o en el cambio de idioma. Sirve para entender qué ayuda a quienes nos visitan y mejorar el sitio."
+      - "No medimos lo que escribes ni tu número. Este sitio no tiene formularios ni registro."
   - id: "recipients"
     title: "Quién recibe los datos"
     body:

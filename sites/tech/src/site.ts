@@ -11,6 +11,7 @@ export const site: SiteConfig = {
   name: "Marcic Tech",
   origin: "https://marcic.tech",
   email: "carlos@marcic.tech",
+  whatsapp: "5511974344993",
   nav: [
     { path: "/#servicos", label: { "pt-BR": "Serviços", en: "Services", es: "Servicios" } },
     { path: "/#produtos", label: { "pt-BR": "Produtos", en: "Products", es: "Productos" } },

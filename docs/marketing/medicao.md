@@ -36,7 +36,7 @@ Lista fechada (FR-078, [`events.js`](../../packages/ui/src/analytics/events.js))
 | Evento | Quando | Parâmetros |
 |---|---|---|
 | `page_view` (automático) | Toda página (inclusive os sinais sem cookie) | `site` (`tech`/`games`), `language` |
-| `contact_email_click` | Clique em e-mail de contato | `service` (`apps`, `sites`, `platforms`, `migration`; vazio fora dos serviços). **Nunca o endereço** |
+| `contact_click` | Clique em e-mail de contato | `service` (`apps`, `sites`, `platforms`, `migration`; vazio fora dos serviços). **Nunca o endereço** |
 | `brand_link_click` | Clique em "Conhecer o PicoOrb" | `target` |
 | `store_click` | Clique nos botões da App Store e do Google Play (só depois do lançamento) | `store` (`ios`/`android`), `placement` (`hero`, `download`, `footer`) |
 | `download_page_view` | Abriu `/picoorb/baixar/` | — |
@@ -47,7 +47,7 @@ Lista fechada (FR-078, [`events.js`](../../packages/ui/src/analytics/events.js))
 Eventos automáticos da base do GA4 que continuam existindo: `session_start`, `first_visit`, `user_engagement`.
 
 1. **Admin → Definições personalizadas → Criar dimensão personalizada** (escopo **Evento**), uma para cada parâmetro: `site`, `language`, `service`, `target`, `store`, `placement`, `file`, `to`, `video`. Sem isso o parâmetro existe, mas não aparece nos relatórios.
-2. **Admin → Eventos**: marque como **evento-chave** `store_click` (conversão principal do PicoOrb), `contact_email_click` (conversão principal da Tech) e `press_kit_download`.
+2. **Admin → Eventos**: marque como **evento-chave** `store_click` (conversão principal do PicoOrb), `contact_click` (conversão principal da Tech) e `press_kit_download`.
 
 ## 5. Convenção de UTM (obrigatória em todo link que você publicar)
 Formato: `?utm_source=<onde>&utm_medium=<tipo>&utm_campaign=<nome>`; tudo **minúsculo, sem acento, sem espaço** (hífen ou sublinhado).
@@ -73,7 +73,7 @@ Um relatório por semana, 10 minutos. Os seis números que decidem o que fazer:
 | 1 | Visitas por origem (`utm_source`) ao `/picoorb/` e `/picoorb/baixar/` | GA4 → Aquisição → Aquisição de tráfego | Qual divulgação traz gente |
 | 2 | Cliques em loja (`store_click`) por `placement` | GA4 → Eventos | A chamada para instalar funciona? |
 | 3 | Instalações e páginas vistas na loja, por canal | App Store Connect (Análises → Fontes) e Play Console (Aquisição) | O número que importa de verdade; não depende de consentimento |
-| 4 | Cliques de e-mail por serviço (`contact_email_click`) | GA4 → Eventos | Interesse da Tech por serviço |
+| 4 | Cliques de e-mail por serviço (`contact_click`) | GA4 → Eventos | Interesse da Tech por serviço |
 | 5 | Impressões, cliques e posição no Google | Search Console (§ SEO) | A busca encontra a página? |
 | 6 | Taxa de aceitar a medição | Aceites ÷ visitas (compare `gcs=G101` com o total no DebugView, ou usuários com e sem cookie) | Se muita gente recusa, o GA4 subestima; confie mais nas lojas |
 

@@ -7,8 +7,10 @@ export interface UiDict {
   languageNavLabel: string;
   mainNavLabel: string;
   contactTitle: string;
-  contactEmailLabel: string;
+  contactWhatsappLabel: string;
   contactWriteUs: string;
+  whatsappGreeting: string;
+  whatsappDefault: string;
   footerStudioOf: string;
   footerRegistry: string;
   footerSocial: string;
@@ -27,8 +29,10 @@ export const ui: Record<Lang, UiDict> = {
     languageNavLabel: "Idioma",
     mainNavLabel: "Principal",
     contactTitle: "Contato",
-    contactEmailLabel: "E-mail",
-    contactWriteUs: "Escrever para nós",
+    contactWhatsappLabel: "WhatsApp",
+    contactWriteUs: "Chamar no WhatsApp",
+    whatsappGreeting: "Olá, {site}!",
+    whatsappDefault: "Olá, {site}! Vim pelo site e quero conversar.",
     footerStudioOf: "um estúdio da",
     footerRegistry: "Dados da empresa",
     footerSocial: "Redes sociais",
@@ -45,8 +49,10 @@ export const ui: Record<Lang, UiDict> = {
     languageNavLabel: "Language",
     mainNavLabel: "Main",
     contactTitle: "Contact",
-    contactEmailLabel: "Email",
-    contactWriteUs: "Write to us",
+    contactWhatsappLabel: "WhatsApp",
+    contactWriteUs: "Chat on WhatsApp",
+    whatsappGreeting: "Hello, {site}!",
+    whatsappDefault: "Hello, {site}! I found you through the website and would like to talk.",
     footerStudioOf: "a studio of",
     footerRegistry: "Company details",
     footerSocial: "Social media",
@@ -63,8 +69,10 @@ export const ui: Record<Lang, UiDict> = {
     languageNavLabel: "Idioma",
     mainNavLabel: "Principal",
     contactTitle: "Contacto",
-    contactEmailLabel: "Correo electrónico",
-    contactWriteUs: "Escríbenos",
+    contactWhatsappLabel: "WhatsApp",
+    contactWriteUs: "Escríbenos por WhatsApp",
+    whatsappGreeting: "¡Hola, {site}!",
+    whatsappDefault: "¡Hola, {site}! Llegué por el sitio y quiero conversar.",
     footerStudioOf: "un estudio de",
     footerRegistry: "Datos de la empresa",
     footerSocial: "Redes sociales",

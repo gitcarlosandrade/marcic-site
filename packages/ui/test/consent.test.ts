@@ -85,11 +85,11 @@ test("só os eventos da lista passam, com os parâmetros da lista (AC-067, AC-09
 });
 
 test("nenhum dado pessoal vira parâmetro: e-mail, espaço e texto longo são descartados (FR-078)", () => {
-  const e = sanitizeEvent("contact_email_click", { service: "carlos@marcic.tech" });
-  assert.deepEqual(e, { name: "contact_email_click", params: {} });
-  assert.deepEqual(sanitizeEvent("contact_email_click", { service: "site e app" })?.params, {});
-  assert.deepEqual(sanitizeEvent("contact_email_click", { service: "x".repeat(41) })?.params, {});
-  assert.deepEqual(sanitizeEvent("contact_email_click", { service: "sites-e-apps" })?.params, { service: "sites-e-apps" });
+  const e = sanitizeEvent("contact_click", { service: "carlos@marcic.tech" });
+  assert.deepEqual(e, { name: "contact_click", params: {} });
+  assert.deepEqual(sanitizeEvent("contact_click", { service: "site e app" })?.params, {});
+  assert.deepEqual(sanitizeEvent("contact_click", { service: "x".repeat(41) })?.params, {});
+  assert.deepEqual(sanitizeEvent("contact_click", { service: "sites-e-apps" })?.params, { service: "sites-e-apps" });
 });
 
 test("sendEvent usa o gtag só para eventos válidos", () => {

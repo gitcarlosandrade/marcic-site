@@ -93,7 +93,7 @@ Continua não havendo banco de dados do site. O que nasce é **estado no navegad
 | Verificação do Search Console | Arquivo `google<token>.html` ou `<meta name="google-site-verification">` | Token não é segredo; conferido pela verificação do `dist` | Git |
 | Dados de uso no Google | Propriedade GA4 (fora do nosso controle) | Retenção de eventos de 2 meses (proposta), sinais desativados | Política do Google e da propriedade |
 
-Eventos medidos (lista fechada, FR-078; parâmetros sem dado pessoal): `page_view` (idioma, site), `contact_email_click` (`service`), `brand_link_click` (`destination`: `games` ou `tech`), `store_click` (`store`, `placement`), `download_page_view`, `press_kit_download` (`asset`), `language_switch` (`to`), `video_start`, `qr_visit` (derivado da UTM), `faq_expand` (opcional). A lista e os parâmetros permitidos vivem em `events.js`.
+Eventos medidos (lista fechada, FR-078; parâmetros sem dado pessoal): `page_view` (idioma, site), `contact_click` (`service`), `brand_link_click` (`destination`: `games` ou `tech`), `store_click` (`store`, `placement`), `download_page_view`, `press_kit_download` (`asset`), `language_switch` (`to`), `video_start`, `qr_visit` (derivado da UTM), `faq_expand` (opcional). A lista e os parâmetros permitidos vivem em `events.js`.
 
 ## 5. Modelo de segurança
 - **AuthN/AuthZ:** continuam não existindo contas no site. O controle é **quem escreve no repositório** e **quem acessa as propriedades do Google** (GA4 e Search Console), com verificação em duas etapas. Nenhum segredo novo: os identificadores `G-…` e o token do Search Console são públicos por natureza.

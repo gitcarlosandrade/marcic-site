@@ -5,6 +5,7 @@ import Hero from "@marcic/ui/components/Hero.astro";
 import Section from "@marcic/ui/components/Section.astro";
 import Button from "@marcic/ui/components/Button.astro";
 import { trackAttrs } from "@marcic/ui/lib/track-attrs.ts";
+import { whatsappLink } from "@marcic/ui/lib/whatsapp.ts";
 import ServiceItem from "@marcic/ui/components/ServiceItem.astro";
 import CaseBand from "@marcic/ui/components/CaseBand.astro";
 import PhoneFan from "@marcic/ui/components/PhoneFan.astro";
@@ -18,7 +19,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const id = contentId(lang, "home");
 const page = requireEntry(await getEntry("home", id), id).data;
-const mail = () => `mailto:${site.email}`;
+const mail = () => whatsappLink(site, lang);
 // A linha de cada serviço leva à página dele: o nome do arquivo de conteúdo (igual nos três idiomas) é o endereço.
 const serviceSlug = new Map((await getCollection("services")).filter((e) => e.id.startsWith(`${lang.toLowerCase()}/`)).map((e) => [e.data.id, e.id.split("/")[1]]));
 const servicePath = (serviceId: string) => {
@@ -49,7 +50,7 @@ const shots = ["01_duelo", "02_chefes", "05_vitoria"].map((scene, i) => ({
 <Base site={site} lang={lang} title={page.title} description={page.description} path="/">
   <div class="container">
     <Hero split kicker={page.hero.kicker} title={page.hero.title} lead={page.hero.lead}>
-      <Button href={mail()} variant="primary" track={trackAttrs("contact_email_click")}>{page.hero.cta}</Button>
+      <Button href={mail()} variant="primary" track={trackAttrs("contact_click", { channel: "whatsapp" })}>{page.hero.cta}</Button>
     </Hero>
   </div>
   <Section id="servicos" title={page.services.title} split>
