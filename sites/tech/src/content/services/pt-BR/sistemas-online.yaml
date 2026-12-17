@@ -35,12 +35,12 @@ faq:
     - q: "Dá para aproveitar as planilhas que já temos?"
       a: "Em geral, sim: ajudamos a levar para o sistema os dados que já existem."
     - q: "Quanto custa e quanto tempo leva?"
-      a: "Depende do que o sistema precisa fazer. Depois de uma conversa por e-mail, enviamos uma estimativa por escrito."
+      a: "Depende do que o sistema precisa fazer. Depois de uma conversa pelo WhatsApp, enviamos uma estimativa por escrito."
     - q: "E se a empresa crescer ou mudar o jeito de trabalhar?"
       a: "O sistema pode receber novas funções. Combinamos como fazer isso para que você não fique parado."
 contact:
   title: "Vamos conversar"
-  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos por e-mail, sem compromisso."
+  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos pelo WhatsApp, sem compromisso."
   subject: "Quero conversar sobre um sistema online"
 breadcrumbs:
   label: "Trilha de navegação"

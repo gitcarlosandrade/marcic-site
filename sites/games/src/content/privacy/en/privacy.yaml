@@ -4,7 +4,7 @@ description: "What Marcic Games measures on this site, who receives the data, fo
 hero:
   title: "Privacy and measurement"
   lead: "In plain language: what this site measures, who receives it, for how long, and how you choose."
-summary: "This site measures visits with Google Analytics. If you accept, it stores cookies; if you refuse, it does not, but Google still receives access signals without cookies. We use your email only to reply to the message you send. The hosting records accesses, such as the visitor's network address, for security and operation."
+summary: "This site measures visits with Google Analytics. If you accept, it stores cookies; if you refuse, it does not, but Google still receives access signals without cookies. We use your WhatsApp number or email only to reply to your message. The hosting records accesses, such as the visitor's network address, for security and operation."
 summaryLink: "Read the privacy notice"
 version: 1
 updated: "2026-12-16"
@@ -53,9 +53,9 @@ sections:
       - "Use “Privacy preferences” in the footer of any page. If you refuse after having accepted, this site's measurement cookies are deleted and the choice applies to all its pages."
       - "The choice is separate on each site: answering on games.marcic.tech does not carry over to the other one."
   - id: "email-hosting"
-    title: "Email and access logs"
+    title: "Contact and access logs"
     body:
-      - "We use your email only to reply to the message you send."
+      - "We use your WhatsApp number (or your email, if you write that way) only to reply to your message. The conversation takes place on WhatsApp, which has its own terms and privacy policy."
       - "The site's hosting (GitHub Pages) records accesses, such as the visitor's network address, for security and operation."
   - id: "children"
     title: "Children and teenagers"

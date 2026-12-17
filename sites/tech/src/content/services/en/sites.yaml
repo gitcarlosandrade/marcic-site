@@ -37,10 +37,10 @@ faq:
     - q: "Can I update the website myself later?"
       a: "We agree on that at the start: either we teach you to update it, or we handle the changes for you."
     - q: "How much does it cost and how long does it take?"
-      a: "It depends on the size of the website. After a conversation by email, we send a written estimate."
+      a: "It depends on the size of the website. After a conversation on WhatsApp, we send a written estimate."
 contact:
   title: "Let's talk"
-  text: "Tell us in a few words what you need. We read every message and answer by email, no strings attached."
+  text: "Tell us in a few words what you need. We read every message and answer on WhatsApp, no strings attached."
   subject: "I would like to talk about a website"
 breadcrumbs:
   label: "Breadcrumb"

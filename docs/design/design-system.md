@@ -137,7 +137,7 @@ Só o que o escopo exige (sem formulários: não há campos de entrada). Localiz
 | `StoreBadge` | disponível (link), em breve (texto) | padrão, hover, foco; "em breve" sem hover | "Em breve" é texto estático com data; nunca botão desativado |
 | `ScreenshotGallery` | — | imagem: carregando (espaço reservado), falha (texto alternativo) | Grade 2/3/4 colunas, sem carrossel; `alt` por idioma; `width`/`height` declarados |
 | `LegalDocument` | — | âncora ativa (`:target`) | Três `section` com `lang`; `scroll-margin-top` por causa do seletor fixo |
-| `ContactBlock` | — | e-mail: padrão, hover, foco | Endereço visível como texto e como `mailto:`; sem formulário |
+| `ContactBlock` | — | WhatsApp: padrão, hover, foco | Número visível como texto e como link `wa.me` com mensagem inicial; sem formulário |
 | `Notice` | info, erro | — | Usado na 404 e nos avisos; `role="status"` quando dinâmico |
 | `Footer` | Tech, Games | links: padrão, hover, foco | Linha legal; CNPJ e redes só se configurados |
 | `Seo` (cabeça) | — | — | `lang`, título, descrição, `canonical`, `hreflang`, Open Graph |
@@ -145,7 +145,7 @@ Só o que o escopo exige (sem formulários: não há campos de entrada). Localiz
 ## 8. Padrões de interação
 - **Feedback:** hover e foco mudam cor/sublinhado; pressionado muda posição (Games) ou cor (Tech). Nada depende só de hover.
 - **Links externos** (lojas, `games.marcic.tech`): texto diz para onde vai; mesma aba; `rel="noopener"`.
-- **E-mail:** `mailto:` com o endereço escrito ao lado.
+- **Contato:** link `wa.me` com o número escrito ao lado (e-mail só nas páginas legais e de suporte).
 - **Avisos:** texto curto e um caminho de volta; sem toasts nem diálogos neste escopo (se surgirem, exigem foco preso, Esc e retorno do foco).
 - **Estados de dados:** não há carregamento de dados; os estados relevantes (sem JS, idioma sem tradução, imagem falhou) estão na matriz da [especificação de UX](ux-specification.md).
 

@@ -35,12 +35,12 @@ faq:
     - q: "Preciso saber de tecnologia para contratar?"
       a: "Não. Explicamos cada decisão em linguagem simples e só pedimos o que você já sabe: como o seu negócio funciona."
     - q: "Quanto custa e quanto tempo leva?"
-      a: "Depende do que o aplicativo precisa fazer. Depois de uma conversa por e-mail, enviamos uma estimativa por escrito."
+      a: "Depende do que o aplicativo precisa fazer. Depois de uma conversa pelo WhatsApp, enviamos uma estimativa por escrito."
     - q: "E se eu precisar mudar algo depois de publicado?"
       a: "Dá para ajustar e publicar novas versões. Combinamos o acompanhamento depois do lançamento junto com o projeto."
 contact:
   title: "Vamos conversar"
-  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos por e-mail, sem compromisso."
+  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos pelo WhatsApp, sem compromisso."
   subject: "Quero conversar sobre um aplicativo"
 breadcrumbs:
   label: "Trilha de navegação"

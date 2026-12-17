@@ -37,10 +37,10 @@ faq:
     - q: "Consigo atualizar o site sozinho depois?"
       a: "Combinamos isso no começo: ou ensinamos você a atualizar, ou cuidamos das mudanças por você."
     - q: "Quanto custa e quanto tempo leva?"
-      a: "Depende do tamanho do site. Depois de uma conversa por e-mail, enviamos uma estimativa por escrito."
+      a: "Depende do tamanho do site. Depois de uma conversa pelo WhatsApp, enviamos uma estimativa por escrito."
 contact:
   title: "Vamos conversar"
-  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos por e-mail, sem compromisso."
+  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos pelo WhatsApp, sem compromisso."
   subject: "Quero conversar sobre um site"
 breadcrumbs:
   label: "Trilha de navegação"

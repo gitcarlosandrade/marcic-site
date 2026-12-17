@@ -84,8 +84,8 @@ async function openPage(browser, ctx, label) {
     window.__cls = 0;
     document.addEventListener("securitypolicyviolation", (e) => window.__csp.push(`${e.violatedDirective} ${e.blockedURI}`));
     try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch {}
-    // Impede que o clique em mailto: abra um programa de e-mail durante o teste.
-    document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href^='mailto:']"); if (a) e.preventDefault(); });
+    // Impede que o clique em mailto: ou wa.me abra outro programa ou saia da página durante o teste.
+    document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href^='mailto:'], a[href^='https://wa.me/']"); if (a) e.preventDefault(); });
   });
   if (!REAL) {
     await page.setRequestInterception(true);
@@ -186,7 +186,7 @@ async function scenarios(browser, sites) {
       check(tag("eventos: o seletor de idioma está instrumentado"), Boolean(switchLink));
       if (switchLink) { await p.page.evaluate(() => document.addEventListener("click", (e) => { if (e.target.closest("a")) e.preventDefault(); }, true)); await switchLink.click(); }
       const emailLink = await p.page.$("a[data-track='contact_click']");
-      check(tag("eventos: o e-mail de contato está instrumentado"), Boolean(emailLink));
+      check(tag("eventos: o contato por WhatsApp está instrumentado"), Boolean(emailLink));
       if (emailLink) await emailLink.evaluate((e) => e.click());
       await sleep(300);
       const events = (await layer(p.page)).filter((a) => a[0] === "event");

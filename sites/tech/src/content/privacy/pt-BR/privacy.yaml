@@ -4,7 +4,7 @@ description: "O que a Marcic Tech mede neste site, quem recebe os dados, por qua
 hero:
   title: "Privacidade e medição"
   lead: "Em linguagem simples: o que este site mede, quem recebe, por quanto tempo e como você escolhe."
-summary: "Este site mede as visitas com o Google Analytics. Se você aceitar, ele grava cookies; se recusar, não grava, mas o Google ainda recebe sinais de acesso sem cookie. Usamos o seu e-mail apenas para responder à mensagem que você enviar. A hospedagem registra os acessos, como o endereço de rede de quem visita, por segurança e funcionamento."
+summary: "Este site mede as visitas com o Google Analytics. Se você aceitar, ele grava cookies; se recusar, não grava, mas o Google ainda recebe sinais de acesso sem cookie. Usamos o seu número de WhatsApp ou e-mail apenas para responder à sua mensagem. A hospedagem registra os acessos, como o endereço de rede de quem visita, por segurança e funcionamento."
 summaryLink: "Ler a nota de privacidade"
 version: 1
 updated: "2026-12-16"
@@ -53,7 +53,7 @@ sections:
       - "Use “Preferências de privacidade”, no rodapé de qualquer página. Ao recusar depois de ter aceitado, os cookies de medição deste site são apagados e a escolha passa a valer em todas as páginas dele."
       - "A escolha é separada em cada site: responder em marcic.tech não vale no outro."
   - id: "email-hosting"
-    title: "E-mail e registro de acessos"
+    title: "Contato e registro de acessos"
     body:
-      - "Usamos o seu e-mail apenas para responder à mensagem que você enviar."
+      - "Usamos o seu número de WhatsApp (ou o seu e-mail, se você escrever por lá) apenas para responder à sua mensagem. A conversa acontece no WhatsApp, que tem termos e política de privacidade próprios."
       - "A hospedagem do site (GitHub Pages) registra os acessos, como o endereço de rede de quem visita, por segurança e funcionamento."

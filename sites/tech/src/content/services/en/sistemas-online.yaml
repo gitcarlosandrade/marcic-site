@@ -35,12 +35,12 @@ faq:
     - q: "Can we reuse the spreadsheets we already have?"
       a: "Usually yes: we help move the existing data into the system."
     - q: "How much does it cost and how long does it take?"
-      a: "It depends on what the system must do. After a conversation by email, we send a written estimate."
+      a: "It depends on what the system must do. After a conversation on WhatsApp, we send a written estimate."
     - q: "What if the company grows or changes how it works?"
       a: "The system can receive new features. We agree on how to do that so you are never stuck."
 contact:
   title: "Let's talk"
-  text: "Tell us in a few words what you need. We read every message and answer by email, no strings attached."
+  text: "Tell us in a few words what you need. We read every message and answer on WhatsApp, no strings attached."
   subject: "I would like to talk about an online system"
 breadcrumbs:
   label: "Breadcrumb"

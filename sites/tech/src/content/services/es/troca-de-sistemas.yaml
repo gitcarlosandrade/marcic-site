@@ -37,10 +37,10 @@ faq:
     - q: "¿El equipo tendrá que aprender todo de nuevo?"
       a: "Procuramos conservar lo que ya funciona bien y explicamos lo que cambia, para que la adaptación sea tranquila."
     - q: "¿Cuánto cuesta y cuánto tarda?"
-      a: "Depende del tamaño del sistema actual. Después de una conversación por correo, enviamos una estimación por escrito."
+      a: "Depende del tamaño del sistema actual. Después de una conversación por WhatsApp, enviamos una estimación por escrito."
 contact:
   title: "Conversemos"
-  text: "Cuéntanos en pocas palabras lo que necesitas. Leemos y respondemos por correo, sin compromiso."
+  text: "Cuéntanos en pocas palabras lo que necesitas. Leemos y respondemos por WhatsApp, sin compromiso."
   subject: "Quiero hablar sobre cambiar un sistema antiguo"
 breadcrumbs:
   label: "Ruta de navegación"

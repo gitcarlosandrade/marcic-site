@@ -35,12 +35,12 @@ faq:
     - q: "Do I need to know about technology to hire you?"
       a: "No. We explain every decision in plain language and only ask for what you already know: how your business works."
     - q: "How much does it cost and how long does it take?"
-      a: "It depends on what the app must do. After a conversation by email, we send a written estimate."
+      a: "It depends on what the app must do. After a conversation on WhatsApp, we send a written estimate."
     - q: "What if I need to change something after it is published?"
       a: "We can adjust it and publish new versions. We agree on follow-up after launch as part of the project."
 contact:
   title: "Let's talk"
-  text: "Tell us in a few words what you need. We read every message and answer by email, no strings attached."
+  text: "Tell us in a few words what you need. We read every message and answer on WhatsApp, no strings attached."
   subject: "I would like to talk about an app"
 breadcrumbs:
   label: "Breadcrumb"

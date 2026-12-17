@@ -4,7 +4,7 @@ description: "Qué mide Marcic Games en este sitio, quién recibe los datos, por
 hero:
   title: "Privacidad y medición"
   lead: "En lenguaje simple: qué mide este sitio, quién lo recibe, por cuánto tiempo y cómo eliges."
-summary: "Este sitio mide las visitas con Google Analytics. Si aceptas, guarda cookies; si rechazas, no las guarda, pero Google sigue recibiendo señales de acceso sin cookies. Usamos tu correo solo para responder al mensaje que envíes. El alojamiento registra los accesos, como la dirección de red de quien visita, por seguridad y funcionamiento."
+summary: "Este sitio mide las visitas con Google Analytics. Si aceptas, guarda cookies; si rechazas, no las guarda, pero Google sigue recibiendo señales de acceso sin cookies. Usamos tu número de WhatsApp o correo solo para responder a tu mensaje. El alojamiento registra los accesos, como la dirección de red de quien visita, por seguridad y funcionamiento."
 summaryLink: "Leer la nota de privacidad"
 version: 1
 updated: "2026-12-16"
@@ -53,9 +53,9 @@ sections:
       - "Usa “Preferencias de privacidad”, en el pie de cualquier página. Si rechazas después de haber aceptado, se borran las cookies de medición de este sitio y la elección vale para todas sus páginas."
       - "La elección es independiente en cada sitio: responder en games.marcic.tech no vale en el otro."
   - id: "email-hosting"
-    title: "Correo y registro de accesos"
+    title: "Contacto y registro de accesos"
     body:
-      - "Usamos tu correo solo para responder al mensaje que envíes."
+      - "Usamos tu número de WhatsApp (o tu correo, si escribes por ahí) solo para responder a tu mensaje. La conversación ocurre en WhatsApp, que tiene sus propios términos y política de privacidad."
       - "El alojamiento del sitio (GitHub Pages) registra los accesos, como la dirección de red de quien visita, por seguridad y funcionamiento."
   - id: "children"
     title: "Niños y adolescentes"
