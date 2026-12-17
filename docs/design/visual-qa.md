@@ -172,14 +172,14 @@ Cálculo: 0,15·4 + 0,15·4 + 0,10·4,5 + 0,20·4 + 0,10·4 + 0,10·4,5 + 0,10·
 | Foco por teclado na faixa | Tab real e `getComputedStyle` | Anel de 3 px sólido em amarelo da marca com 2 px de distância; `:focus-visible` verdadeiro |
 | Fluxos de consentimento | `browser.mjs` | **85 verificações, 0 falhas** (Google bloqueado) e **107, 0 falhas** (Google real, ID de teste): inicial negado, recusar, aceitar, revogar, escolha vencida e texto novo; 0 violações de CSP; cookies só do próprio endereço; peso do Google **157 KB** (limite 175 KB) |
 | Páginas de serviço e caso a 1280/390 | Captura | Trilha de navegação, título com ênfase, passos numerados, perguntas em `details` nativo; sem estouro horizontal (`scrollWidth − clientWidth = 0` a 390 px); telas do caso em 3 colunas no celular |
-| Lighthouse (mediana de 3, normal e com medição) | `npm run lighthouse` | Desempenho 0,97 a 1,00; acessibilidade 1,00; práticas 1,00; SEO 1,00 em todas as rotas dos dois sites, incluindo `/picoorb/baixar/`, `/picoorb/imprensa/`, `/servicos/aplicativos/`, `/casos/picoorb/` e `/en/servicos/sites/` |
+| Lighthouse (3 execuções por rota; todas as asserções passaram) | `npm run lighthouse` na construção normal; com medição só as páginas iniciais e `/picoorb/` | Desempenho 0,97 a 1,00 (mínimo entre as execuções); acessibilidade 1,00; práticas 1,00; SEO 1,00 em todas as rotas dos dois sites, incluindo `/picoorb/baixar/`, `/picoorb/imprensa/`, `/servicos/aplicativos/`, `/casos/picoorb/` e `/en/servicos/sites/` |
 
 ## Achados
 | # | Gravidade | Rota | Achado | Estado |
 |---|---|---|---|---|
 | Q1 | Menor | todas (com medição) | Em celular a faixa cobre ~42% da tela até a pessoa escolher; é o texto de divulgação do modo avançado, que não pode encurtar sem rever o aprovado | Título reduzido; texto mantido; **decisão sua** se quiser uma versão mais curta |
 | Q2 | Menor | Tech `/en` e `/es` (com medição) | O link "Más información" / "Learn more" para a nota era acusado pelo Lighthouse (texto sem descrição) | Corrigido: "Leer el aviso de privacidad" / "Read the privacy notice" |
-| Q3 | Menor | `/picoorb/baixar/` | Desempenho 0,97 numa das medianas (imagem do QR e botões) | Dentro do orçamento (≥ 0,90); sem ação |
+| Q3 | Menor | `/picoorb/baixar/` | Desempenho 0,97 numa das 3 execuções (imagem do QR e botões) | Dentro do orçamento (≥ 0,90); sem ação |
 
 Nenhum defeito crítico de acessibilidade, funcionalidade ou responsividade aberto.
 
