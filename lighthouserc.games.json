@@ -6,7 +6,9 @@
         "/index.html",
         "/en/index.html",
         "/es/index.html",
-        "/picoorb/index.html"
+        "/picoorb/index.html",
+        "/picoorb/baixar/index.html",
+        "/picoorb/imprensa/index.html"
       ],
       "numberOfRuns": 3,
       "settings": {

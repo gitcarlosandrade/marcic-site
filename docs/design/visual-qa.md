@@ -157,3 +157,52 @@ Cálculo: 0,15·4 + 0,15·4 + 0,10·4,5 + 0,20·4 + 0,10·4 + 0,10·4,5 + 0,10·
 - Qualidade das traduções e dos textos (R-09, aprovação sua).
 - Site publicado; o servidor local não reproduz cabeçalhos do GitHub Pages.
 - Capturas de evidência: [`visual-qa-2026-12-16/`](visual-qa-2026-12-16/) (Tech e Games a 1280, topo da Games, caso da Tech e PicoOrb a 390).
+
+---
+
+# Relatório 2026-12-16 (2): SEO, medição, consentimento, landing do PicoOrb e páginas da Tech (A-60, A-18, A-24)
+
+**Escopo:** rotas novas e alteradas: Games `/picoorb/` (hero com "Em breve", FAQ, QR), `/picoorb/baixar/`, `/picoorb/imprensa/`; Tech `/servicos/<nome>/` (4), `/casos/picoorb/`; a **faixa de consentimento** e o controle de preferências nas duas marcas. Tier 2.
+**Ferramentas:** navegador embutido (capturas e JavaScript na página), Chrome headless dirigido por `tools/checks/src/browser.mjs`, Lighthouse CI (`npm run lighthouse`). Páginas servidas do `dist`; a faixa foi vista em construção com o identificador de teste `G-TEST123456`.
+
+## Evidência desta rodada
+| O que | Como | Resultado |
+|---|---|---|
+| Faixa a 1280 e a 390 px (Games) | Captura e `getBoundingClientRect` | Região nomeada (`role="region"`, título associado); Recusar e Aceitar com **mesmo tamanho e destaque** (botões primários, 46 px de altura); sem deslocar o layout (`browser.mjs`: CLS < 0,001); a 390 px ocupa 42% da altura (357 de 844 px) e tem rolagem própria (`max-height: 70vh`) |
+| Foco por teclado na faixa | Tab real e `getComputedStyle` | Anel de 3 px sólido em amarelo da marca com 2 px de distância; `:focus-visible` verdadeiro |
+| Fluxos de consentimento | `browser.mjs` | **85 verificações, 0 falhas** (Google bloqueado) e **107, 0 falhas** (Google real, ID de teste): inicial negado, recusar, aceitar, revogar, escolha vencida e texto novo; 0 violações de CSP; cookies só do próprio endereço; peso do Google **157 KB** (limite 175 KB) |
+| Páginas de serviço e caso a 1280/390 | Captura | Trilha de navegação, título com ênfase, passos numerados, perguntas em `details` nativo; sem estouro horizontal (`scrollWidth − clientWidth = 0` a 390 px); telas do caso em 3 colunas no celular |
+| Lighthouse (mediana de 3, normal e com medição) | `npm run lighthouse` | Desempenho 0,97 a 1,00; acessibilidade 1,00; práticas 1,00; SEO 1,00 em todas as rotas dos dois sites, incluindo `/picoorb/baixar/`, `/picoorb/imprensa/`, `/servicos/aplicativos/`, `/casos/picoorb/` e `/en/servicos/sites/` |
+
+## Achados
+| # | Gravidade | Rota | Achado | Estado |
+|---|---|---|---|---|
+| Q1 | Menor | todas (com medição) | Em celular a faixa cobre ~42% da tela até a pessoa escolher; é o texto de divulgação do modo avançado, que não pode encurtar sem rever o aprovado | Título reduzido; texto mantido; **decisão sua** se quiser uma versão mais curta |
+| Q2 | Menor | Tech `/en` e `/es` (com medição) | O link "Más información" / "Learn more" para a nota era acusado pelo Lighthouse (texto sem descrição) | Corrigido: "Leer el aviso de privacidad" / "Read the privacy notice" |
+| Q3 | Menor | `/picoorb/baixar/` | Desempenho 0,97 numa das medianas (imagem do QR e botões) | Dentro do orçamento (≥ 0,90); sem ação |
+
+Nenhum defeito crítico de acessibilidade, funcionalidade ou responsividade aberto.
+
+## Notas (parcial)
+| Categoria | Peso | Nota | Justificativa |
+|---|---:|---|---|
+| Identidade visual | 15% | 4 | Páginas novas herdam os temas; cartões 1200×630 por marca coerentes com cada identidade |
+| Layout e composição | 15% | 4 | Ritmo claro; faixa sólida e previsível; a lista de serviços é longa, mas escaneável |
+| Tipografia | 10% | 4,5 | Mesmos pares; sem salto de título depois da animação |
+| UX e usabilidade | 20% | 4 | Chamada para instalar acima da dobra; Recusar tão fácil quanto Aceitar; contato a um clique; a faixa em celular pesa (Q1) |
+| Consistência de componentes | 10% | 4 | Breadcrumbs, FAQ, passos e botões reutilizam tokens existentes |
+| Responsivo | 10% | 4 | 390 e 1280 inspecionados; **360, 768 e 1920 não** nesta rodada |
+| Acessibilidade | 10% | 4 | Lighthouse 100, foco, alvos e região nomeada conferidos; **sem leitor de tela** |
+| Interação e movimento | 5% | 4 | Revelação e transições existentes; sem movimento novo |
+| Desempenho | 5% | 5 | Lighthouse 0,97 a 1,00; CLS 0; Google 157 KB |
+
+**Nota ponderada (parcial): 4,10 / 5,0** (0,15·4 + 0,15·4 + 0,10·4,5 + 0,20·4 + 0,10·4 + 0,10·4 + 0,10·4 + 0,05·4 + 0,05·5 = 0,60+0,60+0,45+0,80+0,40+0,40+0,40+0,20+0,25 = 4,10).
+
+## Veredito
+**Aprovado tecnicamente, com ressalvas** (≥ 4,0, sem defeito crítico). A aprovação final depende da **sua** avaliação no navegador e da aprovação dos textos novos.
+
+## Não verificado
+- Leitor de tela e zoom do sistema; Safari e Firefox; aparelhos reais.
+- 360, 768 e 1920 px nas rotas novas; inglês e espanhol por captura (só automatizados: estouro, console, Lighthouse).
+- A ligação entre domínios (`_gl`) com os **domínios reais**: só dá para ver com `marcic.tech` e `games.marcic.tech` no ar e o DebugView do GA4.
+- Eventos na tela do GA4 (DebugView) e as propriedades reais (dependem do O-1).

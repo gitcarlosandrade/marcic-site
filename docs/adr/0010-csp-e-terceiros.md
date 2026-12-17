@@ -28,3 +28,8 @@ A CSP atual é uma constante em `packages/ui/src/layouts/Base.astro`: tudo `'sel
 - Limites do `<meta>` CSP continuam (sem `frame-ancestors`, sem relatório).
 - Atualizações do Google na lista de origens exigem atualizar esta ADR e o teste; a fumaça semanal detecta a quebra.
 - Rever se: o proprietário trocar de fornecedor de medição; o GitHub Pages passar a permitir cabeçalhos; surgirem violações legítimas novas.
+
+## Adendo (2026-12-16): verificação
+- A CSP de cada página é gerada por `packages/ui/src/lib/csp.ts` e a verificação do `dist` exige **igualdade** com a esperada (com ou sem medição). Qualquer origem a mais ou a menos reprova.
+- Único script em linha aceito: `application/ld+json` (dado, não código). `preconnect` e `dns-prefetch` para o Google são proibidos.
+- Medição é tudo ou nada: o `meta marcic-ga`, a faixa, o controle de preferências, o link da nota de privacidade e o script de medição existem em todas as páginas ou em nenhuma.

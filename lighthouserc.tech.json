@@ -5,7 +5,10 @@
       "url": [
         "/index.html",
         "/en/index.html",
-        "/es/index.html"
+        "/es/index.html",
+        "/servicos/aplicativos/index.html",
+        "/casos/picoorb/index.html",
+        "/en/servicos/sites/index.html"
       ],
       "numberOfRuns": 3,
       "settings": {

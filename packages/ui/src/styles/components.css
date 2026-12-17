@@ -321,7 +321,7 @@
 .consent { position: fixed; inset-inline: 0; bottom: 0; z-index: var(--z-sticky); background: var(--color-surface); color: var(--color-text); border-top: var(--border-width) solid var(--color-border-strong); box-shadow: var(--shadow-raised); max-height: 70vh; overflow-y: auto; }
 .consent[hidden] { display: none; }
 .consent__inner { max-width: var(--container-wide); margin-inline: auto; padding: var(--space-4); display: grid; gap: var(--space-3); }
-.consent__title { margin: 0; font-weight: var(--font-weight-heavy); font-size: var(--font-size-2); }
+.consent__title { margin: 0; font-weight: var(--font-weight-heavy); font-size: var(--font-size-1); }
 .consent__body { margin: 0; max-width: 70ch; font-size: var(--font-size-sm); }
 .consent__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .consent__actions .btn { flex: 1 1 8rem; min-height: var(--target-min); }

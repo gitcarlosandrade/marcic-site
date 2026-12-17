@@ -68,6 +68,15 @@ async function openPage(browser, ctx, label) {
   const requests = [];
   const logs = [];
   page.on("request", (r) => requests.push({ url: r.url(), body: r.postData(), t: Date.now(), type: r.resourceType() }));
+  // Peso transferido dos terceiros (NFR-021: até 175 KB por carregamento), contado na rede.
+  const thirdParty = { bytes: 0 };
+  if (REAL) {
+    const cdp = await page.createCDPSession();
+    await cdp.send("Network.enable");
+    const urls = new Map();
+    cdp.on("Network.requestWillBeSent", (e) => urls.set(e.requestId, e.request.url));
+    cdp.on("Network.loadingFinished", (e) => { if (/google|doubleclick/.test(new URL(urls.get(e.requestId) ?? "http://x/").hostname)) thirdParty.bytes += e.encodedDataLength; });
+  }
   page.on("console", (m) => { if (m.type() === "error") logs.push(m.text()); });
   page.on("pageerror", (e) => logs.push(String(e)));
   await page.evaluateOnNewDocument(() => {
@@ -85,7 +94,7 @@ async function openPage(browser, ctx, label) {
       if (/google|doubleclick/.test(host)) r.abort("blockedbyclient"); else r.continue();
     });
   }
-  return { page, requests, logs, label };
+  return { page, requests, logs, label, thirdParty };
 }
 
 const cookiesOf = async (page) => (await page.createCDPSession().then(async (c) => { const r = await c.send("Network.getAllCookies"); await c.detach(); return r.cookies; }));
@@ -197,6 +206,8 @@ async function scenarios(browser, sites) {
         const en = [...new Set(collect.map((c) => c.en).filter(Boolean))];
         check(tag("aceitar [Google real]: nomes de evento só da lista; nenhum da medição aprimorada (AC-094)"), en.every((n) => LIST.has(n)) && !en.some((n) => /^(scroll|click|file_download|view_search_results|video_|form_)/.test(n)), en.join(", "));
         check(tag("aceitar [Google real]: UTM chega ao Google e nenhum e-mail sai nas requisições (AC-069, AC-067)"), collect.some((c) => (c.dl || "").includes("utm_campaign=teste")) && !p.requests.some((r) => /%40|@/.test(r.url + (r.body ?? "")) && /google/.test(r.url)));
+        check(tag("aceitar [Google real]: terceiros transferem até 175 KB (NFR-021)"), p.thirdParty.bytes > 0 && p.thirdParty.bytes <= 175 * 1024, `${Math.round(p.thirdParty.bytes / 1024)} KB`);
+        console.log(`  peso do Google nesta página: ${Math.round(p.thirdParty.bytes / 1024)} KB`);
         check(tag("aceitar [Google real]: 0 violações de CSP (AC-095)"), (await p.page.evaluate(() => window.__csp)).length === 0, (await p.page.evaluate(() => window.__csp)).join("; "));
       } else {
         // Sem o Google, o teste planta cookies com os nomes do GA4 para provar a limpeza.

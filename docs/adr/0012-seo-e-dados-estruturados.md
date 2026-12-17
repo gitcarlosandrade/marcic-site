@@ -31,3 +31,9 @@ Imagens de compartilhamento (1200×630): **(i)** renderizar offline por script (
 - O cartão exige renderização manual quando a identidade ou o texto mudar (script único, saída commitada).
 - Se o proprietário quiser o resultado enriquecido de aplicativo, depende de avaliações reais nas lojas.
 - Rever se: o SEO em en e es pedir slugs localizados; o Google mudar as regras de `SoftwareApplication`.
+
+## Adendo (2026-12-16): como ficou
+- `packages/ui/src/seo/` (`meta`, `jsonld`, `robots`); `Base.astro` recebe `ogKey` e `jsonLd`; textos alternativos dos cartões em `seo/og-alt.json`.
+- Cartões 1200×630 JPEG (≤ 200 KB, hoje 37 a 78 KB) por marca, idioma e página-chave, gerados por `tools/brand/og.mjs` (puppeteer-core + sharp, agora declarados em `tools/brand/package.json`).
+- Verificações no `dist` (`tools/checks/src/checks/seo.mjs`): título ≤ 60, descrição ≤ 160, únicos, um `<h1>`, cartão existente com o tamanho certo, `og:*` iguais ao título, à descrição e ao canonical, JSON-LD que parseia, **sem nota nem avaliação** e com cada pergunta, resposta e nome presentes no texto da página; `robots.txt` e sitemap por modo.
+- Dois títulos da Tech (pt-BR e es) foram encurtados para caber em 60 caracteres.

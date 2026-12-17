@@ -44,3 +44,10 @@ Fatos conferidos na documentação do Google em 2026-12-16:
 - **Risco regulatório** (LGPD; visitantes da UE em `es` e `en`): aceito pelo proprietário (D-6); revisão jurídica recomendada, não bloqueante.
 - **Sem prova de consentimento** guardada no servidor (escolha só no navegador): lacuna conhecida.
 - Rever se: o Lighthouse não bater a meta; o parecer jurídico exigir mudança; os dados mostrarem que quase todos recusam e a medição não serve; o Google mudar o comportamento do modo avançado.
+
+## Adendo (2026-12-16): fatos verificados na implementação
+- **Verificado com o Google real** (identificador de teste, `npm run verify:browser -- --google=real`): `gcs=G100` com tudo negado e `gcs=G101` depois de Aceitar; cookies `_ga` e `_ga_<ID>` só do próprio endereço, `SameSite=Lax`, `Secure`, ~180 dias; 0 violações de CSP; nenhum e-mail nas requisições.
+- **Eventos personalizados só saem com o consentimento concedido.** Os eventos automáticos da base do GA4 (`page_view`, `session_start`, `first_visit`, `user_engagement`) continuam existindo e são os únicos que o Google aceita sem cookie; a verificação os admite e rejeita qualquer outro fora da lista fechada.
+- **Peso do Google medido:** 157 KB transferidos por carregamento (limite NFR-021: 175 KB). Orçamento da primeira entrega fixado nesse valor.
+- **Não verificável localmente:** a ligação entre domínios (`_gl`) entre `marcic.tech` e `games.marcic.tech`; conferir com o DebugView depois da publicação (medicao.md §7).
+- **Empacotamento:** sem identificador, nenhum arquivo de medição existe no `dist` (poda de scripts órfãos no build e verificação que reprova qualquer `.js` com o endereço do Google).
