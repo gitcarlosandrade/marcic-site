@@ -44,3 +44,17 @@ test("falha de propósito: techSource desconhecido e build ausente são recusado
 });
 import { rmSync } from "node:fs";
 function rmSync2(p) { rmSync(p); }
+
+test("com redirects.json: /picoorb/* viram páginas de compatibilidade sem conteúdo do jogo", () => {
+  const root = fixture("site");
+  put(root, "shared/redirects.json", JSON.stringify([{ from: "/picoorb/", to: "https://games.marcic.tech/picoorb/" }, { from: "/picoorb/privacy/", to: "https://games.marcic.tech/picoorb/privacy/" }]));
+  const out = join(root, "out"); assembleTech(root, out);
+  const page = readFileSync(join(out, "picoorb", "privacy", "index.html"), "utf8");
+  assert.match(page, /rel="canonical" href="https:\/\/games\.marcic\.tech\/picoorb\/privacy\/"/);
+  assert.match(page, /<noscript><meta http-equiv="refresh" content="0;url=https:\/\/games\.marcic\.tech\/picoorb\/privacy\/">/);
+  assert.match(page, /<a href="https:\/\/games\.marcic\.tech\/picoorb\/privacy\/">/);
+  assert.doesNotMatch(page, /ANTIGA/);
+  assert.equal(existsSync(join(out, "picoorb", "support", "index.html")), false);
+  assert.match(readFileSync(join(out, "assets", "compat.js"), "utf8"), /\(pt\|en\|es\)/);
+  assert.equal(readFileSync(join(out, "assets", "site.css"), "utf8"), "css antigo");
+});

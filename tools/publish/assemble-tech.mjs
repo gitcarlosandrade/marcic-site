@@ -3,9 +3,10 @@
 //  - techSource "site":   o novo site da Marcic Tech; as páginas antigas de /picoorb/ continuam sendo servidas
 //                         como estão (de legacy/) até a Marcic Games estar no ar e os redirecionamentos entrarem.
 // Uso: node assemble-tech.mjs <pasta de saída>
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { COMPAT_JS, compatPage } from "./compat.mjs";
 
 /** Páginas e arquivos do site antigo que o novo Tech ainda não substitui (e que apps publicados usam). */
 export const KEEP_FROM_LEGACY = ["picoorb", "assets/site.css"];
@@ -23,12 +24,25 @@ export function assembleTech(root, out) {
   const dist = join(root, "sites", "tech", "dist");
   if (!existsSync(join(dist, "index.html"))) throw new Error("sites/tech/dist não existe: rode o build antes");
   cpSync(dist, out, { recursive: true });
-  for (const rel of KEEP_FROM_LEGACY) {
+  const redirectsFile = join(root, "shared", "redirects.json");
+  const redirects = existsSync(redirectsFile) ? JSON.parse(readFileSync(redirectsFile, "utf8")) : null;
+  // Com redirects.json (T-70) as páginas de /picoorb/* viram páginas de compatibilidade; sem ele, seguem como estavam.
+  for (const rel of redirects ? KEEP_FROM_LEGACY.filter((r) => r !== "picoorb") : KEEP_FROM_LEGACY) {
     const from = join(root, "legacy", rel);
     if (!existsSync(from)) throw new Error(`legacy/${rel} não existe`);
     if (existsSync(join(out, rel))) throw new Error(`conflito: o novo Tech já gera ${rel}`);
     mkdirSync(dirname(join(out, rel)), { recursive: true });
     cpSync(from, join(out, rel), { recursive: true });
+  }
+  if (redirects) {
+    for (const { from, to } of redirects) {
+      const dest = join(out, from, "index.html");
+      if (existsSync(dest)) throw new Error(`conflito: o novo Tech já gera ${from}`);
+      mkdirSync(dirname(dest), { recursive: true });
+      writeFileSync(dest, compatPage(to));
+    }
+    mkdirSync(join(out, "assets"), { recursive: true });
+    writeFileSync(join(out, "assets", "compat.js"), COMPAT_JS);
   }
   return { source };
 }
