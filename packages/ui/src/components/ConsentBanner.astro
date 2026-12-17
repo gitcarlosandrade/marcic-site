@@ -8,7 +8,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = consentTexts[lang];
 ---
-<div class="consent" data-consent-banner role="region" aria-labelledby="consent-title" data-msg-granted={t.savedGranted} data-msg-denied={t.savedDenied} hidden>
+<section class="consent" data-consent-banner aria-labelledby="consent-title" data-msg-granted={t.savedGranted} data-msg-denied={t.savedDenied} hidden>
   <div class="consent__inner">
     <p class="consent__title" id="consent-title">{t.title}</p>
     <p class="consent__body">{t.body} <a href={localizedPath(lang, "/privacidade/")}>{t.more}</a></p>
@@ -17,7 +17,7 @@ const t = consentTexts[lang];
       <button type="button" class="btn btn--primary" data-consent-accept>{t.accept}</button>
     </div>
   </div>
-</div>
+</section>
 <p class="visually-hidden" role="status" data-consent-status></p>
 <script>
   // O arquivo de medição só entra na página (e no `dist`) onde esta faixa é renderizada, isto é, com medição configurada.

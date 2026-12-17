@@ -1,5 +1,5 @@
 {
-  "evaluation": "",
-  "production": "",
+  "evaluation": "G-BRE851FQ59",
+  "production": "G-8GMH2YDTJL",
   "note": "Identificadores das propriedades GA4 (formato G-XXXXXXXXXX). `evaluation` vale enquanto shared/release-mode.json estiver em modo de avaliação; `production` vale depois. Vazio = nenhuma medição, nenhum script do Google e nenhuma faixa de consentimento (FR-100, AC-091). O roteiro de criação das propriedades está em docs/marketing/medicao.md."
 }

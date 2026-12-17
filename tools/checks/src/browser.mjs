@@ -123,7 +123,7 @@ async function scenarios(browser, sites) {
       const dl = await layer(p.page);
       check(tag("inicial: o consentimento padrão é a primeira chamada do gtag e tudo é negado"), JSON.stringify(dl[0]) === JSON.stringify(["consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" }]), JSON.stringify(dl[0]));
       check(tag("inicial: url_passthrough não é usado"), !JSON.stringify(dl).includes("url_passthrough"));
-      check(tag("inicial: a faixa aparece e é uma região nomeada"), !(await bannerHidden(p.page)) && await p.page.evaluate(() => { const b = document.querySelector("[data-consent-banner]"); return b.getAttribute("role") === "region" && Boolean(document.getElementById(b.getAttribute("aria-labelledby"))); }));
+      check(tag("inicial: a faixa aparece e é uma região nomeada"), !(await bannerHidden(p.page)) && await p.page.evaluate(() => { const b = document.querySelector("[data-consent-banner]"); return (b.tagName === "SECTION" || b.getAttribute("role") === "region") && Boolean(document.getElementById(b.getAttribute("aria-labelledby"))); }));
       const cookies = await cookiesOf(p.page);
       check(tag("inicial: 0 cookies (AC-061)"), cookies.length === 0, JSON.stringify(cookies.map((c) => c.name)));
       const keys = await storageKeys(p.page);
