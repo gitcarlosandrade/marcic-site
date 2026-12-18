@@ -159,3 +159,14 @@ if (toggle) toggle.addEventListener("click", () => setPaused(!paused, true));
 reduceQuery.addEventListener("change", applyReduce);
 if (paused) setPaused(true, false);
 applyReduce();
+
+/* ---------- Seletor de idioma discreto: fecha ao clicar fora ou apertar Esc ---------- */
+const langDrops = [...document.querySelectorAll("details.lang-drop")];
+if (langDrops.length) {
+  document.addEventListener("click", (e) => {
+    for (const d of langDrops) if (d.open && !d.contains(e.target)) d.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") for (const d of langDrops) d.open = false;
+  });
+}

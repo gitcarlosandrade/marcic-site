@@ -182,6 +182,8 @@ async function scenarios(browser, sites) {
       await go(p, url(home + utm));
       check(tag("aceitar: depois de recarregar a faixa não volta e o padrão já é concedido, só em analytics"), (await bannerHidden(p.page)) && (await layer(p.page))[0][2].analytics_storage === "granted" && (await layer(p.page))[0][2].ad_storage === "denied");
       // Eventos da lista: troca de idioma e e-mail de contato.
+      const switchSummary = await p.page.$("details.lang-drop > summary");
+      if (switchSummary) await switchSummary.click();
       const switchLink = await p.page.$("[data-track='language_switch']");
       check(tag("eventos: o seletor de idioma está instrumentado"), Boolean(switchLink));
       if (switchLink) { await p.page.evaluate(() => document.addEventListener("click", (e) => { if (e.target.closest("a")) e.preventDefault(); }, true)); await switchLink.click(); }

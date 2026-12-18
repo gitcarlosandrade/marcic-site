@@ -13,19 +13,42 @@ interface Props {
 }
 const { current, alternates, compact = false } = Astro.props;
 ---
-<nav class="lang-switcher" aria-label={ui[current].languageNavLabel}>
-  <ul>
-    {LANGS.map((l) => (
-      <li>
-        <a
-          href={alternates[l]}
-          lang={l}
-          hreflang={l}
-          aria-label={compact ? LANG_LABEL[l] : undefined}
-          aria-current={l === current ? "page" : undefined}
-          {...(l === current ? {} : trackAttrs("language_switch", { to: l.toLowerCase() }))}
-        >{compact ? SHORT_LABEL[l] : LANG_LABEL[l]}</a>
-      </li>
-    ))}
-  </ul>
-</nav>
+{compact ? (
+  <nav class="lang-switcher lang-switcher--drop" aria-label={ui[current].languageNavLabel}>
+    <details class="lang-drop">
+      <summary class="lang-drop__trigger" aria-label={`${ui[current].languageNavLabel}: ${LANG_LABEL[current]}`}>
+        <span>{SHORT_LABEL[current]}</span>
+        <span class="lang-drop__caret" aria-hidden="true">▾</span>
+      </summary>
+      <ul class="lang-drop__menu">
+        {LANGS.map((l) => (
+          <li>
+            <a
+              href={alternates[l]}
+              lang={l}
+              hreflang={l}
+              aria-current={l === current ? "page" : undefined}
+              {...(l === current ? {} : trackAttrs("language_switch", { to: l.toLowerCase() }))}
+            >{LANG_LABEL[l]}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  </nav>
+) : (
+  <nav class="lang-switcher" aria-label={ui[current].languageNavLabel}>
+    <ul>
+      {LANGS.map((l) => (
+        <li>
+          <a
+            href={alternates[l]}
+            lang={l}
+            hreflang={l}
+            aria-current={l === current ? "page" : undefined}
+            {...(l === current ? {} : trackAttrs("language_switch", { to: l.toLowerCase() }))}
+          >{LANG_LABEL[l]}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
