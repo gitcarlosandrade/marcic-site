@@ -151,7 +151,7 @@ export function initLeadFunnel(root = document) {
 
       const svc = selectedLabel("service");
       const stg = selectedLabel("stage");
-      const text = formatSummary({
+      let text = formatSummary({
         serviceLabel: svc.label,
         stageLabel: stg.label,
         name,
@@ -181,7 +181,14 @@ export function initLeadFunnel(root = document) {
               utm: readUtm(),
             }),
           });
-          if (res.ok) sentOnline = true;
+          const payload = await res.json().catch(() => null);
+          if (res.ok && payload && payload.ok) {
+            sentOnline = true;
+            if (typeof payload.protocol === "string" && payload.protocol) {
+              const prefix = lang.startsWith("en") ? "Reference" : "Protocolo";
+              text = `${prefix}: ${payload.protocol}\n${text}`;
+            }
+          }
         } catch {
           sentOnline = false;
         }
