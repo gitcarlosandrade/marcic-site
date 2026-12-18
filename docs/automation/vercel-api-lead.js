@@ -368,6 +368,7 @@ export async function POST(request) {
   const toEmail = process.env.LEAD_TO_EMAIL;
   const fromEmail = process.env.LEAD_FROM_EMAIL;
   const webhookUrl = process.env.CRM_WEBHOOK_URL;
+  const webhookApiKey = process.env.CRM_WEBHOOK_API_KEY || "";
   const waOwnerPhone = normalizePhoneE164(process.env.WHATSAPP_OWNER_PHONE || "", "pt-BR");
   const waOwnerTemplate = process.env.WHATSAPP_OWNER_TEMPLATE_NAME || "";
 
@@ -439,7 +440,10 @@ export async function POST(request) {
       key: "webhook",
       run: fetch(webhookUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(webhookApiKey ? { "x-make-apikey": webhookApiKey } : {}),
+        },
         body: JSON.stringify({
           ...lead,
           receivedAt: createdAt,
