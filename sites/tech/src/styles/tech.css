@@ -709,6 +709,10 @@
   display: grid;
   gap: var(--space-4);
 }
+@media (min-width: 600px) {
+  .diag-fields { grid-template-columns: repeat(2, 1fr); }
+  .diag-field--full { grid-column: 1 / -1; }
+}
 .diag-field {
   display: grid;
   gap: var(--space-1);

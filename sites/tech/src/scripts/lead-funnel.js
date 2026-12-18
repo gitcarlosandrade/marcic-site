@@ -36,7 +36,8 @@ export function initLeadFunnel(root = document) {
   const labelStage = hub.getAttribute("data-label-stage") || "Stage";
   const labelName = hub.getAttribute("data-label-name") || "Name";
   const labelCompany = hub.getAttribute("data-label-company") || "Company";
-  const labelContact = hub.getAttribute("data-label-contact") || "Contact";
+  const labelContact = hub.getAttribute("data-label-contact") || "WhatsApp";
+  const labelEmail = hub.getAttribute("data-label-email") || "Email";
   const labelSummary = hub.getAttribute("data-label-summary") || "Summary";
   const msgSentTitle = hub.getAttribute("data-sent-title") || "";
   const msgSentLead = hub.getAttribute("data-sent-lead") || "";
@@ -71,7 +72,8 @@ export function initLeadFunnel(root = document) {
       `${labelName}: ${data.name}`,
     ];
     if (data.company) lines.push(`${labelCompany}: ${data.company}`);
-    lines.push(`${labelContact}: ${data.contact}`);
+    lines.push(`${labelContact}: ${data.whatsapp}`);
+    if (data.email) lines.push(`${labelEmail}: ${data.email}`);
     lines.push(`${labelSummary}: ${data.summary}`);
     return lines.join("\n");
   }
@@ -121,10 +123,12 @@ export function initLeadFunnel(root = document) {
 
       const name = form.querySelector('input[name="name"]')?.value?.trim() || "";
       const company = form.querySelector('input[name="company"]')?.value?.trim() || "";
-      const contact = form.querySelector('input[name="contact"]')?.value?.trim() || "";
+      const whatsapp = form.querySelector('input[name="whatsapp"]')?.value?.trim() || "";
+      const email = form.querySelector('input[name="email"]')?.value?.trim() || "";
       const summary = form.querySelector('textarea[name="summary"]')?.value?.trim() || "";
+      const whatsappDigits = whatsapp.replace(/\D/g, "");
 
-      if (!name || !contact || !summary) {
+      if (!name || whatsappDigits.length < 10 || !summary) {
         if (errorBox) {
           errorBox.textContent = msgMissing;
           errorBox.hidden = false;
@@ -139,7 +143,8 @@ export function initLeadFunnel(root = document) {
         stageLabel: stg.label,
         name,
         company,
-        contact,
+        whatsapp,
+        email,
         summary,
       });
 
@@ -154,10 +159,14 @@ export function initLeadFunnel(root = document) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               service: svc.value,
+              serviceLabel: svc.label,
               stage: stg.value,
+              stageLabel: stg.label,
               name,
               company,
-              contact,
+              whatsapp,
+              email,
+              contact: whatsapp,
               summary,
               lang,
               page: window.location.pathname,

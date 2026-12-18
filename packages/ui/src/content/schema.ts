@@ -84,6 +84,8 @@ export const techHomeSchema = z.object({
     companyPlaceholder: text,
     contactLabel: text,
     contactPlaceholder: text,
+    emailLabel: text,
+    emailPlaceholder: text,
     summaryLabel: text,
     summaryPlaceholder: text,
     missingError: text,

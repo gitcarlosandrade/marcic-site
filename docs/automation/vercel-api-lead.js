@@ -1,6 +1,6 @@
 // Vercel Function de captação autônoma para marcic.tech (`api/lead.js`).
-// Persistência garantida em Vercel Private Blob (`@vercel/blob`), lead scoring B2B, protocolo MT-XXXXXX
-// e disparo opcional best-effort via Resend (`RESEND_API_KEY`) e Webhook CRM (`CRM_WEBHOOK_URL`).
+// Persistência garantida em Vercel Private Blob (`@vercel/blob`), normalização E.164, lead scoring B2B,
+// protocolo MT-XXXXXX e disparo automático via WhatsApp Cloud API oficial da Meta (plus Resend/Webhook opcionais).
 
 import crypto from "node:crypto";
 import { put } from "@vercel/blob";
@@ -25,6 +25,9 @@ const FREE_EMAIL_DOMAINS = new Set([
 ]);
 
 const HIGH_TICKET_SERVICES = new Set([
+  "apps",
+  "platforms",
+  "migration",
   "troca-de-sistemas",
   "automacao-e-integracoes",
   "aplicativos-e-web",
@@ -65,15 +68,29 @@ function looksLikeEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-function classifyContact(contact) {
-  if (looksLikeEmail(contact)) return "email";
-  const digits = contact.replace(/\D/g, "");
+function normalizePhoneE164(raw, lang = "pt-BR") {
+  let digits = String(raw || "").replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  if (digits.startsWith("0") && (digits.length === 11 || digits.length === 12)) {
+    digits = digits.slice(1);
+  }
+  if ((digits.length === 10 || digits.length === 11) && (lang.startsWith("pt") || !digits.startsWith("55"))) {
+    digits = `55${digits}`;
+  }
+  return /^[1-9]\d{9,14}$/.test(digits) ? digits : "";
+}
+
+function classifyContact({ whatsappE164, email, contact }) {
+  if (whatsappE164) return "phone";
+  if (email || looksLikeEmail(contact)) return "email";
+  const digits = String(contact || "").replace(/\D/g, "");
   if (digits.length >= 8) return "phone";
   return "other";
 }
 
 function isCorporateEmail(email) {
-  const domain = email.split("@")[1]?.toLowerCase() || "";
+  const domain = String(email || "").split("@")[1]?.toLowerCase() || "";
   return Boolean(domain) && !FREE_EMAIL_DOMAINS.has(domain);
 }
 
@@ -94,23 +111,27 @@ function sanitizeUtm(raw) {
   return clean;
 }
 
-function computeScore({ service, stage, company, contact, contactType, summary }) {
+function computeScore({ service, stage, company, email, contact, contactType, summary }) {
   let score = 30;
   if (/operac|running|troca|replace|reemplaz|migra|urgent|now/i.test(stage)) {
     score += 25;
-  } else if (/escopo|definid|scoped|plan|orcam|budget/i.test(stage)) {
+  } else if (/escopo|definid|scoped|plan|orcam|budget|new|improve/i.test(stage)) {
     score += 15;
   } else {
     score += 5;
   }
 
   if (company.length > 0) score += 15;
-  if (contactType === "email" && isCorporateEmail(contact)) score += 15;
+
+  const emailToCheck = email || (looksLikeEmail(contact) ? contact : "");
+  if (emailToCheck && isCorporateEmail(emailToCheck)) score += 15;
 
   if (summary.length >= 80) {
     score += 15;
   } else if (summary.length >= 30) {
     score += 8;
+  } else if (contactType === "phone" && summary.length > 0) {
+    score += 5;
   }
 
   if (HIGH_TICKET_SERVICES.has(service)) score += 5;
@@ -144,16 +165,48 @@ async function sendResendEmail(apiKey, payload) {
   }
 }
 
+async function sendWhatsAppTemplate({ phoneNumberId, accessToken, apiVersion, to, templateName, languageCode, parameters }) {
+  const url = `https://graph.facebook.com/${apiVersion}/${phoneNumberId}/messages`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      messaging_product: "whatsapp",
+      to,
+      type: "template",
+      template: {
+        name: templateName,
+        language: { code: languageCode },
+        components: [
+          {
+            type: "body",
+            parameters: parameters.map((text) => ({ type: "text", text: String(text || "").slice(0, 120) })),
+          },
+        ],
+      },
+    }),
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    throw new Error(`Meta Cloud API HTTP ${res.status}: ${errText.slice(0, 300)}`);
+  }
+  return res.json().catch(() => ({}));
+}
+
 function formatSummaryText(lead) {
   return [
     `Novo diagnóstico recebido via marcic.tech (${lead.protocol})`,
     `Prioridade: ${lead.priority.toUpperCase()} (${lead.score}/100)`,
     "",
-    `Serviço: ${lead.service}`,
-    `Momento: ${lead.stage}`,
+    `Serviço: ${lead.serviceLabel || lead.service}`,
+    `Momento: ${lead.stageLabel || lead.stage}`,
     `Nome: ${lead.name}`,
     ...(lead.company ? [`Empresa: ${lead.company}`] : []),
-    `Contato: ${lead.contact} (${lead.contactType})`,
+    ...(lead.whatsapp ? [`WhatsApp: ${lead.whatsapp} (${lead.whatsappE164 || "formato livre"})`] : []),
+    ...(lead.email ? [`E-mail: ${lead.email}`] : []),
     `Idioma: ${lead.lang}`,
     `Página: ${lead.page}`,
     ...(Object.keys(lead.utm).length > 0 ? [`UTM: ${JSON.stringify(lead.utm)}`] : []),
@@ -169,13 +222,11 @@ function autoReplyText(lead) {
       `Hi ${lead.name},`,
       "",
       `We received your project brief at Marcic Tech (Reference: ${lead.protocol}).`,
-      "We will respond within 1 business day.",
+      "Our engineering team has started reviewing your scenario and will follow up within 1 business day.",
       "",
       "Summary received:",
-      `Service: ${lead.service}`,
+      `Service: ${lead.serviceLabel || lead.service}`,
       lead.summary,
-      "",
-      "If you want to talk today, reply to this email or message us on WhatsApp: +55 11 97434-4993.",
     ].join("\n");
   }
   if (lead.lang.startsWith("es")) {
@@ -183,25 +234,22 @@ function autoReplyText(lead) {
       `Hola, ${lead.name}.`,
       "",
       `Recibimos el resumen de tu proyecto en Marcic Tech (Protocolo: ${lead.protocol}).`,
-      "Responderemos en hasta 1 día hábil.",
+      "Nuestro equipo técnico ya inició el análisis y te responderá en hasta 1 día hábil.",
       "",
       "Resumen enviado:",
-      `Servicio: ${lead.service}`,
+      `Servicio: ${lead.serviceLabel || lead.service}`,
       lead.summary,
-      "",
-      "Si prefieres hablar hoy mismo, responde este correo o escríbenos por WhatsApp: +55 11 97434-4993.",
     ].join("\n");
   }
   return [
     `Olá, ${lead.name}!`,
     "",
-    `Recebemos o resumo do seu projeto na Marcic Tech (Protocolo: ${lead.protocol}) e responderemos em até 1 dia útil.`,
+    `Recebemos o resumo do seu projeto na Marcic Tech (Protocolo: ${lead.protocol}).`,
+    "Nossa equipe técnica já iniciou a análise do seu cenário e retornará em até 1 dia útil.",
     "",
     "Resumo enviado:",
-    `Serviço: ${lead.service}`,
+    `Serviço: ${lead.serviceLabel || lead.service}`,
     lead.summary,
-    "",
-    "Se preferir falar ainda hoje, responda este e-mail ou chame no WhatsApp: +55 11 97434-4993.",
   ].join("\n");
 }
 
@@ -235,10 +283,19 @@ export async function POST(request) {
 
   const name = String(body.name || "").trim().slice(0, 120);
   const company = String(body.company || "").trim().slice(0, 120);
-  const contact = String(body.contact || "").trim().slice(0, 160);
+  const rawContact = String(body.contact || "").trim().slice(0, 160);
+  const rawWhatsapp = String(body.whatsapp || "").trim().slice(0, 40);
+  const rawEmail = String(body.email || "").trim().slice(0, 160);
+
+  const whatsapp = rawWhatsapp || (looksLikeEmail(rawContact) ? "" : rawContact);
+  const email = looksLikeEmail(rawEmail) ? rawEmail : looksLikeEmail(rawContact) ? rawContact : "";
+  const contact = whatsapp || email || rawContact;
+
   const summary = String(body.summary || "").trim().slice(0, 2000);
   const service = String(body.service || "general").trim().slice(0, 60) || "general";
+  const serviceLabel = String(body.serviceLabel || "").trim().slice(0, 120);
   const stage = String(body.stage || "unknown").trim().slice(0, 60) || "unknown";
+  const stageLabel = String(body.stageLabel || "").trim().slice(0, 120);
   const lang = String(body.lang || "pt-BR").trim().slice(0, 10) || "pt-BR";
   const page = String(body.page || "/").trim().slice(0, 200) || "/";
   const utm = sanitizeUtm(body.utm);
@@ -248,10 +305,22 @@ export async function POST(request) {
     return json(400, { ok: false, error: "Missing required fields" }, origin, allowed);
   }
 
-  const contactType = classifyContact(contact);
-  const { score, priority } = computeScore({ service, stage, company, contact, contactType, summary });
+  const whatsappE164 = normalizePhoneE164(whatsapp, lang);
+  const contactType = classifyContact({ whatsappE164, email, contact });
+  const { score, priority } = computeScore({ service, stage, company, email, contact, contactType, summary });
   const protocol = generateProtocol();
   const createdAt = new Date().toISOString();
+
+  const waPhoneId = process.env.WHATSAPP_PHONE_NUMBER_ID || "";
+  const waToken = process.env.WHATSAPP_ACCESS_TOKEN || "";
+  const waApiVersion = process.env.WHATSAPP_API_VERSION || "v22.0";
+  const waTemplateName = process.env.WHATSAPP_TEMPLATE_NAME || "marcic_lead_confirmation";
+  const waTemplateLang = process.env.WHATSAPP_TEMPLATE_LANG || (lang.startsWith("en") ? "en_US" : lang.startsWith("es") ? "es" : "pt_BR");
+  const waConfigured = Boolean(waPhoneId && waToken);
+
+  const delivery = {
+    whatsappLead: !whatsappE164 ? "no_phone" : waConfigured ? "pending" : "not_configured",
+  };
 
   const lead = {
     protocol,
@@ -260,9 +329,14 @@ export async function POST(request) {
     priority,
     score,
     service,
+    ...(serviceLabel ? { serviceLabel } : {}),
     stage,
+    ...(stageLabel ? { stageLabel } : {}),
     name,
     company,
+    whatsapp,
+    whatsappE164,
+    email,
     contact,
     contactType,
     summary,
@@ -270,6 +344,7 @@ export async function POST(request) {
     page,
     utm,
     userAgent,
+    delivery,
   };
 
   const month = createdAt.slice(0, 7);
@@ -287,44 +362,82 @@ export async function POST(request) {
     return json(502, { ok: false, error: "Storage failed" }, origin, allowed);
   }
 
-  const notifications = [];
+  const jobs = [];
   const text = formatSummaryText(lead);
   const resendKey = process.env.RESEND_API_KEY;
   const toEmail = process.env.LEAD_TO_EMAIL;
   const fromEmail = process.env.LEAD_FROM_EMAIL;
   const webhookUrl = process.env.CRM_WEBHOOK_URL;
+  const waOwnerPhone = normalizePhoneE164(process.env.WHATSAPP_OWNER_PHONE || "", "pt-BR");
+  const waOwnerTemplate = process.env.WHATSAPP_OWNER_TEMPLATE_NAME || "";
+
+  if (waConfigured && whatsappE164) {
+    const firstName = name.split(/\s+/)[0] || name;
+    const companyOrFallback = company || (lang.startsWith("en") ? "your team" : lang.startsWith("es") ? "tu empresa" : "sua empresa");
+    const serviceDisplay = serviceLabel || service;
+    jobs.push({
+      key: "whatsappLead",
+      run: sendWhatsAppTemplate({
+        phoneNumberId: waPhoneId,
+        accessToken: waToken,
+        apiVersion: waApiVersion,
+        to: whatsappE164,
+        templateName: waTemplateName,
+        languageCode: waTemplateLang,
+        parameters: [firstName, companyOrFallback, protocol, serviceDisplay],
+      }),
+    });
+  }
+
+  if (waConfigured && waOwnerPhone && waOwnerTemplate) {
+    jobs.push({
+      key: "whatsappOwner",
+      run: sendWhatsAppTemplate({
+        phoneNumberId: waPhoneId,
+        accessToken: waToken,
+        apiVersion: waApiVersion,
+        to: waOwnerPhone,
+        templateName: waOwnerTemplate,
+        languageCode: "pt_BR",
+        parameters: [protocol, priority.toUpperCase(), name, whatsapp || email || contact, serviceLabel || service],
+      }),
+    });
+  }
 
   if (resendKey && toEmail && fromEmail) {
-    notifications.push(
-      sendResendEmail(resendKey, {
+    jobs.push({
+      key: "emailOwner",
+      run: sendResendEmail(resendKey, {
         from: fromEmail,
         to: [toEmail],
-        subject: `[marcic.tech][${priority.toUpperCase()}] ${protocol} — ${service} (${name})`,
+        subject: `[marcic.tech][${priority.toUpperCase()}] ${protocol} — ${serviceLabel || service} (${name})`,
         text,
-        ...(contactType === "email" ? { reply_to: contact } : {}),
+        ...(email ? { reply_to: email } : {}),
       }),
-    );
+    });
 
-    if (contactType === "email") {
+    if (email) {
       const replySubject = lang.startsWith("en")
         ? `Brief received (${protocol}) — Marcic Tech`
         : lang.startsWith("es")
           ? `Resumen recibido (${protocol}) — Marcic Tech`
           : `Recebemos seu diagnóstico (${protocol}) — Marcic Tech`;
-      notifications.push(
-        sendResendEmail(resendKey, {
+      jobs.push({
+        key: "emailLead",
+        run: sendResendEmail(resendKey, {
           from: fromEmail,
-          to: [contact],
+          to: [email],
           subject: replySubject,
           text: autoReplyText(lead),
         }),
-      );
+      });
     }
   }
 
   if (webhookUrl) {
-    notifications.push(
-      fetch(webhookUrl, {
+    jobs.push({
+      key: "webhook",
+      run: fetch(webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -335,18 +448,33 @@ export async function POST(request) {
       }).then((res) => {
         if (!res.ok) throw new Error(`Webhook HTTP ${res.status}`);
       }),
-    );
+    });
   }
 
-  if (notifications.length > 0) {
-    const settled = await Promise.allSettled(notifications);
-    for (const item of settled) {
-      if (item.status === "rejected") {
-        console.error(JSON.stringify({ event: "lead_notify_warn", protocol, message: String(item.reason) }));
+  if (jobs.length > 0) {
+    const settled = await Promise.allSettled(jobs.map((j) => j.run));
+    settled.forEach((item, idx) => {
+      const key = jobs[idx].key;
+      if (item.status === "fulfilled") {
+        delivery[key] = "sent";
+      } else {
+        delivery[key] = `error: ${String(item.reason).slice(0, 120)}`;
+        console.error(JSON.stringify({ event: "lead_notify_warn", key, protocol, message: String(item.reason) }));
       }
+    });
+
+    try {
+      await put(pathname, JSON.stringify({ ...lead, delivery }, null, 2), {
+        access: "private",
+        contentType: "application/json",
+        addRandomSuffix: false,
+        allowOverwrite: true,
+      });
+    } catch (err) {
+      console.error(JSON.stringify({ event: "lead_delivery_update_warn", protocol, message: String(err) }));
     }
   }
 
-  console.log(JSON.stringify({ event: "lead_saved", protocol, priority, score, service, stage, lang }));
-  return json(200, { ok: true, protocol, priority }, origin, allowed);
+  console.log(JSON.stringify({ event: "lead_saved", protocol, priority, score, service, stage, lang, delivery }));
+  return json(200, { ok: true, protocol, priority, whatsappQueued: Boolean(waConfigured && whatsappE164) }, origin, allowed);
 }

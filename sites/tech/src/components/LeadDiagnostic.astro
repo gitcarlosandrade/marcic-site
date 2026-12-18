@@ -22,6 +22,8 @@ export interface DiagnosticContent {
   companyPlaceholder: string;
   contactLabel: string;
   contactPlaceholder: string;
+  emailLabel: string;
+  emailPlaceholder: string;
   summaryLabel: string;
   summaryPlaceholder: string;
   missingError: string;
@@ -62,6 +64,7 @@ const waNum = whatsappDisplay(site.whatsapp);
       data-label-name={content.nameLabel}
       data-label-company={content.companyLabel}
       data-label-contact={content.contactLabel}
+      data-label-email={content.emailLabel}
       data-label-summary={content.summaryLabel}
       data-sent-title={content.sentTitle}
       data-sent-lead={content.sentLead}
@@ -129,10 +132,14 @@ const waNum = whatsappDisplay(site.whatsapp);
                 <input id="diag-company" type="text" name="company" autocomplete="organization" placeholder={content.companyPlaceholder} />
               </div>
               <div class="diag-field">
-                <label for="diag-contact">{content.contactLabel} *</label>
-                <input id="diag-contact" type="text" name="contact" required placeholder={content.contactPlaceholder} />
+                <label for="diag-whatsapp">{content.contactLabel} *</label>
+                <input id="diag-whatsapp" type="tel" name="whatsapp" required autocomplete="tel" inputmode="tel" placeholder={content.contactPlaceholder} />
               </div>
               <div class="diag-field">
+                <label for="diag-email">{content.emailLabel}</label>
+                <input id="diag-email" type="email" name="email" autocomplete="email" placeholder={content.emailPlaceholder} />
+              </div>
+              <div class="diag-field diag-field--full">
                 <label for="diag-summary">{content.summaryLabel} *</label>
                 <textarea id="diag-summary" name="summary" required placeholder={content.summaryPlaceholder}></textarea>
               </div>
