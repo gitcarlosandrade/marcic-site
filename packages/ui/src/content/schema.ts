@@ -13,18 +13,38 @@ const hero = z.object({ title: text, lead: text });
 /** Fileira dos sete chefes (Games): título, frase e nome acessível da lista. */
 const bosses = z.object({ title: text, lead: text, label: text });
 
-/** Página inicial da Marcic Tech: ordem da especificação (FR-020). */
+const option = z.object({ id: text, label: text });
+
+/** Página inicial da Marcic Tech: ordem da especificação + arquitetura de captação. */
 export const techHomeSchema = z.object({
   ...base,
   /** `*trecho*` no título vira ênfase; `kicker` é o rótulo curto acima do título. */
-  hero: hero.extend({ kicker: text, cta: text }),
+  hero: hero.extend({
+    kicker: text,
+    cta: text,
+    secondaryCta: text,
+    trustNote: text,
+    preview: z.object({
+      badge: text,
+      title: text,
+      items: z.array(z.object({ label: text, detail: text })).length(4),
+    }),
+  }),
+  trustMetrics: z.array(z.object({ value: text, label: text })).length(4),
   services: z.object({
     title: text,
     intro: text,
     problemLabel: text,
     whenLabel: text,
+    moreLabel: text,
     /** Exatamente quatro serviços (FR-021). */
     items: z.array(z.object({ id: text, name: text, problem: text, when: text })).length(4),
+  }),
+  process: z.object({
+    eyebrow: text,
+    title: text,
+    intro: text,
+    steps: z.array(z.object({ title: text, text })).length(4),
   }),
   /** Faixa do caso (PicoOrb como produto entregue); `alts` descreve as três telas, na ordem da faixa. */
   products: z.object({
@@ -37,9 +57,51 @@ export const techHomeSchema = z.object({
     facts: z.array(text).min(1),
     alts: z.array(text).length(3),
   }),
-  about: z.object({ title: text, text }),
-  privacy: z.object({ title: text, text }),
-  contact: z.object({ title: text, intro: text }),
+  about: z.object({
+    eyebrow: text,
+    title: text,
+    text,
+    body: text,
+    facts: z.array(z.object({ label: text, value: text })).length(4),
+  }),
+  diagnostic: z.object({
+    quickFormLabel: text,
+    quickServiceLabel: text,
+    quickStageLabel: text,
+    quickCta: text,
+    title: text,
+    intro: text,
+    stepLabels: z.array(text).length(3),
+    serviceLegend: text,
+    stageLegend: text,
+    stages: z.array(option).length(3),
+    nextLabel: text,
+    backLabel: text,
+    submitLabel: text,
+    nameLabel: text,
+    namePlaceholder: text,
+    companyLabel: text,
+    companyPlaceholder: text,
+    contactLabel: text,
+    contactPlaceholder: text,
+    summaryLabel: text,
+    summaryPlaceholder: text,
+    missingError: text,
+    sentTitle: text,
+    sentLead: text,
+    readyTitle: text,
+    readyLead: text,
+    sendWhatsappLabel: text,
+    sendEmailLabel: text,
+    copyLabel: text,
+    copiedLabel: text,
+    resetLabel: text,
+    mailSubject: text,
+    channelsTitle: text,
+    slaItems: z.array(text).length(3),
+  }),
+  privacy: z.object({ title: text, text }).optional(),
+  contact: z.object({ title: text, intro: text }).optional(),
 });
 
 /** Página de um serviço da Tech (FR-089): o arquivo `services/<idioma>/<nome>.yaml` define a rota `/servicos/<nome>/`. */
@@ -48,9 +110,18 @@ export const serviceSchema = z.object({
   /** Mesmo `id` da linha de serviço da home; é o valor do parâmetro `service` na medição. */
   id: text,
   name: text,
+  serviceType: text,
   hero: hero.extend({ kicker: text, cta: text }),
   problem: z.object({ title: text, text }),
   when: z.object({ title: text, text }),
+  scenarios: z.object({
+    title: text,
+    items: z.array(z.object({ title: text, text })).length(3),
+  }),
+  deliverables: z.object({
+    title: text,
+    items: z.array(text).min(4).max(6),
+  }),
   /** Como trabalhamos: de 3 a 4 passos. */
   steps: z.object({ title: text, items: z.array(z.object({ title: text, text })).min(3).max(4) }),
   /** Perguntas frequentes: de 4 a 6, todas visíveis (o JSON-LD repete exatamente estas). */
@@ -59,6 +130,7 @@ export const serviceSchema = z.object({
   breadcrumbs: z.object({ label: text, services: text }),
   /** Rótulo do link "ver os outros serviços" que leva à lista da home. */
   allServices: text,
+  relatedTitle: text,
 });
 
 /** Página de caso (FR-090): modelo reutilizável; `/casos/<nome>/`. */

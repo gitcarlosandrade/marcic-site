@@ -3,12 +3,15 @@ import { LANGS, LANG_LABEL, type Lang } from "../i18n/lang.ts";
 import { ui } from "../i18n/ui.ts";
 import { trackAttrs } from "../lib/track-attrs.ts";
 
+const SHORT_LABEL: Record<Lang, string> = { "pt-BR": "PT", en: "EN", es: "ES" };
+
 interface Props {
   current: Lang;
   /** Endereço de cada idioma da MESMA página (vem de `alternatesFor`). */
   alternates: Record<Lang, string>;
+  compact?: boolean;
 }
-const { current, alternates } = Astro.props;
+const { current, alternates, compact = false } = Astro.props;
 ---
 <nav class="lang-switcher" aria-label={ui[current].languageNavLabel}>
   <ul>
@@ -18,9 +21,10 @@ const { current, alternates } = Astro.props;
           href={alternates[l]}
           lang={l}
           hreflang={l}
+          aria-label={compact ? LANG_LABEL[l] : undefined}
           aria-current={l === current ? "page" : undefined}
           {...(l === current ? {} : trackAttrs("language_switch", { to: l.toLowerCase() }))}
-        >{LANG_LABEL[l]}</a>
+        >{compact ? SHORT_LABEL[l] : LANG_LABEL[l]}</a>
       </li>
     ))}
   </ul>

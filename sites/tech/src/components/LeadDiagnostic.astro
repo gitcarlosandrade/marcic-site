@@ -1,0 +1,200 @@
+---
+import type { SiteConfig } from "@marcic/ui/config.ts";
+import type { Lang } from "@marcic/ui/i18n/lang.ts";
+import { ui } from "@marcic/ui/i18n/ui.ts";
+import { trackAttrs } from "@marcic/ui/lib/track-attrs.ts";
+import { whatsappDisplay, whatsappLink } from "@marcic/ui/lib/whatsapp.ts";
+
+interface Option { id: string; label: string }
+export interface DiagnosticContent {
+  title: string;
+  intro: string;
+  stepLabels: string[];
+  serviceLegend: string;
+  stageLegend: string;
+  stages: Option[];
+  nextLabel: string;
+  backLabel: string;
+  submitLabel: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  companyLabel: string;
+  companyPlaceholder: string;
+  contactLabel: string;
+  contactPlaceholder: string;
+  summaryLabel: string;
+  summaryPlaceholder: string;
+  missingError: string;
+  sentTitle: string;
+  sentLead: string;
+  readyTitle: string;
+  readyLead: string;
+  sendWhatsappLabel: string;
+  sendEmailLabel: string;
+  copyLabel: string;
+  copiedLabel: string;
+  resetLabel: string;
+  mailSubject: string;
+  channelsTitle: string;
+  slaItems: string[];
+}
+
+interface Props {
+  site: SiteConfig;
+  lang: Lang;
+  services: Option[];
+  content: DiagnosticContent;
+  defaultService?: string;
+  placement?: string;
+}
+
+const { site, lang, services, content, defaultService = services[0]?.id ?? "apps", placement = "contact" } = Astro.props;
+const t = ui[lang];
+const waHref = whatsappLink(site, lang);
+const waNum = whatsappDisplay(site.whatsapp);
+---
+<section class="section section--default" id="contato" aria-labelledby="contato-title">
+  <div class="section__inner">
+    <div id="diagnostico" class="diag-hub"
+      data-lead-hub
+      data-whatsapp={site.whatsapp}
+      data-email={site.email}
+      data-label-service={content.serviceLegend}
+      data-label-stage={content.stageLegend}
+      data-label-name={content.nameLabel}
+      data-label-company={content.companyLabel}
+      data-label-contact={content.contactLabel}
+      data-label-summary={content.summaryLabel}
+      data-mail-subject={content.mailSubject}
+      data-sent-title={content.sentTitle}
+      data-sent-lead={content.sentLead}
+      data-ready-title={content.readyTitle}
+      data-ready-lead={content.readyLead}
+      data-copied={content.copiedLabel}
+      data-missing-error={content.missingError}
+    >
+      <div class="diag-card">
+        <h2 id="contato-title">{content.title}</h2>
+        <p class="section-intro">{content.intro}</p>
+
+        <ol class="diag-steps-indicator" aria-label={content.title}>
+          {content.stepLabels.map((lbl, idx) => (
+            <li data-step-indicator={String(idx + 1)} data-active={idx === 0 ? "true" : "false"}>{lbl}</li>
+          ))}
+        </ol>
+
+        <form class="diag-form" data-diag-form aria-labelledby="contato-title" novalidate>
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="diag-website">Website</label>
+            <input id="diag-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="diag-step" data-diag-step="1">
+            <fieldset class="diag-fieldset">
+              <legend>{content.serviceLegend}</legend>
+              <div class="choice-grid choice-grid--two">
+                {services.map((s) => (
+                  <label class="choice-pill">
+                    <input type="radio" name="service" value={s.id} data-label={s.label} checked={s.id === defaultService} />
+                    <span>{s.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="diag-fieldset">
+              <legend>{content.stageLegend}</legend>
+              <div class="choice-grid choice-grid--three">
+                {content.stages.map((st, idx) => (
+                  <label class="choice-pill">
+                    <input type="radio" name="stage" value={st.id} data-label={st.label} checked={idx === 0} />
+                    <span>{st.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="diag-form__actions">
+              <button type="button" class="btn btn--primary" data-diag-next {...trackAttrs("diagnostic_start", { service: defaultService, stage: content.stages[0]?.id ?? "start" })}>
+                {content.nextLabel}
+              </button>
+            </div>
+          </div>
+
+          <div class="diag-step" data-diag-step="2" hidden>
+            <div class="diag-fields">
+              <div class="diag-field">
+                <label for="diag-name">{content.nameLabel} *</label>
+                <input id="diag-name" type="text" name="name" required autocomplete="name" placeholder={content.namePlaceholder} />
+              </div>
+              <div class="diag-field">
+                <label for="diag-company">{content.companyLabel}</label>
+                <input id="diag-company" type="text" name="company" autocomplete="organization" placeholder={content.companyPlaceholder} />
+              </div>
+              <div class="diag-field">
+                <label for="diag-contact">{content.contactLabel} *</label>
+                <input id="diag-contact" type="text" name="contact" required placeholder={content.contactPlaceholder} />
+              </div>
+              <div class="diag-field">
+                <label for="diag-summary">{content.summaryLabel} *</label>
+                <textarea id="diag-summary" name="summary" required placeholder={content.summaryPlaceholder}></textarea>
+              </div>
+            </div>
+
+            <p class="diag-error" data-diag-error role="alert" hidden></p>
+
+            <div class="diag-form__actions">
+              <button type="button" class="btn btn--secondary" data-diag-back>{content.backLabel}</button>
+              <button type="submit" class="btn btn--primary" {...trackAttrs("diagnostic_submit", { service: defaultService, stage: "step2", mode: site.leadEndpoint ? "api" : "briefing" })}>
+                {content.submitLabel}
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="diag-result" data-diag-result hidden>
+          <p class="diag-result__title" data-diag-result-title>{content.readyTitle}</p>
+          <p class="section-intro" data-diag-result-lead>{content.readyLead}</p>
+          <pre class="diag-result__summary" data-diag-summary></pre>
+          <div class="diag-result__actions">
+            <a class="btn btn--primary" href={waHref} rel="noopener noreferrer" data-diag-wa {...trackAttrs("contact_click", { service: defaultService, channel: "whatsapp", placement: "diagnostic" })}>
+              {content.sendWhatsappLabel}
+            </a>
+            <a class="btn btn--secondary" href={`mailto:${site.email}`} data-diag-mail {...trackAttrs("contact_click", { service: defaultService, channel: "email", placement: "diagnostic" })}>
+              {content.sendEmailLabel}
+            </a>
+            <button type="button" class="btn btn--secondary" data-diag-copy>{content.copyLabel}</button>
+            <button type="button" class="link-button" data-diag-reset>{content.resetLabel}</button>
+          </div>
+          <p class="diag-result__status" data-diag-status role="status"></p>
+        </div>
+      </div>
+
+      <aside class="diag-channels" aria-labelledby="diag-channels-title">
+        <h3 id="diag-channels-title" class="diag-channels__title">{content.channelsTitle}</h3>
+        <ul class="diag-channels__list">
+          <li>
+            <span class="diag-channels__label">{t.contactWhatsappLabel}</span>
+            <a href={waHref} rel="noopener noreferrer" {...trackAttrs("contact_click", { service: defaultService, channel: "whatsapp", placement })}>
+              {waNum}
+            </a>
+          </li>
+          <li>
+            <span class="diag-channels__label">{t.contactEmailLabel}</span>
+            <a href={`mailto:${site.email}`} {...trackAttrs("contact_click", { service: defaultService, channel: "email", placement })}>
+              {site.email}
+            </a>
+          </li>
+        </ul>
+        <ul class="diag-channels__sla">
+          {content.slaItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+<script>
+  import "../scripts/lead-funnel.js";
+</script>

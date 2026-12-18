@@ -6,6 +6,7 @@ import { ui } from "../i18n/ui.ts";
 import { trackAttrs } from "../lib/track-attrs.ts";
 import { whatsappDisplay, whatsappLink } from "../lib/whatsapp.ts";
 import PrivacyPreferences from "./PrivacyPreferences.astro";
+import Logo from "./Logo.astro";
 import { localizedPath } from "../i18n/lang.ts";
 import { consentTexts } from "../i18n/consent.ts";
 
@@ -13,28 +14,77 @@ interface Props { site: SiteConfig; lang: Lang }
 const { site, lang } = Astro.props;
 const model = footerModel(site);
 const t = ui[lang];
+const hasColumns = Boolean(site.footerServices && site.footerServices.length > 0);
 ---
-<footer class="site-footer">
+<footer class={`site-footer${hasColumns ? " site-footer--columns" : ""}`}>
   <div class="site-footer__inner">
-    <p class="site-footer__legal">
-      {model.legal}
-      {model.studioOf && (
-        <> · {t.footerStudioOf} <a href={model.studioOf.href}>{model.studioOf.name}</a></>
-      )}
-    </p>
-    {site.measurementId && (
-      <p class="site-footer__privacy">
-        <a href={localizedPath(lang, "/privacidade/")}>{consentTexts[lang].notice}</a> · <PrivacyPreferences lang={lang} />
-      </p>
-    )}
-    {model.registry && <p class="site-footer__registry">{model.registry}</p>}
-    <p class="site-footer__email"><a href={whatsappLink(site, lang)} rel="noopener noreferrer" {...trackAttrs("contact_click", { channel: "whatsapp" })}>{t.contactWhatsappLabel} {whatsappDisplay(site.whatsapp)}</a></p>
-    {model.social.length > 0 && (
-      <ul class="site-footer__social" aria-label={t.footerSocial}>
-        {model.social.map((s) => (
-          <li><a href={s.url} rel="noopener noreferrer me">{s.label}</a></li>
-        ))}
-      </ul>
+    {hasColumns ? (
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <Logo name={site.name} href={localizedPath(lang, "/")} brand={site.id} variant={site.symbol} />
+          {site.footerTagline && <p class="site-footer__tagline">{site.footerTagline[lang]}</p>}
+          <p class="site-footer__legal">{model.legal}</p>
+          {model.registry && <p class="site-footer__registry">{model.registry}</p>}
+        </div>
+        <div class="site-footer__col">
+          <p class="site-footer__heading">{t.footerServicesHeading}</p>
+          <ul class="site-footer__links">
+            {site.footerServices!.map((s) => (
+              <li><a href={localizedPath(lang, `/servicos/${s.slug}/`)}>{s.label[lang]}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <p class="site-footer__heading">{t.footerCompanyHeading}</p>
+          <ul class="site-footer__links">
+            {site.footerCase && (
+              <li><a href={localizedPath(lang, site.footerCase.path)}>{site.footerCase.label[lang]}</a></li>
+            )}
+            {site.gamesLink && (
+              <li><a href={`${new URL(localizedPath(lang, "/"), site.gamesLink.url).href}`} rel="noopener noreferrer">{site.gamesLink.label[lang]}</a></li>
+            )}
+            {site.measurementId && (
+              <>
+                <li><a href={localizedPath(lang, "/privacidade/")}>{consentTexts[lang].notice}</a></li>
+                <li><PrivacyPreferences lang={lang} /></li>
+              </>
+            )}
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <p class="site-footer__heading">{t.footerContactHeading}</p>
+          <ul class="site-footer__links">
+            <li><a href={whatsappLink(site, lang)} rel="noopener noreferrer" {...trackAttrs("contact_click", { channel: "whatsapp", placement: "footer" })}>{t.contactWhatsappLabel}: {whatsappDisplay(site.whatsapp)}</a></li>
+            <li><a href={`mailto:${site.email}`} {...trackAttrs("contact_click", { channel: "email", placement: "footer" })}>{t.contactEmailLabel}: {site.email}</a></li>
+            {model.social.map((s) => (
+              <li><a href={s.url} rel="noopener noreferrer me">{s.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ) : (
+      <>
+        <p class="site-footer__legal">
+          {model.legal}
+          {model.studioOf && (
+            <> · {t.footerStudioOf} <a href={model.studioOf.href}>{model.studioOf.name}</a></>
+          )}
+        </p>
+        {site.measurementId && (
+          <p class="site-footer__privacy">
+            <a href={localizedPath(lang, "/privacidade/")}>{consentTexts[lang].notice}</a> · <PrivacyPreferences lang={lang} />
+          </p>
+        )}
+        {model.registry && <p class="site-footer__registry">{model.registry}</p>}
+        <p class="site-footer__email"><a href={whatsappLink(site, lang)} rel="noopener noreferrer" {...trackAttrs("contact_click", { channel: "whatsapp" })}>{t.contactWhatsappLabel} {whatsappDisplay(site.whatsapp)}</a></p>
+        {model.social.length > 0 && (
+          <ul class="site-footer__social" aria-label={t.footerSocial}>
+            {model.social.map((s) => (
+              <li><a href={s.url} rel="noopener noreferrer me">{s.label}</a></li>
+            ))}
+          </ul>
+        )}
+      </>
     )}
   </div>
 </footer>

@@ -66,7 +66,7 @@ export const CSS_COLORS = {
 
 /** Cores literais de cada marca (as mesmas dos temas), para os arquivos soltos (favicon, logotipo). */
 export const FILE_COLORS = {
-  tech: { ink: "#15140f", one: "#15140f", two: "#0b5f63", three: "#f3efe6", edge: "#0b5f63" },
+  tech: { ink: "#f6f2ea", one: "#f6f2ea", two: "#eab875", three: "#0c0b16", edge: "#eab875" },
   games: { ink: "#120a33", one: "#ffc72c", two: "#38d5ff", three: "#ff4f9a", edge: "#b98a00" },
 };
 

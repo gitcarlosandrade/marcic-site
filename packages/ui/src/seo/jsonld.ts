@@ -16,6 +16,9 @@ export function organization(site: SiteConfig): JsonLd {
     url: `${site.origin}/`,
     logo: `${site.origin}/favicon.svg`,
     email: site.email,
+    ...(site.whatsapp ? { telephone: `+${site.whatsapp}` } : {}),
+    ...(site.foundingYear ? { foundingDate: site.foundingYear } : {}),
+    ...(site.areaServed ? { areaServed: site.areaServed } : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
@@ -77,6 +80,20 @@ export function videoGame(g: GameInput): JsonLd {
     inLanguage: g.languages,
     publisher: { "@type": "Organization", name: g.publisher.name, url: `${g.publisher.origin}/` },
     ...(offers ? { offers } : {}),
+  };
+}
+
+/** Serviço oferecido pela empresa (só quando há página de serviço correspondente). */
+export function serviceJsonLd(s: { name: string; description: string; url: string; serviceType: string; provider: SiteConfig; areaServed?: string }): JsonLd {
+  return {
+    "@context": CONTEXT,
+    "@type": "Service",
+    name: s.name,
+    description: s.description,
+    url: s.url,
+    serviceType: s.serviceType,
+    provider: { "@type": "Organization", name: s.provider.name, url: `${s.provider.origin}/` },
+    ...(s.areaServed ? { areaServed: s.areaServed } : {}),
   };
 }
 

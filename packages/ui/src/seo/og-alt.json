@@ -1,8 +1,33 @@
 {
   "tech": {
-    "pt-BR": "Marcic Tech: aplicativos, sites e sistemas online",
-    "en": "Marcic Tech: apps, websites and online systems",
-    "es": "Marcic Tech: aplicaciones, sitios web y sistemas en línea"
+    "pt-BR": "Marcic Tech: aplicativos, sites e sistemas online sob medida",
+    "en": "Marcic Tech: custom mobile apps, websites and online systems",
+    "es": "Marcic Tech: aplicaciones, sitios web y sistemas en línea a medida"
+  },
+  "service-apps": {
+    "pt-BR": "Marcic Tech — Aplicativos para celular iOS e Android sob medida",
+    "en": "Marcic Tech — Custom iOS and Android mobile apps",
+    "es": "Marcic Tech — Aplicaciones móviles iOS y Android a medida"
+  },
+  "service-sites": {
+    "pt-BR": "Marcic Tech — Criação de sites rápidos para empresas",
+    "en": "Marcic Tech — Fast business websites built to convert",
+    "es": "Marcic Tech — Sitios web rápidos para empresas"
+  },
+  "service-platforms": {
+    "pt-BR": "Marcic Tech — Sistemas online sob medida para empresas",
+    "en": "Marcic Tech — Custom online systems for businesses",
+    "es": "Marcic Tech — Sistemas en línea a medida para empresas"
+  },
+  "service-migration": {
+    "pt-BR": "Marcic Tech — Troca de sistemas antigos sem parar a empresa",
+    "en": "Marcic Tech — Replacing legacy systems with zero downtime",
+    "es": "Marcic Tech — Reemplazo de sistemas antiguos sin detener la empresa"
+  },
+  "case-picoorb": {
+    "pt-BR": "Caso PicoOrb: aplicativo criado do começo ao fim pela Marcic Tech",
+    "en": "PicoOrb case: an iOS and Android product built end to end by Marcic Tech",
+    "es": "Caso PicoOrb: aplicación creada de principio a fin por Marcic Tech"
   },
   "games": {
     "pt-BR": "Marcic Games: jogos rápidos e divertidos",

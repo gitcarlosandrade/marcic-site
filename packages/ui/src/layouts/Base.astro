@@ -43,7 +43,8 @@ if (!astroSite) throw new Error("`site` precisa estar definido em astro.config.m
 const alternates = singleUrl ? { "pt-BR": "#pt", en: "#en", es: "#es" } : alternatesFor(path);
 const canonicalPath = singleUrl ? path : alternates[lang];
 const absolute = (p: string) => new URL(p, astroSite).href;
-const csp = buildCsp({ measurement: site.measurementId !== undefined });
+const leadOrigin = site.leadEndpoint ? new URL(site.leadEndpoint).origin : undefined;
+const csp = buildCsp({ measurement: site.measurementId !== undefined, leadOrigin });
 // Domínios da ligação entre domínios (FR-080): só vale para quem consentiu nos dois sites.
 // A faixa (e o script de medição dentro dela) só entra no grafo do build quando há medição: sem identificador,
 // nenhum arquivo de medição existe no `dist`.
@@ -75,6 +76,7 @@ const linkerDomains = "marcic.tech,games.marcic.tech";
       <link rel="preload" as="font" type="font/woff2" href={href} crossorigin="anonymous" />
     ))}
     {site.measurementId && <meta name="marcic-ga" content={site.measurementId} data-consent-version={CONSENT_TEXT_VERSION} data-linker={linkerDomains} data-site={site.id} />}
+    {site.leadEndpoint && <meta name="marcic-lead" content={site.leadEndpoint} />}
     <slot name="head" />
   </head>
   <body>

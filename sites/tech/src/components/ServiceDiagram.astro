@@ -1,0 +1,149 @@
+---
+import type { Lang } from "@marcic/ui/i18n/lang.ts";
+
+interface Props { id: string; lang?: Lang }
+const { id, lang = "pt-BR" } = Astro.props;
+
+const labels = {
+  "pt-BR": {
+    stores: "App Store · Play",
+    panel: "Painel Web",
+    panelSub: "Pedidos · Equipe",
+    seo: "Google · SEO",
+    speed: "Rápido no celular",
+    contact: "Contato",
+    diag: "Diagnóstico",
+    mobileDesk: "Celular · Computador",
+    sheetA: "Planilha A",
+    msgs: "Mensagens",
+    sheetB: "Planilha B",
+    unified: "Sistema Único",
+    unified1: "Cadastros · Pedidos",
+    unified2: "Agendas · Relatórios",
+    unified3: "Acesso por perfil",
+    oldSys: "Sistema Atual",
+    oldSub: "Segue operando",
+    newSys: "Sistema Novo",
+    newSub: "Dados conferidos",
+    cutover: "Virada assistida, sem parada",
+    cutoverSub: "Conferência paralela antes da troca",
+  },
+  en: {
+    stores: "App Store · Play",
+    panel: "Web Portal",
+    panelSub: "Orders · Team",
+    seo: "Google · SEO",
+    speed: "Fast on mobile",
+    contact: "Contact",
+    diag: "Assessment",
+    mobileDesk: "Mobile · Desktop",
+    sheetA: "Sheet A",
+    msgs: "Messages",
+    sheetB: "Sheet B",
+    unified: "Single System",
+    unified1: "Records · Orders",
+    unified2: "Schedules · Reports",
+    unified3: "Role-based access",
+    oldSys: "Current System",
+    oldSub: "Keeps running",
+    newSys: "New System",
+    newSub: "Data verified",
+    cutover: "Guided cutover, zero downtime",
+    cutoverSub: "Parallel check before switching",
+  },
+  es: {
+    stores: "App Store · Play",
+    panel: "Panel Web",
+    panelSub: "Pedidos · Equipo",
+    seo: "Google · SEO",
+    speed: "Rápido en celular",
+    contact: "Contacto",
+    diag: "Diagnóstico",
+    mobileDesk: "Celular · Escritorio",
+    sheetA: "Hoja A",
+    msgs: "Mensajes",
+    sheetB: "Hoja B",
+    unified: "Sistema Único",
+    unified1: "Registros · Pedidos",
+    unified2: "Agendas · Informes",
+    unified3: "Acceso por rol",
+    oldSys: "Sistema Actual",
+    oldSub: "Sigue operando",
+    newSys: "Sistema Nuevo",
+    newSub: "Datos verificados",
+    cutover: "Cambio asistido, sin detenerse",
+    cutoverSub: "Revisión paralela antes de cambiar",
+  },
+}[lang];
+---
+<figure class="service-diagram" aria-hidden="true">
+  {id === "apps" && (
+    <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+      <rect class="svg-surface" x="28" y="34" width="128" height="192" rx="18" />
+      <line class="svg-stroke-muted" x1="68" y1="52" x2="116" y2="52" />
+      <rect class="svg-surface-brand" x="46" y="74" width="92" height="44" rx="8" />
+      <rect class="svg-surface" x="46" y="130" width="92" height="32" rx="8" />
+      <rect class="svg-surface-accent" x="46" y="174" width="92" height="32" rx="8" />
+      <path class="svg-stroke-brand" d="M164 118 H246" />
+      <circle class="svg-dot-brand" cx="205" cy="118" r="5" />
+      <path class="svg-stroke-accent" d="M164 156 H246" />
+      <circle class="svg-dot-accent" cx="205" cy="156" r="5" />
+      <rect class="svg-surface-brand" x="254" y="48" width="138" height="72" rx="12" />
+      <text class="svg-label-strong" x="272" y="80">iOS + Android</text>
+      <text class="svg-label" x="272" y="100">{labels.stores}</text>
+      <rect class="svg-surface-accent" x="254" y="140" width="138" height="72" rx="12" />
+      <text class="svg-label-strong" x="272" y="172">{labels.panel}</text>
+      <text class="svg-label" x="272" y="192">{labels.panelSub}</text>
+    </svg>
+  )}
+  {id === "sites" && (
+    <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+      <rect class="svg-surface" x="24" y="28" width="372" height="204" rx="14" />
+      <line class="svg-stroke-muted" x1="24" y1="62" x2="396" y2="62" />
+      <circle class="svg-dot-brand" cx="48" cy="45" r="4" />
+      <circle class="svg-dot-accent" cx="64" cy="45" r="4" />
+      <rect class="svg-surface-brand" x="46" y="84" width="196" height="64" rx="10" />
+      <text class="svg-label-strong" x="64" y="112">{labels.seo}</text>
+      <text class="svg-label" x="64" y="132">{labels.speed}</text>
+      <rect class="svg-surface-accent" x="258" y="84" width="116" height="124" rx="10" />
+      <text class="svg-label-strong" x="276" y="118">{labels.contact}</text>
+      <text class="svg-label" x="276" y="140">WhatsApp</text>
+      <text class="svg-label" x="276" y="160">{labels.diag}</text>
+      <rect class="svg-surface" x="46" y="162" width="196" height="46" rx="10" />
+      <text class="svg-label" x="64" y="190">{labels.mobileDesk}</text>
+    </svg>
+  )}
+  {id === "platforms" && (
+    <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+      <rect class="svg-surface" x="24" y="34" width="110" height="48" rx="10" />
+      <text class="svg-label" x="40" y="62">{labels.sheetA}</text>
+      <rect class="svg-surface" x="24" y="106" width="110" height="48" rx="10" />
+      <text class="svg-label" x="40" y="134">{labels.msgs}</text>
+      <rect class="svg-surface" x="24" y="178" width="110" height="48" rx="10" />
+      <text class="svg-label" x="40" y="206">{labels.sheetB}</text>
+      <path class="svg-stroke-brand" d="M134 58 L224 130 M134 130 L224 130 M134 202 L224 130" />
+      <rect class="svg-surface-brand" x="224" y="60" width="170" height="140" rx="14" />
+      <circle class="svg-dot-accent" cx="250" cy="92" r="6" />
+      <text class="svg-label-strong" x="266" y="96">{labels.unified}</text>
+      <text class="svg-label" x="244" y="128">{labels.unified1}</text>
+      <text class="svg-label" x="244" y="152">{labels.unified2}</text>
+      <text class="svg-label" x="244" y="176">{labels.unified3}</text>
+    </svg>
+  )}
+  {id === "migration" && (
+    <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+      <rect class="svg-surface" x="24" y="42" width="144" height="72" rx="10" />
+      <text class="svg-label-strong" x="40" y="74">{labels.oldSys}</text>
+      <text class="svg-label" x="40" y="94">{labels.oldSub}</text>
+      <path class="svg-stroke-brand" d="M168 78 H252" />
+      <circle class="svg-dot-brand" cx="210" cy="78" r="5" />
+      <rect class="svg-surface-brand" x="252" y="42" width="144" height="72" rx="10" />
+      <text class="svg-label-strong" x="268" y="74">{labels.newSys}</text>
+      <text class="svg-label" x="268" y="94">{labels.newSub}</text>
+      <path class="svg-stroke-accent" d="M210 114 V156" />
+      <rect class="svg-surface-accent" x="68" y="156" width="284" height="66" rx="12" />
+      <text class="svg-label-strong" x="92" y="186">{labels.cutover}</text>
+      <text class="svg-label" x="92" y="206">{labels.cutoverSub}</text>
+    </svg>
+  )}
+</figure>

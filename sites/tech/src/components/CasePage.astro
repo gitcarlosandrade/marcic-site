@@ -2,7 +2,7 @@
 // Página de caso (FR-090): modelo reutilizável; hoje só o PicoOrb. Só afirma o que a empresa entregou de fato.
 import { getEntry } from "astro:content";
 import Base from "@marcic/ui/layouts/Base.astro";
-import Hero from "@marcic/ui/components/Hero.astro";
+import SplitText from "@marcic/ui/components/SplitText.astro";
 import Section from "@marcic/ui/components/Section.astro";
 import Button from "@marcic/ui/components/Button.astro";
 import Breadcrumbs from "@marcic/ui/components/Breadcrumbs.astro";
@@ -12,6 +12,7 @@ import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
 import { localizedPath, type Lang } from "@marcic/ui/i18n/lang.ts";
 import { breadcrumbs } from "@marcic/ui/seo/jsonld.ts";
 import "../styles/theme.css";
+import "../styles/tech.css";
 import { site } from "../site.ts";
 
 interface Props { lang: Lang; slug: string }
@@ -30,30 +31,45 @@ const shots = ["01_duelo", "02_chefes", "05_vitoria"].map((scene, i) => ({
   alt: page.alts[i] as string,
 }));
 const trail = [{ name: site.name, href: localizedPath(lang, "/") }, { name: page.breadcrumbs.cases, href: localizedPath(lang, "/#produtos") }, { name: page.name }];
-const jsonLd = [breadcrumbs([{ name: site.name, url: url("/") }, { name: page.breadcrumbs.cases, url: url("/#produtos") }, { name: page.name, url: url(path) }])];
+const jsonLd = [breadcrumbs([{ name: site.name, url: url("/") }, { name: page.name, url: url(path) }])];
 ---
-<Base site={site} lang={lang} title={page.title} description={page.description} path={path} jsonLd={jsonLd}>
-  <div class="container">
-    <Breadcrumbs label={page.breadcrumbs.label} items={trail} />
-    <Hero split kicker={page.hero.kicker} title={page.hero.title} lead={page.hero.lead}>
-      <Button href={gameUrl} variant="primary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.links.game}</Button>
-    </Hero>
-  </div>
+<Base site={site} lang={lang} title={page.title} description={page.description} path={path} ogKey="case-picoorb" jsonLd={jsonLd}>
+  <section class="tech-stage" aria-labelledby="case-hero-title">
+    <div class="container">
+      <Breadcrumbs label={page.breadcrumbs.label} items={trail} />
+      <div class="hero hero--plain">
+        <p class="tech-kicker">{page.hero.kicker}</p>
+        <SplitText tag="h1" id="case-hero-title" text={page.hero.title} immediate />
+        <p class="tech-hero__lead">{page.hero.lead}</p>
+        <div class="hero__actions">
+          <Button href={localizedPath(lang, "/#diagnostico")} variant="primary" track={trackAttrs("contact_click", { service: "case", channel: "diagnostic", placement: "case_hero" })}>
+            {page.links.contact}
+          </Button>
+          <Button href={gameUrl} variant="secondary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>
+            {page.links.game}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <Section id="entregue" title={page.delivered.title}>
-    <ul class="prose">{page.delivered.items.map((i) => <li>{i}</li>)}</ul>
+    <ul class="deliverables-grid">{page.delivered.items.map((i) => <li class="deliverable-item">{i}</li>)}</ul>
     <ul class="case-shots">
       {shots.map((s) => (
         <li><img src={s.src} srcset={s.srcset} sizes="(min-width: 600px) 12rem, 40vw" width="360" height="782" alt={s.alt} loading="lazy" decoding="async" /></li>
       ))}
     </ul>
   </Section>
+
   <Section id="por-que" title={page.why.title} tone="sunken"><div class="prose"><p>{page.why.text}</p></div></Section>
   <Section id="o-que-fizemos" title={page.work.title}><div class="prose"><p>{page.work.text}</p></div></Section>
+
   <Section id="links" title={page.links.title} tone="sunken">
-    <p class="hero__actions">
-      <Button href={gameUrl} variant="primary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.links.game}</Button>
+    <div class="hero__actions">
+      <Button href={mail} variant="primary" track={trackAttrs("contact_click", { service: "case", channel: "whatsapp", placement: "case_bottom" })}>{page.links.contact}</Button>
+      <Button href={gameUrl} variant="secondary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.links.game}</Button>
       <Button href={pressUrl} variant="secondary" track={trackAttrs("brand_link_click", { target: "picoorb_press" })}>{page.links.press}</Button>
-      <Button href={mail} variant="secondary" track={trackAttrs("contact_click", { service: "case", channel: "whatsapp" })}>{page.links.contact}</Button>
-    </p>
+    </div>
   </Section>
 </Base>

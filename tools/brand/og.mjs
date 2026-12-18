@@ -22,7 +22,7 @@ const THEMES = {
     css: `@font-face{font-family:"Serif";src:url("${font("@fontsource/instrument-serif", "instrument-serif-latin-400-normal.woff2")}")}
 @font-face{font-family:"Serif";font-style:italic;src:url("${font("@fontsource/instrument-serif", "instrument-serif-latin-400-italic.woff2")}")}
 @font-face{font-family:"Sans";font-weight:100 1000;src:url("${font("@fontsource-variable/dm-sans", "dm-sans-latin-wght-normal.woff2")}")}
-:root{--bg:#f3efe6;--ink:#15140f;--muted:#615d52;--accent:#0b5f63;--rule:#d8d1bf;--head:"Serif",Georgia,serif;--body:"Sans",system-ui,sans-serif;--hw:400}`,
+:root{--bg:#0c0b16;--ink:#f6f2ea;--muted:#b5b0c7;--accent:#eab875;--rule:#26233d;--head:"Serif",Georgia,serif;--body:"Sans",system-ui,sans-serif;--hw:400}`,
   },
   games: {
     css: `@font-face{font-family:"Head";font-weight:200 800;src:url("${font("@fontsource-variable/bricolage-grotesque", "bricolage-grotesque-latin-wght-normal.woff2")}")}
@@ -33,6 +33,11 @@ const THEMES = {
 
 const CARDS = [
   { key: "tech", brand: "tech", content: "sites/tech/src/content/home/{lang}/home.yaml", art: null },
+  { key: "service-apps", brand: "tech", content: "sites/tech/src/content/services/{lang}/aplicativos.yaml", art: null },
+  { key: "service-sites", brand: "tech", content: "sites/tech/src/content/services/{lang}/sites.yaml", art: null },
+  { key: "service-platforms", brand: "tech", content: "sites/tech/src/content/services/{lang}/sistemas-online.yaml", art: null },
+  { key: "service-migration", brand: "tech", content: "sites/tech/src/content/services/{lang}/troca-de-sistemas.yaml", art: null },
+  { key: "case-picoorb", brand: "tech", content: "sites/tech/src/content/cases/{lang}/picoorb.yaml", art: null },
   { key: "games", brand: "games", content: "sites/games/src/content/home/{lang}/home.yaml", art: ["pico-512.webp"] },
   { key: "picoorb", brand: "games", content: "sites/games/src/content/picoorb/{lang}/picoorb.yaml", art: ["orrix-512.webp", "pico-512.webp"] },
 ];
@@ -49,13 +54,15 @@ async function html(card, lang) {
   const symbol = symbolSvg(card.brand, "a", FILE_COLORS[card.brand], { size: 88 });
   const art = card.art ? await Promise.all(card.art.map(dataUri)) : [];
   const kicker = data.hero.kicker ?? data.state?.label ?? "";
-  const brandName = card.brand === "tech" ? "Marcic Tech" : "Marcic Games";
+  const brandHtml = card.brand === "tech" ? `Marcic <em>Tech</em>` : "Marcic Games";
   const host = card.brand === "tech" ? "marcic.tech" : "games.marcic.tech";
   return `<!doctype html><meta charset="utf-8"><style>${theme.css}
 *{box-sizing:border-box;margin:0}html,body{width:${W}px;height:${H}px}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);display:flex;flex-direction:column;justify-content:space-between;padding:56px 72px;overflow:hidden;position:relative}
+${card.brand === "tech" ? `body{background:radial-gradient(ellipse 68% 60% at 78% 18%,rgb(234 184 117 / .18) 0%,transparent 62%),radial-gradient(ellipse 52% 48% at 20% 85%,rgb(127 216 207 / .12) 0%,transparent 60%),#0c0b16}` : ""}
 ${card.brand === "games" ? `body{background:radial-gradient(ellipse at 78% 38%,#2a1470 0%,#120a33 62%)}` : ""}
-.top{display:flex;align-items:center;gap:20px;font-size:30px;font-weight:600;letter-spacing:.01em}
+.top{display:flex;align-items:center;gap:20px;font-family:${card.brand === "tech" ? "var(--head)" : "var(--body)"};font-size:${card.brand === "tech" ? "38px" : "30px"};font-weight:${card.brand === "tech" ? "400" : "600"};letter-spacing:.01em}
+.top span em{font-style:normal;color:var(--accent)}
 .top svg{width:64px;height:64px}
 .main{max-width:${art.length === 2 ? 440 : art.length === 1 ? 660 : 960}px;position:relative;z-index:1}
 .kicker{font-size:24px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:22px}
@@ -66,7 +73,7 @@ h1 em{color:var(--accent);font-style:${card.brand === "tech" ? "italic" : "norma
 .art img{height:400px;filter:drop-shadow(0 24px 28px rgb(0 0 0 / .45))}
 .art img+img{margin-left:-60px;height:350px}
 </style>
-<div class="top">${symbol}<span>${brandName}</span></div>
+<div class="top">${symbol}<span>${brandHtml}</span></div>
 <div class="main">${kicker ? `<p class="kicker">${esc(kicker)}</p>` : ""}<h1>${emphasize(data.hero.title)}</h1></div>
 <div class="art">${art.map((u) => `<img src="${u}" alt="">`).join("")}</div>
 <div class="foot"><span>${host}</span><span>${lang === "pt-BR" ? "Português" : lang === "en" ? "English" : "Español"}</span></div>`;

@@ -81,7 +81,8 @@ test("só os eventos da lista passam, com os parâmetros da lista (AC-067, AC-09
   assert.equal(sanitizeEvent("__proto__", {}), null);
   assert.equal(sanitizeEvent("constructor", {}), null);
   assert.deepEqual(sanitizeEvent("store_click", { store: "ios", placement: "hero", extra: "x" }), { name: "store_click", params: { store: "ios", placement: "hero" } });
-  assert.equal(Object.keys(EVENTS).length, 7);
+  assert.deepEqual(sanitizeEvent("diagnostic_submit", { service: "apps", stage: "new", mode: "briefing", extra: "bad" }), { name: "diagnostic_submit", params: { service: "apps", stage: "new", mode: "briefing" } });
+  assert.equal(Object.keys(EVENTS).length, 10);
 });
 
 test("nenhum dado pessoal vira parâmetro: e-mail, espaço e texto longo são descartados (FR-078)", () => {

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildMeta, ogImageFor, OG_HEIGHT, OG_WIDTH } from "../src/seo/meta.ts";
-import { breadcrumbs, faqPage, organization, serializeJsonLd, videoGame, webSite } from "../src/seo/jsonld.ts";
+import { breadcrumbs, faqPage, organization, serializeJsonLd, serviceJsonLd, videoGame, webSite } from "../src/seo/jsonld.ts";
 import { robotsTxt } from "../src/seo/robots.ts";
 import type { SiteConfig } from "../src/config.ts";
 
@@ -38,6 +38,14 @@ test("Organization e WebSite só trazem o que o site mostra; sameAs só com perf
   const withSocial = organization({ ...site, social: [{ label: "x", url: "https://example.com/p" }, { label: "y", url: " " }] });
   assert.deepEqual(withSocial["sameAs"], ["https://example.com/p"]);
   assert.equal(webSite(site, "en")["inLanguage"], "en");
+  const fullOrg = organization({ ...site, whatsapp: "5511999999999", foundingYear: "2014", areaServed: "Brasil" });
+  assert.equal(fullOrg["telephone"], "+5511999999999");
+  assert.equal(fullOrg["foundingDate"], "2014");
+  assert.equal(fullOrg["areaServed"], "Brasil");
+  const svc = serviceJsonLd({ name: "Sites", description: "d", url: "https://x/s/", serviceType: "Web Development", provider: site, areaServed: "Brasil" });
+  assert.equal(svc["@type"], "Service");
+  assert.equal(svc["serviceType"], "Web Development");
+  assert.equal(svc["areaServed"], "Brasil");
 });
 
 test("VideoGame + MobileApplication: sem ofertas antes do lançamento, com as lojas depois (AC-073)", () => {

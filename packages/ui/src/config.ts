@@ -38,4 +38,15 @@ export interface SiteConfig {
   razaoSocial?: string;
   cnpj?: string;
   social?: { label: string; url: string }[];
+  /** Melhorias opcionais da Tech (sem afetar a Games). */
+  headerCta?: { path: string; label: Record<Lang, string> };
+  stickyHeader?: boolean;
+  compactLang?: boolean;
+  leadEndpoint?: string;
+  foundingYear?: string;
+  areaServed?: string;
+  footerTagline?: Record<Lang, string>;
+  footerServices?: { slug: string; label: Record<Lang, string> }[];
+  footerCase?: { path: string; label: Record<Lang, string> };
+  gamesLink?: { url: string; label: Record<Lang, string> };
 }

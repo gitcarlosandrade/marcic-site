@@ -29,6 +29,13 @@ test("nunca unsafe-*, curinga nem data: em script, e nada de *.google.com", () =
   }
 });
 
+test("com medição e leadEndpoint, adiciona origem de captação ao connect-src e form-action", () => {
+  const csp = buildCsp({ measurement: true, leadOrigin: "https://leads.example.test" });
+  const dir = Object.fromEntries(csp.split("; ").map((d) => [d.split(" ")[0], d.split(" ").slice(1)]));
+  assert.deepEqual(dir["connect-src"], ["'self'", ...GOOGLE_CONNECT_HOSTS, "https://leads.example.test"]);
+  assert.deepEqual(dir["form-action"], ["https://leads.example.test"]);
+});
+
 test("o identificador vem da propriedade do modo; vazio desliga; formato inválido derruba o build (AC-091)", () => {
   const cfg = { evaluation: "G-EVAL123456", production: "G-PROD123456" };
   assert.equal(measurementIdFor(cfg, "evaluation"), "G-EVAL123456");

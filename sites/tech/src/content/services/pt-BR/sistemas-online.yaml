@@ -1,19 +1,38 @@
 status: "approved"
 title: "Sistemas online sob medida para empresas — Marcic Tech"
-description: "A Marcic Tech cria sistemas online sob medida para reunir cadastros, pedidos, agendas e relatórios num só lugar, sem planilhas espalhadas."
+description: "Criamos sistemas web e software sob medida para substituir planilhas espalhadas e reunir pedidos, cadastros, agendas e relatórios."
 id: "platforms"
 name: "Sistemas online"
+serviceType: "Desenvolvimento de sistemas web e software sob medida"
 hero:
-  kicker: "Sistemas online"
+  kicker: "Sistemas web sob medida"
   title: "Tudo o que a empresa faz, *num só lugar*."
-  lead: "Criamos sistemas online sob medida para reunir cadastros, pedidos, agendas e relatórios num só lugar, acessível pelo navegador, sem depender de planilhas espalhadas."
-  cta: "Falar sobre este serviço"
+  lead: "Desenvolvemos sistemas online sob medida para reunir cadastros, pedidos, agendas e relatórios no navegador, eliminando planilhas espalhadas e retrabalho diário."
+  cta: "Orçar sistema sob medida"
 problem:
   title: "O problema que resolvemos"
-  text: "As informações ficam espalhadas em planilhas e ferramentas que não conversam entre si. Cada pessoa tem uma versão diferente, refazer o mesmo trabalho vira rotina e achar um dado leva tempo."
+  text: "As informações da empresa ficam espalhadas em planilhas e ferramentas que não conversam entre si. Cada pessoa guarda uma versão diferente, digitar o mesmo dado duas vezes vira rotina e fechar um relatório simples leva horas."
 when:
   title: "Quando faz sentido"
-  text: "Quando a rotina da empresa depende de cadastros, pedidos, agendas ou relatórios feitos à mão, e o trabalho cresce mais rápido do que a equipe consegue acompanhar."
+  text: "Quando a operação depende de planilhas críticas, pedidos por mensagem ou aprovações manuais que geram erros, atrasos e impedem a equipe de atender mais clientes."
+scenarios:
+  title: "Exemplos de sistemas sob medida"
+  items:
+    - title: "Gestão de pedidos, estoque e ordens"
+      text: "Acompanhe cada etapa do pedido com histórico completo, status por responsável e alertas de prazo."
+    - title: "Agendas, contratos e faturamento"
+      text: "Centralize clientes, vencimentos e comissões sem depender de fórmulas frágeis em planilhas."
+    - title: "Portais B2B para clientes ou parceiros"
+      text: "Ofereça acesso seguro para clientes consultarem pedidos, documentos e chamados sem ligar para a equipe."
+deliverables:
+  title: "O que você recebe no projeto"
+  items:
+    - "Sistema web acessado pelo navegador no computador ou celular, sem instalar nada"
+    - "Controle de usuários e permissões por função dentro da empresa"
+    - "Importação dos dados atuais para aproveitar planilhas e cadastros existentes"
+    - "Relatórios e painéis operacionais claros para decisões rápidas"
+    - "Integração (ligação automática) com outras ferramentas que sua empresa já usa"
+    - "Código-fonte (todas as instruções do sistema) entregue sem mensalidade obrigatória por usuário"
 steps:
   title: "Como trabalhamos"
   items:
@@ -35,14 +54,15 @@ faq:
     - q: "Dá para aproveitar as planilhas que já temos?"
       a: "Em geral, sim: ajudamos a levar para o sistema os dados que já existem."
     - q: "Quanto custa e quanto tempo leva?"
-      a: "Depende do que o sistema precisa fazer. Depois de uma conversa pelo WhatsApp, enviamos uma estimativa por escrito."
+      a: "Depende do que o sistema precisa fazer. Depois de uma conversa pelo diagnóstico, enviamos uma estimativa por escrito."
     - q: "E se a empresa crescer ou mudar o jeito de trabalhar?"
       a: "O sistema pode receber novas funções. Combinamos como fazer isso para que você não fique parado."
 contact:
   title: "Vamos conversar"
-  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos pelo WhatsApp, sem compromisso."
+  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos em até 1 dia útil, sem compromisso."
   subject: "Quero conversar sobre um sistema online"
 breadcrumbs:
   label: "Trilha de navegação"
   services: "Serviços"
 allServices: "Ver os outros serviços"
+relatedTitle: "Conheça também outros serviços"

@@ -14,7 +14,7 @@ interface Props {
 }
 const { site, lang, alternates, hideSwitcher = false } = Astro.props;
 ---
-<header class="site-header">
+<header class={`site-header${site.stickyHeader ? " site-header--sticky" : ""}`}>
   <div class="site-header__inner">
     <Logo name={site.name} href={localizedPath(lang, "/")} brand={site.id} variant={site.symbol} />
     {site.nav.length > 0 && (
@@ -26,6 +26,11 @@ const { site, lang, alternates, hideSwitcher = false } = Astro.props;
         </ul>
       </nav>
     )}
-    {!hideSwitcher && <LanguageSwitcher current={lang} alternates={alternates} />}
+    {!hideSwitcher && <LanguageSwitcher current={lang} alternates={alternates} compact={site.compactLang} />}
+    {site.headerCta && (
+      <a class="btn btn--primary site-header__cta" href={localizedPath(lang, site.headerCta.path)}>
+        {site.headerCta.label[lang]}
+      </a>
+    )}
   </div>
 </header>

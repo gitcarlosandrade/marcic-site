@@ -19,6 +19,7 @@ concurrency:
 
 env:
   ASTRO_TELEMETRY_DISABLED: "1"
+  MARCIC_LEAD_ENDPOINT: ${{ vars.MARCIC_LEAD_ENDPOINT }}
 
 jobs:
   build:

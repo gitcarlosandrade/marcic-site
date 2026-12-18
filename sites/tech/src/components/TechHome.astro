@@ -1,36 +1,37 @@
 ---
 import { getCollection, getEntry } from "astro:content";
 import Base from "@marcic/ui/layouts/Base.astro";
-import Hero from "@marcic/ui/components/Hero.astro";
+import SplitText from "@marcic/ui/components/SplitText.astro";
 import Section from "@marcic/ui/components/Section.astro";
 import Button from "@marcic/ui/components/Button.astro";
-import { trackAttrs } from "@marcic/ui/lib/track-attrs.ts";
-import { whatsappLink } from "@marcic/ui/lib/whatsapp.ts";
-import ServiceItem from "@marcic/ui/components/ServiceItem.astro";
 import CaseBand from "@marcic/ui/components/CaseBand.astro";
 import PhoneFan from "@marcic/ui/components/PhoneFan.astro";
-import ContactBlock from "@marcic/ui/components/ContactBlock.astro";
+import HeroArchCard from "./HeroArchCard.astro";
+import HeroDiagnosticBar from "./HeroDiagnosticBar.astro";
+import LeadDiagnostic from "./LeadDiagnostic.astro";
+import { trackAttrs } from "@marcic/ui/lib/track-attrs.ts";
 import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
 import { localizedPath, type Lang } from "@marcic/ui/i18n/lang.ts";
 import "../styles/theme.css";
+import "../styles/tech.css";
 import { site } from "../site.ts";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const id = contentId(lang, "home");
 const page = requireEntry(await getEntry("home", id), id).data;
-const mail = () => whatsappLink(site, lang);
-// A linha de cada serviço leva à página dele: o nome do arquivo de conteúdo (igual nos três idiomas) é o endereço.
-const serviceSlug = new Map((await getCollection("services")).filter((e) => e.id.startsWith(`${lang.toLowerCase()}/`)).map((e) => [e.data.id, e.id.split("/")[1]]));
+
+const serviceSlug = new Map(
+  (await getCollection("services"))
+    .filter((e) => e.id.startsWith(`${lang.toLowerCase()}/`))
+    .map((e) => [e.data.id, e.id.split("/")[1]]),
+);
 const servicePath = (serviceId: string) => {
   const slug = serviceSlug.get(serviceId);
   if (!slug) throw new Error(`Falta a página do serviço "${serviceId}" (services/${lang}/).`);
   return localizedPath(lang, `/servicos/${slug}/`);
 };
-// A Marcic Games é outro site: o idioma segue o do visitante.
-// Com medição ligada, "sem cookies nem análise" deixa de ser verdade: vale o resumo da nota de privacidade (FR-079).
-const noteId = contentId(lang, "privacy");
-const note = site.measurementId ? requireEntry(await getEntry("privacy", noteId), noteId).data : undefined;
+
 const gamesUrl = `${new URL(localizedPath(lang, "/"), "https://games.marcic.tech").href}`;
 const fileLang = lang === "pt-BR" ? "pt" : lang;
 const altAt = (alts: string[], i: number) => {
@@ -38,7 +39,6 @@ const altAt = (alts: string[], i: number) => {
   if (v === undefined) throw new Error(`Falta o texto alternativo ${i + 1} (${lang}).`);
   return v;
 };
-// As três telas do caso (duelo, chefes, vitória), na língua da página.
 const shots = ["01_duelo", "02_chefes", "05_vitoria"].map((scene, i) => ({
   src: `/img/picoorb/${scene}_${fileLang}_720.webp`,
   srcset: `/img/picoorb/${scene}_${fileLang}_360.webp 360w, /img/picoorb/${scene}_${fileLang}_720.webp 720w`,
@@ -46,36 +46,120 @@ const shots = ["01_duelo", "02_chefes", "05_vitoria"].map((scene, i) => ({
   width: 720,
   height: 1564,
 }));
+
+const serviceOptions = page.services.items.map((s) => ({ id: s.id, label: s.name }));
 ---
 <Base site={site} lang={lang} title={page.title} description={page.description} path="/">
-  <div class="container">
-    <Hero split kicker={page.hero.kicker} title={page.hero.title} lead={page.hero.lead}>
-      <Button href={mail()} variant="primary" track={trackAttrs("contact_click", { channel: "whatsapp" })}>{page.hero.cta}</Button>
-    </Hero>
-  </div>
+  <section class="tech-stage" aria-labelledby="hero-title">
+    <div class="tech-stage__horizon" data-parallax aria-hidden="true">
+      <svg viewBox="0 0 1440 520" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="svg-stroke-muted" d="M0 410 C 340 310, 620 460, 980 350 C 1180 290, 1320 340, 1440 310" />
+        <path class="svg-stroke-brand" d="M0 455 C 380 375, 720 495, 1080 390 C 1260 338, 1360 368, 1440 350" />
+      </svg>
+    </div>
+
+    <div class="container">
+      <div class="tech-hero__grid">
+        <div class="tech-hero__copy">
+          <p class="tech-kicker">{page.hero.kicker}</p>
+          <SplitText tag="h1" id="hero-title" text={page.hero.title} immediate />
+          <p class="tech-hero__lead">{page.hero.lead}</p>
+          <div class="hero__actions">
+            <Button href="#diagnostico" variant="primary" track={trackAttrs("contact_click", { service: "general", channel: "diagnostic", placement: "hero" })}>
+              {page.hero.cta}
+            </Button>
+            <Button href="#servicos" variant="secondary">
+              {page.hero.secondaryCta}
+            </Button>
+          </div>
+          <p class="tech-hero__note">{page.hero.trustNote}</p>
+        </div>
+
+        <HeroArchCard badge={page.hero.preview.badge} title={page.hero.preview.title} items={page.hero.preview.items} />
+      </div>
+
+      <HeroDiagnosticBar
+        formLabel={page.diagnostic.quickFormLabel}
+        serviceLabel={page.diagnostic.quickServiceLabel}
+        stageLabel={page.diagnostic.quickStageLabel}
+        ctaLabel={page.diagnostic.quickCta}
+        services={serviceOptions}
+        stages={page.diagnostic.stages}
+      />
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label={page.about.eyebrow}>
+    <ul class="trust-strip__list">
+      {page.trustMetrics.map((m) => (
+        <li class="trust-strip__item">
+          <strong class="trust-strip__value">{m.value}</strong>
+          <span class="trust-strip__label">{m.label}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <Section id="servicos" title={page.services.title} split>
-    <p data-reveal>{page.services.intro}</p>
-    <ol class="service-list">
-      {page.services.items.map((s) => (
-        <ServiceItem name={s.name} href={servicePath(s.id)} problemLabel={page.services.problemLabel} problem={s.problem} whenLabel={page.services.whenLabel} when={s.when} />
+    <p class="section-intro" data-reveal>{page.services.intro}</p>
+    <ol class="chapter-list">
+      {page.services.items.map((s, idx) => (
+        <li class="chapter-item">
+          <div class="chapter-item__head">
+            <span class="chapter-item__num">{String(idx + 1).padStart(2, "0")}</span>
+            <h3 class="chapter-item__name">
+              <a href={servicePath(s.id)} {...trackAttrs("service_select", { service: s.id, placement: "home" })}>{s.name}</a>
+            </h3>
+          </div>
+          <dl class="chapter-item__body">
+            <dt>{page.services.problemLabel}</dt>
+            <dd>{s.problem}</dd>
+            <dt>{page.services.whenLabel}</dt>
+            <dd>{s.when}</dd>
+          </dl>
+          <span class="chapter-item__more" aria-hidden="true">
+            {page.services.moreLabel} <span class="chapter-item__arrow">→</span>
+          </span>
+        </li>
       ))}
     </ol>
   </Section>
+
+  <Section id="processo" title={page.process.title} tone="sunken" split>
+    <p class="section-intro" data-reveal>{page.process.intro}</p>
+    <ol class="process-grid">
+      {page.process.steps.map((step) => (
+        <li class="process-card" data-reveal>
+          <h3 class="process-card__title">{step.title}</h3>
+          <p class="process-card__text">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
   <CaseBand id="produtos" eyebrow={page.products.eyebrow} title={page.products.caseTitle} facts={page.products.facts}>
     <p slot="text">{page.products.intro}</p>
-    <Button slot="actions" href={localizedPath(lang, "/casos/picoorb/")} variant="secondary">{page.products.caseLabel}</Button>
-    <Button slot="actions" href={gamesUrl} variant="accent" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.products.linkLabel}</Button>
+    <Button slot="actions" href={localizedPath(lang, "/casos/picoorb/")} variant="primary">{page.products.caseLabel}</Button>
+    <Button slot="actions" href={gamesUrl} variant="secondary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.products.linkLabel}</Button>
     <PhoneFan shots={shots} sizes="(min-width: 600px) 15.5rem, 42vw" />
   </CaseBand>
-  <Section id="quem-somos" title={page.about.title} split>
-    <p class="about__statement" data-reveal>{page.about.text}</p>
+
+  <Section id="quem-somos" title={page.about.title} tone="sunken" split>
+    <div class="about-grid">
+      <div class="about-grid__narrative" data-reveal>
+        <p class="about__statement">{page.about.text}</p>
+        <p class="about-grid__body">{page.about.body}</p>
+      </div>
+      <dl class="about-facts" data-reveal>
+        {page.about.facts.map((fact) => (
+          <div class="about-facts__row">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   </Section>
-  <Section id="privacidade" title={page.privacy.title} tone="sunken">
-    {note ? (
-      <div class="prose"><p>{note.summary} <a href={localizedPath(lang, "/privacidade/")}>{note.summaryLink}</a></p></div>
-    ) : (
-      <div class="prose"><p>{page.privacy.text}</p></div>
-    )}
-  </Section>
-  <ContactBlock site={site} lang={lang} intro={page.contact.intro} title={page.contact.title} />
+
+  <LeadDiagnostic site={site} lang={lang} services={serviceOptions} content={page.diagnostic} placement="home_contact" />
 </Base>

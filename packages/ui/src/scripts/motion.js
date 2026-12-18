@@ -20,15 +20,16 @@ if (reduceQuery.matches || !("IntersectionObserver" in window)) {
 } else {
   const io = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (entry.isIntersecting) { show(entry.target); io.unobserve(entry.target); }
+      if (entry.isIntersecting || entry.boundingClientRect.top < 0) { show(entry.target); io.unobserve(entry.target); }
     }
-  }, { threshold: 0.12 });
+  }, { threshold: 0.08 });
   revealables.forEach((el) => io.observe(el));
 }
 
 /* ---------- Rolagem: barra de progresso e abertura das telas (um único ouvinte, uma conta por quadro) ---------- */
 const bar = document.querySelector("[data-scroll-progress]");
 const fans = [...document.querySelectorAll("[data-phone-fan]")];
+const parallaxEls = [...document.querySelectorAll("[data-parallax]")];
 let scrollQueued = false;
 function onScroll() {
   if (scrollQueued || reduceQuery.matches) return;
@@ -40,9 +41,12 @@ function onScroll() {
       const span = fan.getAttribute("data-phone-fan") === "row" ? 0.9 : 0.8;
       fan.style.setProperty("--p", openProgress(fan.getBoundingClientRect().top, innerHeight, span).toFixed(3));
     }
+    for (const p of parallaxEls) {
+      p.style.setProperty("--p", openProgress(p.getBoundingClientRect().top, innerHeight, 1.4).toFixed(3));
+    }
   });
 }
-if (bar || fans.length) {
+if (bar || fans.length || parallaxEls.length) {
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll, { passive: true });
   onScroll();
@@ -144,6 +148,7 @@ function applyReduce() {
     if (duel) duel.querySelector("[data-orb]").style.transform = "";
     if (bar) bar.style.transform = "scaleX(0)";
     fans.forEach((fan) => fan.style.removeProperty("--p"));
+    parallaxEls.forEach((p) => p.style.removeProperty("--p"));
     revealables.forEach(show);
   } else {
     onScroll();

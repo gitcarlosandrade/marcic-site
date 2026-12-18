@@ -1,19 +1,38 @@
 status: "approved"
-title: "Custom mobile apps — Marcic Tech"
-description: "Marcic Tech builds custom iPhone and Android apps for your business, from design to publishing in the app stores."
+title: "Custom iOS & Android mobile apps — Marcic Tech"
+description: "Custom mobile app development for iPhone and Android: from screen design to App Store and Google Play launch for customers and field teams."
 id: "apps"
 name: "Mobile apps"
+serviceType: "Custom iOS and Android mobile app development"
 hero:
-  kicker: "Mobile apps"
+  kicker: "iOS & Android mobile apps"
   title: "Your business *in the pocket* of customers and team."
-  lead: "We build iPhone and Android apps, from design to publishing in the stores, so customers and team can do on their phones what they now do with spreadsheets, messages or paper."
-  cta: "Talk about this service"
+  lead: "We build custom iPhone and Android apps, from screen design to store publishing, so customers and teams can handle on mobile what still runs on spreadsheets or chat."
+  cta: "Request an app estimate"
 problem:
   title: "The problem we solve"
-  text: "Your customers or your team need something in their pocket, and today that is handled with spreadsheets, messages or paper. Orders get lost, information is scattered and every service takes longer than it should."
+  text: "Your customers or your team need something in their pocket, and today that is handled with spreadsheets, chat messages or paper. Orders get lost, updates take too long to reach the office and every request takes more time than it should."
 when:
   title: "When it makes sense"
-  text: "When you want customers to place orders, book or track something straight from their phone, or when a field team needs to record and look up information without going back to the office."
+  text: "When you want customers to place orders, book or track progress straight from their phone, or when a field team needs to record visits, photos and reports without returning to the office."
+scenarios:
+  title: "Where a custom mobile app pays off"
+  items:
+    - title: "Recurring orders and bookings"
+      text: "Customers reorder or schedule appointments in a few taps, with full history and timely alerts."
+    - title: "Field teams and inspections"
+      text: "Technicians and sales reps log visits and photos from the phone, syncing directly with your web portal."
+    - title: "Branded customer portal"
+      text: "Let clients follow deliveries, documents, invoices or project milestones in a clean branded experience."
+deliverables:
+  title: "What you get with the project"
+  items:
+    - "Native-feel app for iPhone (iOS) and Android tailored to your brand"
+    - "Web admin panel to manage users, orders and content"
+    - "Interactive screen prototype approved by you before development"
+    - "Guided publishing under your Apple App Store and Google Play accounts"
+    - "Protected user accounts and integration (automated link) with your current tools"
+    - "Source code (all app instructions) delivered in your company's name"
 steps:
   title: "How we work"
   items:
@@ -35,14 +54,15 @@ faq:
     - q: "Do I need to know about technology to hire you?"
       a: "No. We explain every decision in plain language and only ask for what you already know: how your business works."
     - q: "How much does it cost and how long does it take?"
-      a: "It depends on what the app must do. After a conversation on WhatsApp, we send a written estimate."
+      a: "It depends on what the app must do. After a quick assessment conversation, we send a written estimate."
     - q: "What if I need to change something after it is published?"
       a: "We can adjust it and publish new versions. We agree on follow-up after launch as part of the project."
 contact:
   title: "Let's talk"
-  text: "Tell us in a few words what you need. We read every message and answer on WhatsApp, no strings attached."
+  text: "Tell us in a few words what you need. We reply within 1 business day, no strings attached."
   subject: "I would like to talk about an app"
 breadcrumbs:
   label: "Breadcrumb"
   services: "Services"
 allServices: "See the other services"
+relatedTitle: "Explore our other services"

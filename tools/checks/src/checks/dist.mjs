@@ -49,11 +49,16 @@ export function auditPage(file, html, origin, { noindex = false } = {}) {
   const cspValue = csp ? attr(csp, "content") ?? "" : "";
   // Medição ligada nesta página = o <meta name="marcic-ga"> existe (ADR-0010: a CSP muda junto com ela).
   const measured = metas.some((m) => attr(m, "name") === "marcic-ga");
+  const leadMeta = metas.find((m) => attr(m, "name") === "marcic-lead");
+  let leadOrigin;
+  if (leadMeta) {
+    try { leadOrigin = new URL(attr(leadMeta, "content") ?? "").origin; } catch { P("meta marcic-lead inválida"); }
+  }
   if (!csp) P("falta a política CSP (meta)");
   else {
     if (!/script-src 'self'/.test(cspValue)) P("CSP sem `script-src 'self'`");
     if (/unsafe-inline|unsafe-eval/.test(cspValue)) P("CSP permite código em linha");
-    const expected = buildCsp({ measurement: measured });
+    const expected = buildCsp({ measurement: measured, leadOrigin });
     if (cspValue !== expected) P(`CSP diverge da esperada (${measured ? "com" : "sem"} medição): "${cspValue}"`);
   }
   const hasBanner = /\bdata-consent-banner\b/.test(html);

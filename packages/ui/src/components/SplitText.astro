@@ -4,15 +4,15 @@
 // script ou com movimento reduzido, aparece parado. `*trecho*` marca ênfase (vira <em>).
 import { parseEmphasis } from "../lib/motion.js";
 
-interface Props { text: string; tag?: "h1" | "h2" | "h3"; class?: string; id?: string }
-const { text, tag: Tag = "h2", class: extra, id } = Astro.props;
+interface Props { text: string; tag?: "h1" | "h2" | "h3"; class?: string; id?: string; immediate?: boolean }
+const { text, tag: Tag = "h2", class: extra, id, immediate = false } = Astro.props;
 const parts = parseEmphasis(text).map((part) => ({
   em: part.em,
   // Mantém os espaços como texto comum entre as palavras (quebra de linha natural).
   tokens: part.text.split(/(\s+)/).filter((t) => t.length > 0).map((t) => ({ word: !/^\s+$/.test(t), t })),
 }));
 ---
-<Tag id={id} class:list={["split", extra]} data-split>
+<Tag id={id} class:list={["split", immediate && "in", extra]} data-split={immediate ? undefined : ""}>
   {parts.map((part) => {
     const words = part.tokens.map((tok) => tok.word ? <span class="w"><span>{tok.t}</span></span> : " ");
     return part.em ? <em>{words}</em> : words;

@@ -1,19 +1,38 @@
 status: "approved"
-title: "Criação de sites para empresas — Marcic Tech"
-description: "A Marcic Tech cria sites rápidos e fáceis de atualizar para apresentar a sua empresa, mostrar seus serviços e receber contatos."
+title: "Criação de sites rápidos para empresas — Marcic Tech"
+description: "Criamos sites institucionais rápidos, preparados para o Google e pensados para transformar visitantes em contatos no WhatsApp e e-mail."
 id: "sites"
 name: "Sites"
+serviceType: "Criação de sites empresariais e páginas de conversão"
 hero:
-  kicker: "Sites"
-  title: "Um site que *apresenta bem* a sua empresa."
-  lead: "Criamos sites rápidos, claros e fáceis de atualizar, para apresentar a empresa, mostrar o que você faz e receber contatos de quem procura por você."
-  cta: "Falar sobre este serviço"
+  kicker: "Sites para empresas"
+  title: "Um site que *apresenta bem* e gera contatos."
+  lead: "Criamos sites rápidos, claros e preparados para o Google, para apresentar sua empresa com autoridade, explicar seus serviços e receber pedidos de orçamento."
+  cta: "Pedir proposta para site"
 problem:
   title: "O problema que resolvemos"
-  text: "A sua empresa não aparece bem na internet, ou o site atual é lento, antigo ou difícil de mudar. Quem procura por você não encontra o que precisa e desiste antes de entrar em contato."
+  text: "A sua empresa não passa confiança na internet, ou o site atual é lento no celular, confuso e difícil de atualizar. Quem busca pelo seu serviço fecha a aba antes mesmo de entender o que você resolve."
 when:
   title: "Quando faz sentido"
-  text: "Quando você quer um endereço na internet para apresentar a empresa, mostrar seus serviços e receber contatos, ou quando o site atual não combina mais com o seu negócio."
+  text: "Quando você quer uma presença online à altura do seu trabalho para atrair clientes pelo Google e por indicações, ou quando precisa substituir um site antigo que já não representa o negócio."
+scenarios:
+  title: "O que um bom site destrava"
+  items:
+    - title: "Site institucional de alta confiança"
+      text: "Apresente serviços, diferenciais e provas reais para decisores aprovarem sua empresa rapidamente."
+    - title: "Páginas pensadas para o Google"
+      text: "Estrutura clara por serviço para responder exatamente ao que seu cliente pesquisa na internet."
+    - title: "Captação organizada de contatos"
+      text: "Botões claros, formulário guiado e WhatsApp com contexto para reduzir curiosos e qualificar pedidos."
+deliverables:
+  title: "O que você recebe no projeto"
+  items:
+    - "Layout sob medida funcionando bem em telas pequenas e computadores"
+    - "Carregamento ultrarrápido com otimização técnica de imagens e textos"
+    - "Estrutura preparada para buscadores (títulos, descrições e mapa do site)"
+    - "Captação configurada com formulário, WhatsApp e rastreamento respeitando a LGPD"
+    - "Apoio na organização e redação dos textos em linguagem clara"
+    - "Publicação no seu domínio com instruções simples para atualizações futuras"
 steps:
   title: "Como trabalhamos"
   items:
@@ -37,12 +56,13 @@ faq:
     - q: "Consigo atualizar o site sozinho depois?"
       a: "Combinamos isso no começo: ou ensinamos você a atualizar, ou cuidamos das mudanças por você."
     - q: "Quanto custa e quanto tempo leva?"
-      a: "Depende do tamanho do site. Depois de uma conversa pelo WhatsApp, enviamos uma estimativa por escrito."
+      a: "Depende do tamanho do site. Depois de uma conversa pelo diagnóstico, enviamos uma estimativa por escrito."
 contact:
   title: "Vamos conversar"
-  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos pelo WhatsApp, sem compromisso."
+  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos em até 1 dia útil, sem compromisso."
   subject: "Quero conversar sobre um site"
 breadcrumbs:
   label: "Trilha de navegação"
   services: "Serviços"
 allServices: "Ver os outros serviços"
+relatedTitle: "Conheça também outros serviços"

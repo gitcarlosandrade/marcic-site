@@ -1,0 +1,33 @@
+---
+interface Option { id: string; label: string }
+interface Props {
+  formLabel: string;
+  serviceLabel: string;
+  stageLabel: string;
+  ctaLabel: string;
+  services: Option[];
+  stages: Option[];
+}
+const { formLabel, serviceLabel, stageLabel, ctaLabel, services, stages } = Astro.props;
+---
+<div class="diag-bar">
+  <form class="diag-bar__form" action="#diagnostico" method="get" data-quick-diag aria-label={formLabel}>
+    <div class="diag-bar__field">
+      <label for="quick-service">{serviceLabel}</label>
+      <select id="quick-service" name="servico">
+        {services.map((s) => (
+          <option value={s.id}>{s.label}</option>
+        ))}
+      </select>
+    </div>
+    <div class="diag-bar__field">
+      <label for="quick-stage">{stageLabel}</label>
+      <select id="quick-stage" name="momento">
+        {stages.map((st) => (
+          <option value={st.id}>{st.label}</option>
+        ))}
+      </select>
+    </div>
+    <button type="submit" class="btn btn--primary diag-bar__submit">{ctaLabel}</button>
+  </form>
+</div>

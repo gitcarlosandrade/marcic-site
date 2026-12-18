@@ -1,19 +1,38 @@
 status: "approved"
-title: "Replace old systems with modern ones — Marcic Tech"
-description: "Marcic Tech replaces your company's old system with a modern one, without stopping operations and keeping the data you already have."
+title: "Replace legacy systems with zero downtime — Marcic Tech"
+description: "We modernize and replace outdated company systems with modern software, migrating all existing data without stopping your operations."
 id: "migration"
 name: "Replacing old systems"
+serviceType: "Modernization and replacement of aging business systems"
 hero:
-  kicker: "Replacing old systems"
+  kicker: "Zero-downtime modernization"
   title: "From the old system to the new one, *without stopping the company*."
-  lead: "We replace your company's old system with a modern one, carrying over the data you already have and without stopping operations during the change."
-  cta: "Talk about this service"
+  lead: "We replace your company's aging system with a modern platform, carrying over historical data safely and keeping operations running throughout the switch."
+  cta: "Assess system replacement"
 problem:
   title: "The problem we solve"
-  text: "The current system is old, few people know how to work on it and nobody wants to risk changing it. Every adjustment is slow and expensive, and the risk of stopping the company keeps the switch postponed year after year."
+  text: "The current system has grown slow, costly to maintain and almost nobody knows how it works inside. Every small change risks breaking daily operations, so replacement gets postponed year after year."
 when:
   title: "When it makes sense"
-  text: "When the system still works but is getting expensive to maintain, slow or hard to adapt. The goal is to replace the old one with a modern one without stopping the company."
+  text: "When outdated software slows down growth, depends on obsolete hardware or vanished vendors, yet you cannot risk losing historical records or halting customer service."
+scenarios:
+  title: "How we modernize aging software"
+  items:
+    - title: "Old desktop software to the web"
+      text: "Move tools locked to local office PCs into a modern browser platform accessible securely anywhere."
+    - title: "Undocumented systems without support"
+      text: "We document business rules directly alongside the staff using the tool today."
+    - title: "Parallel cutover with verification"
+      text: "The old system stays live until the new one is verified against real records by your team."
+deliverables:
+  title: "What you get with the project"
+  items:
+    - "Full mapping of routines and rules executed by the current software"
+    - "Phased transition plan by module to minimize operational risk"
+    - "Historical data transfer and side-by-side verification before switching"
+    - "Practical team training for a smooth transition on cutover day"
+    - "Close engineering support during the first days on the new system"
+    - "Documented source code (all system instructions) owned by your company"
 steps:
   title: "How we work"
   items:
@@ -37,12 +56,13 @@ faq:
     - q: "Will the team have to learn everything again?"
       a: "We try to keep what already works well and explain what changes, so adapting is smooth."
     - q: "How much does it cost and how long does it take?"
-      a: "It depends on the size of the current system. After a conversation on WhatsApp, we send a written estimate."
+      a: "It depends on the size of the current system. After a quick assessment conversation, we send a written estimate."
 contact:
   title: "Let's talk"
-  text: "Tell us in a few words what you need. We read every message and answer on WhatsApp, no strings attached."
+  text: "Tell us in a few words what you need. We reply within 1 business day, no strings attached."
   subject: "I would like to talk about replacing an old system"
 breadcrumbs:
   label: "Breadcrumb"
   services: "Services"
 allServices: "See the other services"
+relatedTitle: "Explore our other services"

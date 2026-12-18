@@ -1,19 +1,38 @@
 status: "approved"
 title: "Aplicativos para celular sob medida — Marcic Tech"
-description: "A Marcic Tech cria aplicativos para iPhone e Android sob medida para a sua empresa: do desenho à publicação nas lojas."
+description: "Desenvolvimento de aplicativos iOS e Android sob medida para empresas: do desenho das telas à publicação na App Store e Google Play."
 id: "apps"
 name: "Aplicativos para celular"
+serviceType: "Desenvolvimento de aplicativos móveis iOS e Android"
 hero:
-  kicker: "Aplicativos para celular"
+  kicker: "Aplicativos iOS e Android"
   title: "Seu negócio *no bolso* de clientes e equipe."
-  lead: "Criamos aplicativos para iPhone e Android, do desenho à publicação nas lojas, para clientes e equipe fazerem pelo celular o que hoje fazem por planilha, mensagem ou papel."
-  cta: "Falar sobre este serviço"
+  lead: "Desenvolvemos aplicativos sob medida para iPhone e Android, do desenho das telas à publicação nas lojas, para clientes e equipes resolverem no celular o que hoje depende de planilha ou mensagem."
+  cta: "Pedir estimativa para aplicativo"
 problem:
   title: "O problema que resolvemos"
-  text: "Seus clientes ou a sua equipe precisam de algo no bolso, e hoje isso é feito por planilha, mensagem ou papel. Pedidos se perdem, informações ficam desencontradas e cada atendimento toma mais tempo do que deveria."
+  text: "Seus clientes ou sua equipe precisam resolver tarefas no celular, mas hoje tudo passa por planilhas, mensagens soltas ou papel. Pedidos se perdem, a informação demora para voltar ao escritório e cada atendimento consome mais tempo do que deveria."
 when:
   title: "Quando faz sentido"
-  text: "Quando você quer que clientes façam pedidos, agendem ou acompanhem algo direto do celular, ou quando a equipe em campo precisa registrar e consultar informações sem voltar ao escritório."
+  text: "Quando clientes precisam pedir, agendar, pagar ou acompanhar serviços direto do celular, ou quando equipes externas precisam registrar visitas, fotos e relatórios em campo sem retrabalho."
+scenarios:
+  title: "Onde um aplicativo próprio gera resultado"
+  items:
+    - title: "Pedidos e agendamentos recorrentes"
+      text: "Clientes compram ou marcam horários em poucos toques, com histórico e notificações direto no aparelho."
+    - title: "Equipe em campo e vistorias"
+      text: "Técnicos ou vendedores registram atendimentos e fotos no celular, com sincronização automática ao painel web."
+    - title: "Portal exclusivo para clientes"
+      text: "Acompanhe entregas, documentos, boletos ou evolução de projetos num ambiente simples e com a sua marca."
+deliverables:
+  title: "O que você recebe no projeto"
+  items:
+    - "Aplicativo para iPhone (iOS) e Android com a identidade da sua empresa"
+    - "Painel administrativo online para gerenciar usuários, pedidos e conteúdos"
+    - "Protótipo navegável das telas aprovado por você antes da construção"
+    - "Publicação assistida nas contas da Apple App Store e Google Play"
+    - "Contas de acesso protegidas e integração (ligação automática) com seu sistema atual"
+    - "Código-fonte (todas as instruções do aplicativo) entregue em nome da sua empresa"
 steps:
   title: "Como trabalhamos"
   items:
@@ -35,14 +54,15 @@ faq:
     - q: "Preciso saber de tecnologia para contratar?"
       a: "Não. Explicamos cada decisão em linguagem simples e só pedimos o que você já sabe: como o seu negócio funciona."
     - q: "Quanto custa e quanto tempo leva?"
-      a: "Depende do que o aplicativo precisa fazer. Depois de uma conversa pelo WhatsApp, enviamos uma estimativa por escrito."
+      a: "Depende do que o aplicativo precisa fazer. Depois de uma conversa objetiva no diagnóstico, enviamos uma estimativa por escrito."
     - q: "E se eu precisar mudar algo depois de publicado?"
       a: "Dá para ajustar e publicar novas versões. Combinamos o acompanhamento depois do lançamento junto com o projeto."
 contact:
   title: "Vamos conversar"
-  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos pelo WhatsApp, sem compromisso."
+  text: "Conte em poucas palavras o que você precisa. Lemos e respondemos em até 1 dia útil, sem compromisso."
   subject: "Quero conversar sobre um aplicativo"
 breadcrumbs:
   label: "Trilha de navegação"
   services: "Serviços"
 allServices: "Ver os outros serviços"
+relatedTitle: "Conheça também outros serviços"

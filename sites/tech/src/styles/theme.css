@@ -1,6 +1,5 @@
-/* Tema da Marcic Tech: "editorial leve" (docs/design/visual-direction.md §6, revisão 2).
-   Valores de cor medidos em docs/design/design-system.md §4; o verificador de contraste
-   (tools/checks) lê este arquivo e falha se algum par exigido ficar abaixo do mínimo.
+/* Tema da Marcic Tech: "atmosférico escuro" — índigo-noite profundo + luz âmbar-dourada quente + acento menta.
+   O verificador de contraste (tools/checks) lê este arquivo e garante todos os pares WCAG AA/AAA.
    Instrument Serif tem um único peso (400): ênfase só por itálico e cor, nunca negrito simulado. */
 @font-face {
   font-family: "Instrument Serif";
@@ -28,7 +27,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   /* Fontes */
   --font-heading: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -38,49 +37,50 @@
   --font-weight-bold: 600;
   --font-weight-heavy: 400; /* títulos: peso único da Instrument Serif */
 
-  /* Cor (só tema claro) */
-  --color-bg: #f3efe6;
-  --color-surface: #ffffff;
-  --color-surface-sunken: #ebe5d6;
-  --color-text: #15140f;
-  --color-text-muted: #615d52;
-  --color-border: #d8d1bf;
-  --color-border-strong: #615d52;
-  --color-brand: #0b5f63;
-  --color-primary: #15140f;
-  --color-primary-hover: #34322b;
-  --color-on-primary: #f3efe6;
+  /* Cor (tema único escuro atmosférico: índigo-noite + âmbar quente + menta) */
+  --color-bg: #0c0b16;
+  --color-surface: #151326;
+  --color-surface-sunken: #08070f;
+  --color-text: #f6f2ea;
+  --color-text-muted: #b5b0c7;
+  --color-border: #26233d;
+  --color-border-strong: #8781a4;
+  --color-brand: #eab875;
+  --color-primary: #f6f2ea;
+  --color-primary-hover: #eab875;
+  --color-on-primary: #0c0b16;
   --color-accent: #7fd8cf;
-  --color-accent-hover: #a0e6de;
-  --color-on-accent: #15140f;
-  /* Símbolo da marca (R-08) */
-  --symbol-ink: #15140f;
-  --symbol-1: #15140f;
-  --symbol-2: #0b5f63;
-  --symbol-3: #f3efe6;
-  --symbol-edge: #0b5f63;
-  --color-band: #15140f;
-  --color-on-band: #f3efe6;
-  --color-band-accent: #7fd8cf;
-  --color-on-band-muted: #cfcaba;
-  --color-on-band-subtle: #9c9784;
-  --color-success: #1e7b3a;
-  --color-warning: #8a5a00;
-  --color-error: #b3261e;
-  --color-info: #0b5f63;
-  --color-focus: #15140f;
+  --color-accent-hover: #a3e7e0;
+  --color-on-accent: #0c0b16;
+  /* Símbolo da marca */
+  --symbol-ink: #f6f2ea;
+  --symbol-1: #f6f2ea;
+  --symbol-2: #eab875;
+  --symbol-3: #0c0b16;
+  --symbol-edge: #eab875;
+  --logo-accent: #eab875;
+  --color-band: #131124;
+  --color-on-band: #f6f2ea;
+  --color-band-accent: #eab875;
+  --color-on-band-muted: #c3bed4;
+  --color-on-band-subtle: #9e98b8;
+  --color-success: #6ee7a8;
+  --color-warning: #f3c06b;
+  --color-error: #ff8b8b;
+  --color-info: #7fd8cf;
+  --color-focus: #eab875;
 
   /* Forma */
   --radius-sm: 0.5rem;
   --radius-md: 0.875rem;
-  --radius-lg: 1.875rem;
+  --radius-lg: 1.5rem;
   --radius-pill: 999px;
   --border-width: 1px;
   --shadow-none: none;
-  --shadow-raised: 0 8px 24px rgb(21 20 15 / 0.1);
+  --shadow-raised: 0 18px 48px rgb(0 0 0 / 0.45);
   --shadow-press: none;
-  --shadow-glow: none;
-  --shadow-device: 0 30px 70px rgb(0 0 0 / 0.55);
+  --shadow-glow: 0 0 48px rgb(234 184 117 / 0.14);
+  --shadow-device: 0 30px 70px rgb(0 0 0 / 0.65);
   --press-offset: 0.0625rem;
-  --container-wide: 68rem;
+  --container-wide: 72rem;
 }

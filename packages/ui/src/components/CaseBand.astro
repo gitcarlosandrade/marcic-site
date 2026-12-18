@@ -12,7 +12,7 @@ const { id, eyebrow, title, facts = [] } = Astro.props;
       <SplitText tag="h2" text={title} id={`${id}-title`} />
       <div class="case-band__body" data-reveal><slot name="text" /></div>
       {facts.length > 0 && <ul class="case-band__facts">{facts.map((f) => <li>{f}</li>)}</ul>}
-      <slot name="actions" />
+      <div class="case-band__actions"><slot name="actions" /></div>
     </div>
     <div class="case-band__visual"><slot /></div>
   </div>
