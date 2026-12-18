@@ -57,15 +57,12 @@ const waNum = whatsappDisplay(site.whatsapp);
   <div class="section__inner">
     <div id="diagnostico" class="diag-hub"
       data-lead-hub
-      data-whatsapp={site.whatsapp}
-      data-email={site.email}
       data-label-service={content.serviceLegend}
       data-label-stage={content.stageLegend}
       data-label-name={content.nameLabel}
       data-label-company={content.companyLabel}
       data-label-contact={content.contactLabel}
       data-label-summary={content.summaryLabel}
-      data-mail-subject={content.mailSubject}
       data-sent-title={content.sentTitle}
       data-sent-lead={content.sentLead}
       data-ready-title={content.readyTitle}
@@ -157,12 +154,6 @@ const waNum = whatsappDisplay(site.whatsapp);
           <p class="section-intro" data-diag-result-lead>{content.readyLead}</p>
           <pre class="diag-result__summary" data-diag-summary></pre>
           <div class="diag-result__actions">
-            <a class="btn btn--primary" href={waHref} rel="noopener noreferrer" data-diag-wa {...trackAttrs("contact_click", { service: defaultService, channel: "whatsapp", placement: "diagnostic" })}>
-              {content.sendWhatsappLabel}
-            </a>
-            <a class="btn btn--secondary" href={`mailto:${site.email}`} data-diag-mail {...trackAttrs("contact_click", { service: defaultService, channel: "email", placement: "diagnostic" })}>
-              {content.sendEmailLabel}
-            </a>
             <button type="button" class="btn btn--secondary" data-diag-copy>{content.copyLabel}</button>
             <button type="button" class="link-button" data-diag-reset>{content.resetLabel}</button>
           </div>

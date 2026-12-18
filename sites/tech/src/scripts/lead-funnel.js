@@ -1,7 +1,5 @@
-// Funil interativo de diagnóstico (captação autônoma com zero armazenamento local).
-// Opera em 2 modos:
-// 1) Automático via endpoint serverless (`<meta name="marcic-lead" content="https://...">`), com fallback imediato para o modo 2 se offline.
-// 2) Modo estático 100% funcional: monta o briefing estruturado e oferece envio em 1 clique por WhatsApp, E-mail ou Cópia.
+// Funil interativo de diagnóstico (captação autônoma via POST com zero armazenamento local).
+// Envia o payload estruturado para `<meta name="marcic-lead">` e exibe confirmação com protocolo e opção de cópia.
 
 function readUtm() {
   const params = new URLSearchParams(window.location.search);
@@ -11,14 +9,6 @@ function readUtm() {
     if (val) utm[key] = val;
   }
   return utm;
-}
-
-function buildWhatsappUrl(base, text) {
-  return `https://wa.me/${base}?text=${encodeURIComponent(text)}`;
-}
-
-function buildMailtoUrl(email, subject, body) {
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function initLeadFunnel(root = document) {
@@ -37,14 +27,10 @@ export function initLeadFunnel(root = document) {
   const summaryEl = hub.querySelector("[data-diag-summary]");
   const titleEl = hub.querySelector("[data-diag-result-title]");
   const leadEl = hub.querySelector("[data-diag-result-lead]");
-  const waBtn = hub.querySelector("[data-diag-wa]");
-  const mailBtn = hub.querySelector("[data-diag-mail]");
   const copyBtn = hub.querySelector("[data-diag-copy]");
   const statusEl = hub.querySelector("[data-diag-status]");
 
   const metaEndpoint = root.querySelector('meta[name="marcic-lead"]')?.getAttribute("content") || "";
-  const whatsappNumber = hub.getAttribute("data-whatsapp") || "";
-  const emailAddress = hub.getAttribute("data-email") || "";
   const lang = document.documentElement.lang || "pt-BR";
   const labelService = hub.getAttribute("data-label-service") || "Service";
   const labelStage = hub.getAttribute("data-label-stage") || "Stage";
@@ -52,7 +38,6 @@ export function initLeadFunnel(root = document) {
   const labelCompany = hub.getAttribute("data-label-company") || "Company";
   const labelContact = hub.getAttribute("data-label-contact") || "Contact";
   const labelSummary = hub.getAttribute("data-label-summary") || "Summary";
-  const mailSubject = hub.getAttribute("data-mail-subject") || "Project inquiry";
   const msgSentTitle = hub.getAttribute("data-sent-title") || "";
   const msgSentLead = hub.getAttribute("data-sent-lead") || "";
   const msgReadyTitle = hub.getAttribute("data-ready-title") || "";
@@ -95,8 +80,6 @@ export function initLeadFunnel(root = document) {
     if (summaryEl) summaryEl.textContent = text;
     if (titleEl) titleEl.textContent = sentOnline ? msgSentTitle : msgReadyTitle;
     if (leadEl) leadEl.textContent = sentOnline ? msgSentLead : msgReadyLead;
-    if (waBtn && whatsappNumber) waBtn.setAttribute("href", buildWhatsappUrl(whatsappNumber, text));
-    if (mailBtn && emailAddress) mailBtn.setAttribute("href", buildMailtoUrl(emailAddress, `${mailSubject}: ${selectedLabel("service").label}`, text));
     setStep(3);
   }
 
@@ -114,7 +97,7 @@ export function initLeadFunnel(root = document) {
 
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
-      setStep(1);
+      setStep(2);
       if (statusEl) statusEl.textContent = "";
     });
   }
