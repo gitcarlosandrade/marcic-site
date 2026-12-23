@@ -14,8 +14,8 @@ interface Props {
 const { title, lead, kicker, variant = "plain", split = false } = Astro.props;
 ---
 <div class={`hero hero--${variant}`}>
-  {kicker && <p class="hero__kicker" data-reveal={split ? "" : undefined}>{kicker}</p>}
+  {kicker && <p class="hero__kicker">{kicker}</p>}
   {split ? <SplitText tag="h1" text={title} /> : <h1>{title}</h1>}
-  <p class="hero__lead" data-reveal={split ? "" : undefined}>{lead}</p>
+  <p class="hero__lead">{lead}</p>
   <div class="hero__actions"><slot /></div>
 </div>

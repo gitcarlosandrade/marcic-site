@@ -13,8 +13,8 @@ const t = consentTexts[lang];
     <p class="consent__title" id="consent-title">{t.title}</p>
     <p class="consent__body">{t.body} <a href={localizedPath(lang, "/privacidade/")}>{t.more}</a></p>
     <div class="consent__actions">
-      <button type="button" class="btn btn--primary" data-consent-refuse>{t.refuse}</button>
-      <button type="button" class="btn btn--primary" data-consent-accept>{t.accept}</button>
+      <button type="button" class="btn btn--secondary" data-consent-refuse>{t.refuse}</button>
+      <button type="button" class="btn btn--secondary" data-consent-accept>{t.accept}</button>
     </div>
   </div>
 </section>

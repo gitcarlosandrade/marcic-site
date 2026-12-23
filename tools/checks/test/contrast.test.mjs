@@ -48,10 +48,19 @@ test("caso que falha de propósito: texto claro sobre fundo claro reprova", () =
 });
 
 test("caso que falha de propósito: token ausente é apontado", () => {
-  const css = theme("tech").replace(/--color-focus:[^;]+;/, "");
-  const r = checkTheme(css, "tech");
+  const css = theme("games").replace(/--color-focus:[^;]+;/, "");
+  const r = checkTheme(css, "games");
   assert.equal(r.ok, false);
   assert.deepEqual(r.missing, ["focus"]);
+});
+
+test("ambos os sites exigem --color-primary-edge e verificam o contraste >= 3:1", () => {
+  const missingTech = theme("tech").replace(/--color-primary-edge:[^;]+;/, "");
+  assert.deepEqual(checkTheme(missingTech, "tech").missing, ["primary-edge"]);
+  const badTech = `${theme("tech")}\n:root { --color-primary-edge: #f6f2ea; }`;
+  const r = checkTheme(badTech, "tech");
+  assert.equal(r.ok, false);
+  assert.ok(r.failures.some((f) => f.fg === "primary-edge"));
 });
 
 test("os dois temas têm identidade própria: a cor da marca é diferente (AC-044, base)", () => {

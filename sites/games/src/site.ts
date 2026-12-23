@@ -13,8 +13,10 @@ export const site: SiteConfig = {
   whatsapp: "5511974344993",
   nav: [
     { path: "/picoorb/", label: { "pt-BR": "PicoOrb", en: "PicoOrb", es: "PicoOrb" } },
+    { path: "/#estudio", label: { "pt-BR": "O Estúdio", en: "Studio", es: "Estudio" } },
     { path: "/#contato", label: { "pt-BR": "Contato", en: "Contact", es: "Contacto" } },
   ],
+  compactLang: true,
   preloadFonts: [headingFont, bodyFont],
   symbol: "a",
   noindex: releaseMode.mode === "evaluation",

@@ -26,7 +26,7 @@ export const site: SiteConfig = {
   compactLang: true,
   preloadFonts: [headingFont, headingItalic, bodyFont],
   symbol: "a",
-  scrollProgress: true,
+  scrollProgress: false,
   noindex: releaseMode.mode === "evaluation",
   ...measurementOf(measurement, releaseMode.mode, process.env["MARCIC_MEASUREMENT_ID"]),
   ...(process.env["MARCIC_LEAD_ENDPOINT"]?.trim() ? { leadEndpoint: process.env["MARCIC_LEAD_ENDPOINT"].trim() } : {}),

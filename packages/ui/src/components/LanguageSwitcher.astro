@@ -16,8 +16,9 @@ const { current, alternates, compact = false } = Astro.props;
 {compact ? (
   <nav class="lang-switcher lang-switcher--drop" aria-label={ui[current].languageNavLabel}>
     <details class="lang-drop">
-      <summary class="lang-drop__trigger" aria-label={`${ui[current].languageNavLabel}: ${LANG_LABEL[current]}`}>
+      <summary class="lang-drop__trigger">
         <span>{SHORT_LABEL[current]}</span>
+        <span class="visually-hidden"> — {LANG_LABEL[current]}</span>
         <span class="lang-drop__caret" aria-hidden="true">▾</span>
       </summary>
       <ul class="lang-drop__menu">

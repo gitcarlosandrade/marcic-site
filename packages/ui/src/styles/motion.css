@@ -10,8 +10,16 @@
 @keyframes hit { 0% { scale: 1; } 35% { scale: 1.07 0.93; } 100% { scale: 1; } }
 @keyframes pop { from { opacity: 0; transform: translateY(2.1rem) scale(0.7); } }
 @keyframes wobble { 25% { rotate: -7deg; } 75% { rotate: 7deg; } }
+@keyframes orb-boost { 0% { scale: 1; } 35% { scale: 1.26; } 100% { scale: 1; } }
+@keyframes orb-burst {
+  0% { opacity: 0; scale: 0.7; translate: -50% -20%; }
+  20% { opacity: 1; scale: 1.08; translate: -50% -65%; }
+  100% { opacity: 0; scale: 1; translate: -50% -120%; }
+}
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Transição tonal Daylight (bandas alternam data-tone em <html>) */
+  html[data-tone] body { transition: background-color 650ms var(--ease-standard), color 650ms var(--ease-standard); }
   /* Entradas (uma vez): blocos que sobem e palavras do título que entram de baixo */
   [data-reveal]:not(.in) { opacity: 0; translate: 0 2rem; animation: reveal-safety 0s 4s forwards; }
   [data-reveal] { transition: opacity var(--duration-reveal) var(--ease-standard), translate var(--duration-reveal) var(--ease-standard); }
@@ -22,6 +30,7 @@
   .boss-line__item { transition: transform var(--duration-normal) var(--ease-standard); }
   .boss-line__item:hover { transform: translateY(-0.6rem) scale(1.04); }
   .boss-line__item:hover img { animation: wobble var(--duration-slow) ease-in-out; }
+  .boss-line__btn { transition: background-color var(--duration-normal) var(--ease-standard), border-color var(--duration-normal) var(--ease-standard); }
 
   /* Laços da cena do hero (pausáveis) */
   .orb-duel__pico, .orb-duel__boss { animation: bob var(--duration-loop) ease-in-out infinite alternate; transition: transform var(--duration-normal) ease-out; }
@@ -30,7 +39,10 @@
   .orb-duel__boss { transform: translate(calc(var(--mx, 0) * var(--parallax-x)), calc(var(--my, 0) * var(--parallax-y) * -1)); }
   .orb-duel__pico.is-hit, .orb-duel__boss.is-hit { animation-name: bob, hit; animation-duration: var(--duration-loop), 340ms; animation-iteration-count: infinite, 1; animation-direction: alternate, normal; animation-timing-function: ease-in-out, var(--ease-spring); animation-delay: var(--loop-delay, 0s), 0s; }
   .stage::before { animation: rays 7s ease-in-out infinite alternate; }
-  .orb-duel__orb { transition: filter var(--duration-normal) var(--ease-standard); }
+  .orb-duel__orb { transition: filter var(--duration-normal) var(--ease-standard), scale var(--duration-fast) var(--ease-spring); }
+  .orb-duel__orb.is-boost { animation: orb-boost 280ms var(--ease-spring); }
+  .orb-duel__burst:not(.is-burst) { opacity: 0; }
+  .orb-duel__burst.is-burst { animation: orb-burst 680ms var(--ease-standard) forwards; }
 
   .motion-paused .orb-duel__pico, .motion-paused .orb-duel__boss, .motion-paused .stage::before { animation-play-state: paused; }
 }

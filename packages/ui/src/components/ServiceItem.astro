@@ -1,10 +1,20 @@
 ---
 // Linha de serviço (Tech): número, nome, problema e "quando faz sentido". O nome é o link para a página do serviço e cobre a linha inteira
 // (link esticado); no hover e no foco a linha se preenche, mas o anel de foco continua sendo o sinal de foco.
-interface Props { name: string; href: string; problemLabel: string; problem: string; whenLabel: string; when: string }
-const { name, href, problemLabel, problem, whenLabel, when } = Astro.props;
+interface Props {
+  name: string;
+  href: string;
+  problemLabel: string;
+  problem: string;
+  whenLabel: string;
+  when: string;
+  actionHref?: string;
+  actionLabel?: string;
+}
+const { name, href, problemLabel, problem, whenLabel, when, actionHref, actionLabel } = Astro.props;
+const hasActions = Boolean(actionHref && actionLabel);
 ---
-<li class="service-item">
+<li class:list={["service-item", hasActions && "service-item--actions"]}>
   <h3 class="service-item__name"><a href={href}>{name}</a></h3>
   <dl class="service-item__body">
     <dt>{problemLabel}</dt>
@@ -12,5 +22,12 @@ const { name, href, problemLabel, problem, whenLabel, when } = Astro.props;
     <dt>{whenLabel}</dt>
     <dd>{when}</dd>
   </dl>
-  <span class="service-item__arrow" aria-hidden="true">→</span>
+  {hasActions ? (
+    <div class="service-item__actions">
+      <a class="btn btn--secondary service-item__action" href={actionHref}>{actionLabel}</a>
+      <span class="service-item__arrow" aria-hidden="true">→</span>
+    </div>
+  ) : (
+    <span class="service-item__arrow" aria-hidden="true">→</span>
+  )}
 </li>

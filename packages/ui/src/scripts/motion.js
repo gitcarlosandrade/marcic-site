@@ -26,6 +26,21 @@ if (reduceQuery.matches || !("IntersectionObserver" in window)) {
   revealables.forEach((el) => io.observe(el));
 }
 
+/* ---------- Daylight tonal morphing: observa [data-band-tone] e atualiza html[data-tone] ---------- */
+const toneBands = [...document.querySelectorAll("[data-band-tone]")];
+if (toneBands.length) {
+  const setTone = (tone) => { if (tone) root.dataset.tone = tone; };
+  setTone(toneBands[0].dataset.bandTone);
+  if ("IntersectionObserver" in window) {
+    const toneObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setTone(entry.target.dataset.bandTone);
+      }
+    }, { rootMargin: "-42% 0px -42% 0px" });
+    toneBands.forEach((band) => toneObserver.observe(band));
+  }
+}
+
 /* ---------- Rolagem: barra de progresso e abertura das telas (um único ouvinte, uma conta por quadro) ---------- */
 const bar = document.querySelector("[data-scroll-progress]");
 const fans = [...document.querySelectorAll("[data-phone-fan]")];
@@ -74,10 +89,11 @@ let syncLoop = () => {};
 if (duel) {
   const stage = duel.querySelector(".orb-duel__stage");
   const orb = duel.querySelector("[data-orb]");
+  const burstEl = duel.querySelector("[data-orb-burst]");
   const pico = duel.querySelector("[data-duel-pico]");
   const boss = duel.querySelector("[data-duel-boss]");
   const hitsEl = duel.querySelector("[data-hits]");
-  let hits = 0, speed = 1, t = 0, dir = 1, last = 0;
+  let hits = 0, speed = 1, t = 0, dir = 1, last = 0, burstTimer = 0;
   let origin = { x: 0, y: 0 }, a = { x: 0, y: 0 }, b = { x: 0, y: 0 }, arc = 0;
 
   // Posições medidas uma vez (e quando o tamanho muda), não a cada quadro.
@@ -127,7 +143,30 @@ if (duel) {
   addEventListener("load", measure);
   if ("IntersectionObserver" in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; syncLoop(); }).observe(duel);
   document.addEventListener("visibilitychange", syncLoop);
-  orb.addEventListener("click", () => { speed = boostSpeed(speed); });
+  orb.addEventListener("click", () => {
+    speed = boostSpeed(speed);
+    hits += 1;
+    if (hitsEl) hitsEl.textContent = String(hits);
+    if (t > 0.12 && t < 0.88) {
+      dir = -dir;
+      t = 1 - t;
+    }
+    orb.classList.remove("is-boost");
+    void orb.offsetWidth;
+    orb.classList.add("is-boost");
+    if (burstEl) {
+      burstEl.textContent = burstEl.dataset.burstLabel || "+50% FAST!";
+      burstEl.classList.remove("is-burst");
+      void burstEl.offsetWidth;
+      burstEl.classList.add("is-burst");
+      clearTimeout(burstTimer);
+      burstTimer = setTimeout(() => {
+        burstEl.classList.remove("is-burst");
+        burstEl.textContent = "";
+      }, 720);
+    }
+  });
+  orb.addEventListener("animationend", () => orb.classList.remove("is-boost"));
   stage.addEventListener("pointermove", (e) => {
     if (reduceQuery.matches || paused) return;
     const r = stage.getBoundingClientRect();
@@ -137,6 +176,33 @@ if (duel) {
   stage.addEventListener("pointerleave", () => { duel.style.setProperty("--mx", "0"); duel.style.setProperty("--my", "0"); });
   pico.addEventListener("animationend", () => pico.classList.remove("is-hit"));
   boss.addEventListener("animationend", () => boss.classList.remove("is-hit"));
+}
+
+/* ---------- Seleção interativa dos chefes: troca o oponente no duelo e o tema da arena ---------- */
+const bossButtons = [...document.querySelectorAll("[data-boss-select]")];
+if (bossButtons.length) {
+  const world = document.querySelector("[data-world='picoorb']");
+  const bossImg = duel?.querySelector("[data-duel-boss]");
+  for (const btn of bossButtons) {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.bossSelect;
+      const src = btn.dataset.bossSrc;
+      const name = btn.dataset.bossName;
+      for (const other of bossButtons) other.setAttribute("aria-pressed", String(other === btn));
+      if (duel && id) duel.dataset.arena = id;
+      if (world && id) world.setAttribute("data-arena", id);
+      if (bossImg && src) {
+        if (bossImg.getAttribute("src") !== src) {
+          bossImg.removeAttribute("srcset");
+          bossImg.src = src;
+        }
+        if (name) bossImg.alt = name;
+        bossImg.classList.remove("is-hit");
+        void bossImg.offsetWidth;
+        bossImg.classList.add("is-hit");
+      }
+    });
+  }
 }
 
 /* ---------- Botão de pausa: só aparece quando há movimento para pausar ---------- */

@@ -2,7 +2,6 @@
 import { getEntry } from "astro:content";
 import Base from "@marcic/ui/layouts/Base.astro";
 import Hero from "@marcic/ui/components/Hero.astro";
-import Section from "@marcic/ui/components/Section.astro";
 import SplitText from "@marcic/ui/components/SplitText.astro";
 import Button from "@marcic/ui/components/Button.astro";
 import { trackAttrs } from "@marcic/ui/lib/track-attrs.ts";
@@ -13,6 +12,7 @@ import ContactBlock from "@marcic/ui/components/ContactBlock.astro";
 import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
 import { localizedPath, type Lang } from "@marcic/ui/i18n/lang.ts";
 import "../styles/theme.css";
+import "../styles/studio.css";
 import { site } from "../site.ts";
 import { bosses, character } from "../lib/characters.ts";
 
@@ -39,37 +39,150 @@ const shots = [["01_duelo", 0], ["03_dourada", 2], ["05_vitoria", 4]].map(([scen
 }));
 ---
 <Base site={site} lang={lang} title={page.title} description={page.description} path="/">
-  <div class="stage">
-    <div class="container">
-      <Hero variant="stage" split kicker={page.hero.kicker} title={page.hero.title} lead={page.hero.lead}>
+  <section class="studio-hero" data-band-tone="sunlit">
+    <svg class="studio-hero__art" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <circle cx="1180" cy="145" r="76" fill="#ffe08c" opacity="0.72" />
+      <circle cx="1180" cy="145" r="118" fill="#ffe8ac" opacity="0.28" />
+      <path d="M0 375 Q320 265 690 355 T1440 315 L1440 520 L0 520 Z" fill="#dceef3" opacity="0.78" />
+      <path d="M840 520 L840 245 A145 145 0 0 1 1130 245 L1130 520 Z" fill="#f9dcc8" opacity="0.88" />
+      <path d="M905 520 L905 275 A80 80 0 0 1 1065 275 L1065 520 Z" fill="#fcf9f2" opacity="0.95" />
+      <path d="M0 430 Q410 345 830 420 T1440 385 L1440 520 L0 520 Z" fill="#dde8da" opacity="0.92" />
+      <path d="M0 475 Q520 420 980 468 T1440 452 L1440 520 L0 520 Z" fill="#f3ead8" />
+    </svg>
+    <div class="container studio-hero__inner">
+      <Hero variant="plain" split kicker={page.hero.kicker} title={page.hero.title} lead={page.hero.lead}>
         <Button href={localizedPath(lang, "/picoorb/")} variant="primary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.hero.cta}</Button>
         <Button href="#contato" variant="secondary">{page.hero.secondaryCta}</Button>
       </Hero>
     </div>
-    <OrbDuel lang={lang} pico={character("pico", lang)} boss={character("golden-dragon", lang)} />
-  </div>
-  <Section id="chefes" title={page.bosses.title} split>
-    <p data-reveal>{page.bosses.lead}</p>
-    <BossLine label={page.bosses.label} bosses={bosses()} />
-  </Section>
-  <section class="game-block" id="jogos" aria-labelledby="jogos-title">
-    <div class="game-block__inner">
-      <div>
-        <p class="game-block__eyebrow">{page.games.title}</p>
-        <p><span class="pill">{page.games.soon}</span></p>
-        <SplitText tag="h2" id="jogos-title" text={game.name} />
-        <p data-reveal>{page.games.cardText}</p>
-        <ul class="feature-list">
-          {game.about.features.slice(0, 3).map((f) => (<li><strong>{f.title}</strong>{f.text}</li>))}
-        </ul>
-        <Button href={localizedPath(lang, "/picoorb/")} variant="primary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.games.cardCta}</Button>
+  </section>
+
+  <section class="pico-portal-band" id="jogos" aria-labelledby="jogos-title" data-band-tone="portal">
+    <div class="container">
+      <div class="pico-portal">
+        <div class="pico-portal__head">
+          <div class="pico-portal__meta">
+            <p class="pico-portal__eyebrow">{page.games.title}</p>
+            <span class="pico-portal__badge">{page.games.soon}</span>
+          </div>
+          <SplitText tag="h2" id="jogos-title" text={game.name} />
+          <p class="pico-portal__lead" data-reveal>{page.games.cardText}</p>
+        </div>
+
+        <div class="pico-portal__arena">
+          <OrbDuel lang={lang} pico={character("pico", lang)} boss={character("golden-dragon", lang)} />
+          <div class="pico-portal__bosses" id="chefes">
+            <div class="pico-portal__bosses-head">
+              <h3>{page.bosses.title}</h3>
+              <p>{page.bosses.lead}</p>
+            </div>
+            <BossLine label={page.bosses.label} bosses={bosses()} />
+          </div>
+        </div>
+
+        <div class="pico-portal__showcase">
+          <div>
+            <ul class="feature-list">
+              {game.about.features.slice(0, 3).map((f) => (<li><strong>{f.title}</strong>{f.text}</li>))}
+            </ul>
+            <div class="pico-portal__cta">
+              <Button href={localizedPath(lang, "/picoorb/")} variant="primary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.games.cardCta}</Button>
+            </div>
+          </div>
+          <PhoneFan variant="row" shots={shots} sizes="(min-width: 900px) 14rem, 30vw" />
+        </div>
       </div>
-      <PhoneFan variant="row" shots={shots} sizes="(min-width: 900px) 14rem, 30vw" />
     </div>
   </section>
-  <Section id="estudio" title={page.studio.title} tone="band">
-    <p>{page.studio.text}</p>
-    <Button href={techUrl} variant="accent">{page.studio.linkLabel}</Button>
-  </Section>
+
+  <section class="section studio-manifesto" id="estudio" aria-labelledby="estudio-title" data-band-tone="linen">
+    <div class="section__inner">
+      <div class="studio-manifesto__head">
+        <p class="studio-eyebrow">{page.studio.title}</p>
+        <SplitText tag="h2" id="estudio-title" text={page.manifesto?.title ?? page.studio.title} />
+        <p class="studio-manifesto__lead" data-reveal>{page.studio.text}</p>
+      </div>
+      {page.manifesto && (
+        <ol class="pillar-grid">
+          {page.manifesto.pillars.map((pillar, idx) => (
+            <li class="pillar-card" data-reveal>
+              {idx === 0 && (
+                <svg class="pillar-card__toy" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+                  <rect x="6" y="28" width="44" height="20" rx="10" fill="#dde8da" />
+                  <circle cx="28" cy="24" r="14" fill="#ffc72c" />
+                  <circle cx="28" cy="24" r="6" fill="#fcf9f2" />
+                </svg>
+              )}
+              {idx === 1 && (
+                <svg class="pillar-card__toy" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+                  <rect x="8" y="10" width="22" height="22" rx="6" fill="#f9dcc8" />
+                  <rect x="26" y="24" width="22" height="22" rx="6" fill="#b81d65" opacity="0.85" />
+                  <circle cx="19" cy="21" r="4" fill="#1a1625" />
+                </svg>
+              )}
+              {idx === 2 && (
+                <svg class="pillar-card__toy" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+                  <path d="M8 44 A20 20 0 0 1 48 44 Z" fill="#dceef3" />
+                  <path d="M16 44 A12 12 0 0 1 40 44 Z" fill="#0c7489" />
+                  <circle cx="40" cy="16" r="6" fill="#ffc72c" />
+                </svg>
+              )}
+              <h3>{pillar.title}</h3>
+              <p>{pillar.text}</p>
+            </li>
+          ))}
+        </ol>
+      )}
+      <div class="studio-manifesto__footer">
+        <Button href={techUrl} variant="accent">{page.studio.linkLabel}</Button>
+      </div>
+    </div>
+  </section>
+
+  {page.atelier && (
+    <section class="section atelier-shelf" id="atelie" aria-labelledby="atelie-title" data-band-tone="atelier">
+      <div class="section__inner">
+        <div class="atelier-shelf__head">
+          <p class="studio-eyebrow">{page.atelier.eyebrow}</p>
+          <SplitText tag="h2" id="atelie-title" text={page.atelier.title} />
+          <p class="atelier-shelf__lead" data-reveal>{page.atelier.lead}</p>
+        </div>
+        <div class="sketch-grid">
+          {page.atelier.sketches.map((sketch, idx) => (
+            <article class="sketch-card" data-reveal>
+              {idx === 0 ? (
+                <svg class="sketch-card__art" viewBox="0 0 640 240" aria-hidden="true" focusable="false">
+                  <rect width="640" height="240" fill="#eef5ee" />
+                  <circle cx="490" cy="68" r="34" fill="#ffe296" />
+                  <path d="M0 175 Q170 120 340 165 T640 145 L640 240 L0 240 Z" fill="#d3e3cf" />
+                  <rect x="130" y="102" width="120" height="82" rx="14" fill="#fcf9f2" stroke="#c3d4be" stroke-width="3" />
+                  <rect x="220" y="76" width="110" height="108" rx="14" fill="#f9dcc8" stroke="#e4c3ae" stroke-width="3" />
+                  <path d="M300 184 L300 132 A40 40 0 0 1 380 132 L380 184 Z" fill="#0c7489" opacity="0.82" />
+                  <path d="M0 205 Q210 175 430 198 T640 188 L640 240 L0 240 Z" fill="#f3ead8" />
+                </svg>
+              ) : (
+                <svg class="sketch-card__art" viewBox="0 0 640 240" aria-hidden="true" focusable="false">
+                  <rect width="640" height="240" fill="#eef3f8" />
+                  <circle cx="160" cy="72" r="28" fill="#f9dcc8" />
+                  <path d="M0 185 Q200 138 410 178 T640 154 L640 240 L0 240 Z" fill="#d9e4ee" />
+                  <path d="M220 210 L220 110 A95 95 0 0 1 410 110 L410 210 Z" fill="#e5d7e8" />
+                  <path d="M262 210 L262 126 A53 53 0 0 1 368 126 L368 210 Z" fill="#fcf9f2" />
+                  <circle cx="315" cy="148" r="14" fill="#ffc72c" />
+                  <circle cx="315" cy="148" r="26" fill="#ffc72c" opacity="0.25" />
+                  <path d="M0 208 Q320 182 640 205 L640 240 L0 240 Z" fill="#f3ead8" />
+                </svg>
+              )}
+              <div class="sketch-card__body">
+                <p class="sketch-card__tag">{sketch.tag}</p>
+                <h3>{sketch.title}</h3>
+                <p>{sketch.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <ContactBlock site={site} lang={lang} intro={page.contact.intro} />
 </Base>

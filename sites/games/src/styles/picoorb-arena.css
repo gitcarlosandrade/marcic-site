@@ -1,0 +1,265 @@
+/* Arena do PicoOrb (/picoorb/): importado apenas por GamePage.astro.
+   Reintroduz a paleta índigo escura do jogo em [data-world="picoorb"] e harmoniza cabeçalho/rodapé
+   via :has([data-world="picoorb"]), sem poluir theme.css. */
+
+body:has([data-world="picoorb"]),
+[data-world="picoorb"] {
+  color-scheme: dark;
+
+  --color-bg: #120a33;
+  --color-bg-glow: #2a1470;
+  --color-surface: #1b0f4f;
+  --color-surface-sunken: #0c0720;
+  --color-text: #ffffff;
+  --color-text-muted: #cfc4ff;
+  --color-border: #4b36a8;
+  --color-border-strong: #6c58c8;
+  --color-brand: #ff4f9a;
+  --logo-accent: var(--color-primary);
+
+  --symbol-ink: #120a33;
+  --symbol-1: #ffc72c;
+  --symbol-2: #38d5ff;
+  --symbol-3: #ff4f9a;
+  --symbol-edge: #9b6c00;
+
+  --color-primary: #ffc72c;
+  --color-primary-hover: #ffd557;
+  --color-on-primary: #120a33;
+  --color-primary-edge: #9b6c00;
+  --color-accent: #38d5ff;
+  --color-accent-hover: #6fe0ff;
+  --color-on-accent: #120a33;
+  --color-band: #1b0f4f;
+  --color-on-band: #ffffff;
+  --color-band-accent: #ffc72c;
+  --color-on-band-muted: #cfc4ff;
+  --color-on-band-subtle: #bdb1f2;
+  --color-success: #4ade80;
+  --color-warning: #ffc72c;
+  --color-error: #ff7a7a;
+  --color-info: #38d5ff;
+  --color-focus: #ffc72c;
+
+  --shadow-raised: 0 18px 40px rgb(0 0 0 / 0.42);
+  --shadow-press: 0 6px 0 var(--color-primary-edge);
+  --shadow-glow: 0 0 60px 14px rgb(56 213 255 / 0.55);
+  --shadow-device: 0 20px 50px rgb(0 0 0 / 0.55);
+  --press-offset: 0.375rem;
+}
+
+/* ---------- 7 temas dinâmicos de arena por chefe ---------- */
+[data-world="picoorb"][data-arena="orrix"] {
+  --arena-glow: #186475;
+  --arena-accent: #f59e0b;
+  --arena-ray: rgb(245 158 11 / 0.08);
+}
+[data-world="picoorb"][data-arena="pixel-cat"] {
+  --arena-glow: #5b1866;
+  --arena-accent: #ff4f9a;
+  --arena-ray: rgb(255 79 154 / 0.08);
+}
+[data-world="picoorb"][data-arena="neon-owl"] {
+  --arena-glow: #28247a;
+  --arena-accent: #fb923c;
+  --arena-ray: rgb(251 146 60 / 0.08);
+}
+[data-world="picoorb"][data-arena="frost-yeti"] {
+  --arena-glow: #124e78;
+  --arena-accent: #7dd3fc;
+  --arena-ray: rgb(125 211 252 / 0.09);
+}
+[data-world="picoorb"][data-arena="shadow-ninja"] {
+  --arena-glow: #4a1030;
+  --arena-accent: #f43f5e;
+  --arena-ray: rgb(244 63 94 / 0.08);
+}
+[data-world="picoorb"][data-arena="mecha-knight"] {
+  --arena-glow: #1a3b7a;
+  --arena-accent: #60a5fa;
+  --arena-ray: rgb(96 165 250 / 0.09);
+}
+[data-world="picoorb"][data-arena="golden-dragon"] {
+  --arena-glow: #3b1978;
+  --arena-accent: #ffc72c;
+  --arena-ray: rgb(255 199 44 / 0.08);
+}
+
+/* ---------- Palco principal acima da dobra (1440x900) ---------- */
+.picoorb-stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 75% 70% at 68% 46%, color-mix(in srgb, var(--arena-glow, #3b1978) 85%, #120a33) 0%, var(--color-bg-glow) 44%, var(--color-bg) 82%);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.picoorb-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-conic-gradient(from 0deg at 68% 48%, var(--arena-ray, rgb(255 199 44 / 0.06)) 0 6deg, transparent 6deg 14deg);
+  mask-image: radial-gradient(circle at 68% 48%, #000, transparent 68%);
+}
+.picoorb-stage__inner {
+  padding-block: var(--space-5) var(--space-6);
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+.picoorb-hero-col .hero {
+  padding-block: 0;
+}
+.picoorb-hero-col .hero__kicker {
+  display: inline-block;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--arena-accent, var(--color-accent)) 18%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--arena-accent, var(--color-accent)) 48%, var(--color-border));
+  border-radius: var(--radius-pill);
+  padding: var(--space-1) var(--space-4);
+}
+.picoorb-hero-col .hero__actions {
+  display: block;
+  margin-top: var(--space-5);
+}
+.picoorb-duel-col .orb-duel {
+  max-width: none;
+}
+.picoorb-duel-col .orb-duel__stage {
+  height: clamp(17.5rem, 34vw, 26rem);
+}
+
+@media (min-width: 900px) {
+  .picoorb-stage__inner {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: var(--space-7);
+    padding-block: var(--space-7);
+  }
+}
+
+/* Orbe e brilho sintonizados com o chefe selecionado */
+[data-world="picoorb"] .orb-duel__orb {
+  border-color: color-mix(in srgb, white 70%, var(--arena-accent, var(--color-accent)));
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--arena-accent, var(--color-accent)) 32%, transparent),
+    0 0 56px 14px color-mix(in srgb, var(--arena-accent, var(--color-accent)) 48%, transparent);
+}
+[data-world="picoorb"] .boss-line__btn[aria-pressed="true"] {
+  border-color: var(--arena-accent, var(--color-primary));
+  background: color-mix(in srgb, var(--arena-accent, var(--color-primary)) 14%, var(--color-surface));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .picoorb-stage::before {
+    animation: rays 7s ease-in-out infinite alternate;
+  }
+  .motion-paused .picoorb-stage::before {
+    animation-play-state: paused;
+  }
+}
+
+/* ---------- Store / Coming-Soon Dock ---------- */
+.store-dock {
+  background: color-mix(in srgb, var(--color-surface) 90%, var(--color-bg));
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  max-width: 32rem;
+  box-shadow: var(--shadow-raised);
+}
+.store-dock .store-soon {
+  margin-top: 0;
+}
+.store-dock .store-soon__main {
+  justify-content: flex-start;
+  font-weight: var(--font-weight-bold);
+}
+.store-dock .store-soon__list {
+  justify-content: flex-start;
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+.store-dock .store-buttons {
+  margin-top: 0;
+  justify-content: flex-start;
+}
+.store-dock__note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+.store-dock__link-wrap {
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
+}
+.store-dock__qr {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-sm);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.store-dock__qr:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* ---------- Cards diegéticos de habilidades e galeria arcade ---------- */
+[data-world="picoorb"] .feature-list {
+  gap: var(--space-4);
+}
+[data-world="picoorb"] .feature-list li {
+  background: color-mix(in srgb, var(--color-surface) 88%, var(--color-bg));
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5) var(--space-4) var(--space-8);
+  max-width: none;
+}
+[data-world="picoorb"] .feature-list li::before {
+  inset-inline-start: var(--space-4);
+  top: 1.35rem;
+}
+
+[data-world="picoorb"] .shots {
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 600px) {
+  [data-world="picoorb"] .shots {
+    gap: var(--space-5);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  [data-world="picoorb"] .shots {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+[data-world="picoorb"] .shots li {
+  background: var(--color-surface-sunken);
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: calc(var(--radius-md) + var(--space-2));
+  box-shadow: var(--shadow-device);
+}
+[data-world="picoorb"] .shots img {
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--color-border-strong) 55%, transparent);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-world="picoorb"] .shots li {
+    transition: transform var(--duration-normal) var(--ease-standard), border-color var(--duration-normal) var(--ease-standard);
+  }
+  [data-world="picoorb"] .shots li:hover {
+    transform: translateY(-4px);
+    border-color: var(--arena-accent, var(--color-accent));
+  }
+}

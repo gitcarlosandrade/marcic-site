@@ -11,7 +11,7 @@ export const REQUIRED_COLOR_TOKENS = [
 ];
 
 /** Tokens exigidos só em um site. */
-export const EXTRA_REQUIRED_TOKENS = { tech: [], games: ["bg-glow", "primary-edge"] };
+export const EXTRA_REQUIRED_TOKENS = { tech: ["primary-edge"], games: ["bg-glow", "primary-edge"] };
 
 /** Pares comuns aos dois sites: [primeiro plano, fundo, mínimo, descrição]. */
 const COMMON_PAIRS = [
@@ -46,12 +46,15 @@ export const SITE_PAIRS = {
   tech: [
     ...COMMON_PAIRS,
     ["brand", "surface-sunken", 4.5, "marca sobre a superfície rebaixada"],
+    ["primary-edge", "bg", 3, "borda do botão principal sobre o fundo"],
+    ["primary-edge", "surface", 3, "borda do botão principal sobre a superfície"],
   ],
   games: [
     ...COMMON_PAIRS,
     ["text", "bg-glow", 4.5, "texto sobre o brilho do palco"],
     ["text-muted", "bg-glow", 4.5, "texto suave sobre o brilho do palco"],
-    ["primary", "bg", 4.5, "amarelo do botão sobre o fundo"],
+    ["primary-edge", "bg", 3, "borda do botão principal sobre o fundo"],
+    ["primary-edge", "surface", 3, "borda do botão principal sobre a superfície"],
     ["accent", "bg", 4.5, "ciano sobre o fundo"],
   ],
 };

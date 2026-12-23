@@ -3,9 +3,9 @@
 import { getEntry } from "astro:content";
 import Base from "@marcic/ui/layouts/Base.astro";
 import SplitText from "@marcic/ui/components/SplitText.astro";
-import Section from "@marcic/ui/components/Section.astro";
 import Button from "@marcic/ui/components/Button.astro";
 import Breadcrumbs from "@marcic/ui/components/Breadcrumbs.astro";
+import PhoneFan from "@marcic/ui/components/PhoneFan.astro";
 import { trackAttrs } from "@marcic/ui/lib/track-attrs.ts";
 import { whatsappLink } from "@marcic/ui/lib/whatsapp.ts";
 import { contentId, requireEntry } from "@marcic/ui/lib/content.ts";
@@ -26,50 +26,74 @@ const gameUrl = new URL(localizedPath(lang, "/picoorb/"), "https://games.marcic.
 const pressUrl = new URL(localizedPath(lang, "/picoorb/imprensa/"), "https://games.marcic.tech").href;
 const mail = whatsappLink(site, lang, page.links.contactSubject);
 const shots = ["01_duelo", "02_chefes", "05_vitoria"].map((scene, i) => ({
-  src: `/img/picoorb/${scene}_${fileLang}_360.webp`,
+  src: `/img/picoorb/${scene}_${fileLang}_720.webp`,
   srcset: `/img/picoorb/${scene}_${fileLang}_360.webp 360w, /img/picoorb/${scene}_${fileLang}_720.webp 720w`,
   alt: page.alts[i] as string,
+  width: 720,
+  height: 1564,
 }));
 const trail = [{ name: site.name, href: localizedPath(lang, "/") }, { name: page.breadcrumbs.cases, href: localizedPath(lang, "/#produtos") }, { name: page.name }];
 const jsonLd = [breadcrumbs([{ name: site.name, url: url("/") }, { name: page.name, url: url(path) }])];
 ---
 <Base site={site} lang={lang} title={page.title} description={page.description} path={path} ogKey="case-picoorb" jsonLd={jsonLd}>
-  <section class="tech-stage" aria-labelledby="case-hero-title">
+  <section class="tech-hero" data-band-tone="paper" aria-labelledby="case-hero-title">
     <div class="container">
       <Breadcrumbs label={page.breadcrumbs.label} items={trail} />
       <div class="hero hero--plain">
         <p class="tech-kicker">{page.hero.kicker}</p>
-        <SplitText tag="h1" id="case-hero-title" text={page.hero.title} immediate />
+        <SplitText tag="h1" id="case-hero-title" text={page.hero.title} />
         <p class="tech-hero__lead">{page.hero.lead}</p>
         <div class="hero__actions">
           <Button href={localizedPath(lang, "/#diagnostico")} variant="primary" track={trackAttrs("contact_click", { service: "case", channel: "diagnostic", placement: "case_hero" })}>
             {page.links.contact}
           </Button>
-          <Button href={gameUrl} variant="secondary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>
-            {page.links.game}
-          </Button>
+          <a class="hero__secondary-link" href={gameUrl} {...trackAttrs("brand_link_click", { target: "picoorb" })}>
+            {page.links.game} <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <Section id="entregue" title={page.delivered.title}>
-    <ul class="deliverables-grid">{page.delivered.items.map((i) => <li class="deliverable-item">{i}</li>)}</ul>
-    <ul class="case-shots">
-      {shots.map((s) => (
-        <li><img src={s.src} srcset={s.srcset} sizes="(min-width: 600px) 12rem, 40vw" width="360" height="782" alt={s.alt} loading="lazy" decoding="async" /></li>
-      ))}
-    </ul>
-  </Section>
-
-  <Section id="por-que" title={page.why.title} tone="sunken"><div class="prose"><p>{page.why.text}</p></div></Section>
-  <Section id="o-que-fizemos" title={page.work.title}><div class="prose"><p>{page.work.text}</p></div></Section>
-
-  <Section id="links" title={page.links.title} tone="sunken">
-    <div class="hero__actions">
-      <Button href={mail} variant="primary" track={trackAttrs("contact_click", { service: "case", channel: "whatsapp", placement: "case_bottom" })}>{page.links.contact}</Button>
-      <Button href={gameUrl} variant="secondary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.links.game}</Button>
-      <Button href={pressUrl} variant="secondary" track={trackAttrs("brand_link_click", { target: "picoorb_press" })}>{page.links.press}</Button>
+  <section class="section dusk-chapter" id="entregue" data-band-tone="dusk" aria-labelledby="entregue-title">
+    <div class="section__inner">
+      <div class="dusk-proof">
+        <div class="dusk-proof__text">
+          <SplitText tag="h2" id="entregue-title" text={page.delivered.title} />
+          <ul class="case-delivered">
+            {page.delivered.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="dusk-proof__visual">
+          <PhoneFan shots={shots} sizes="(min-width: 600px) 15.5rem, 42vw" />
+        </div>
+      </div>
     </div>
-  </Section>
+  </section>
+
+  <section class="section" id="por-que" data-band-tone="linen" aria-labelledby="por-que-title">
+    <div class="section__inner">
+      <div class="case-bridge">
+        <div class="prose">
+          <h2 id="por-que-title">{page.why.title}</h2>
+          <p>{page.why.text}</p>
+        </div>
+        <div class="prose" id="o-que-fizemos">
+          <h2>{page.work.title}</h2>
+          <p>{page.work.text}</p>
+        </div>
+      </div>
+
+      <div id="links" class="case-links">
+        <h2>{page.links.title}</h2>
+        <div class="hero__actions">
+          <Button href={mail} variant="primary" track={trackAttrs("contact_click", { service: "case", channel: "whatsapp", placement: "case_bottom" })}>{page.links.contact}</Button>
+          <Button href={gameUrl} variant="secondary" track={trackAttrs("brand_link_click", { target: "picoorb" })}>{page.links.game}</Button>
+          <Button href={pressUrl} variant="secondary" track={trackAttrs("brand_link_click", { target: "picoorb_press" })}>{page.links.press}</Button>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>

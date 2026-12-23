@@ -191,26 +191,20 @@ export function initLeadFunnel(root = document) {
     });
   }
 
-  // Barra rápida do Hero: pré-seleciona serviço + momento, avança para etapa 2 e foca no nome.
-  const quickForm = root.querySelector("[data-quick-diag]");
-  if (quickForm) {
-    quickForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const sVal = quickForm.querySelector('select[name="servico"]')?.value;
-      const stVal = quickForm.querySelector('select[name="momento"]')?.value;
+  // Botões "Diagnosticar este" na lista de serviços: pré-seleciona o serviço em #diagnostico e rola até lá.
+  const serviceDiagButtons = [...root.querySelectorAll("[data-service-diag]")];
+  for (const btn of serviceDiagButtons) {
+    btn.addEventListener("click", () => {
+      const sVal = btn.getAttribute("data-service-diag");
       if (sVal) {
         const radio = form?.querySelector(`input[name="service"][value="${sVal}"]`);
         if (radio) radio.checked = true;
       }
-      if (stVal) {
-        const radio = form?.querySelector(`input[name="stage"][value="${stVal}"]`);
-        if (radio) radio.checked = true;
-      }
-      setStep(2);
+      setStep(1);
+      if (statusEl) statusEl.textContent = "";
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       hub.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      const nameInput = form?.querySelector('input[name="name"]');
-      if (nameInput) nameInput.focus({ preventScroll: true });
+      if (nextBtn) nextBtn.focus({ preventScroll: true });
     });
   }
 }

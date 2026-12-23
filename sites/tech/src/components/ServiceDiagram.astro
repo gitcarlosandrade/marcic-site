@@ -6,144 +6,157 @@ const { id, lang = "pt-BR" } = Astro.props;
 
 const labels = {
   "pt-BR": {
-    stores: "App Store · Play",
+    appNode: "App da empresa",
+    appSub: "iOS e Android",
+    stores: "Lojas oficiais",
+    storesSub: "App Store · Play",
     panel: "Painel Web",
     panelSub: "Pedidos · Equipe",
-    seo: "Google · SEO",
-    speed: "Rápido no celular",
-    contact: "Contato",
+    search: "Busca no Google",
+    searchSub: "SEO estruturado",
+    siteNode: "Site da empresa",
+    speed: "Leve no celular",
     diag: "Diagnóstico",
-    mobileDesk: "Celular · Computador",
+    diagSub: "Contato direto",
     sheetA: "Planilha A",
     msgs: "Mensagens",
     sheetB: "Planilha B",
     unified: "Sistema Único",
-    unified1: "Cadastros · Pedidos",
-    unified2: "Agendas · Relatórios",
+    unified1: "Cadastros e pedidos",
+    unified2: "Agendas e relatórios",
     unified3: "Acesso por perfil",
     oldSys: "Sistema Atual",
     oldSub: "Segue operando",
     newSys: "Sistema Novo",
     newSub: "Dados conferidos",
     cutover: "Virada assistida, sem parada",
-    cutoverSub: "Conferência paralela antes da troca",
+    cutoverSub: "Conferência em paralelo antes da troca",
   },
   en: {
-    stores: "App Store · Play",
+    appNode: "Company App",
+    appSub: "iOS and Android",
+    stores: "Official stores",
+    storesSub: "App Store · Play",
     panel: "Web Portal",
     panelSub: "Orders · Team",
-    seo: "Google · SEO",
+    search: "Google Search",
+    searchSub: "Structured SEO",
+    siteNode: "Company Site",
     speed: "Fast on mobile",
-    contact: "Contact",
     diag: "Assessment",
-    mobileDesk: "Mobile · Desktop",
+    diagSub: "Direct enquiry",
     sheetA: "Sheet A",
     msgs: "Messages",
     sheetB: "Sheet B",
     unified: "Single System",
-    unified1: "Records · Orders",
-    unified2: "Schedules · Reports",
+    unified1: "Records and orders",
+    unified2: "Schedules and reports",
     unified3: "Role-based access",
     oldSys: "Current System",
     oldSub: "Keeps running",
     newSys: "New System",
     newSub: "Data verified",
     cutover: "Guided cutover, zero downtime",
-    cutoverSub: "Parallel check before switching",
+    cutoverSub: "Parallel verification before switching",
   },
   es: {
-    stores: "App Store · Play",
+    appNode: "App de empresa",
+    appSub: "iOS y Android",
+    stores: "Tiendas oficiales",
+    storesSub: "App Store · Play",
     panel: "Panel Web",
     panelSub: "Pedidos · Equipo",
-    seo: "Google · SEO",
+    search: "Búsqueda Google",
+    searchSub: "SEO estructurado",
+    siteNode: "Sitio web",
     speed: "Rápido en celular",
-    contact: "Contacto",
     diag: "Diagnóstico",
-    mobileDesk: "Celular · Escritorio",
+    diagSub: "Contacto directo",
     sheetA: "Hoja A",
     msgs: "Mensajes",
     sheetB: "Hoja B",
     unified: "Sistema Único",
-    unified1: "Registros · Pedidos",
-    unified2: "Agendas · Informes",
+    unified1: "Registros y pedidos",
+    unified2: "Agendas e informes",
     unified3: "Acceso por rol",
     oldSys: "Sistema Actual",
     oldSub: "Sigue operando",
     newSys: "Sistema Nuevo",
     newSub: "Datos verificados",
-    cutover: "Cambio asistido, sin detenerse",
-    cutoverSub: "Revisión paralela antes de cambiar",
+    cutover: "Cambio asistido, sin parada",
+    cutoverSub: "Revisión paralela antes del cambio",
   },
 }[lang];
 ---
 <figure class="service-diagram" aria-hidden="true">
   {id === "apps" && (
-    <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
-      <rect class="svg-surface" x="28" y="34" width="128" height="192" rx="18" />
-      <line class="svg-stroke-muted" x1="68" y1="52" x2="116" y2="52" />
-      <rect class="svg-surface-brand" x="46" y="74" width="92" height="44" rx="8" />
-      <rect class="svg-surface" x="46" y="130" width="92" height="32" rx="8" />
-      <rect class="svg-surface-accent" x="46" y="174" width="92" height="32" rx="8" />
-      <path class="svg-stroke-brand" d="M164 118 H246" />
-      <circle class="svg-dot-brand" cx="205" cy="118" r="5" />
-      <path class="svg-stroke-accent" d="M164 156 H246" />
-      <circle class="svg-dot-accent" cx="205" cy="156" r="5" />
-      <rect class="svg-surface-brand" x="254" y="48" width="138" height="72" rx="12" />
-      <text class="svg-label-strong" x="272" y="80">iOS + Android</text>
-      <text class="svg-label" x="272" y="100">{labels.stores}</text>
-      <rect class="svg-surface-accent" x="254" y="140" width="138" height="72" rx="12" />
-      <text class="svg-label-strong" x="272" y="172">{labels.panel}</text>
-      <text class="svg-label" x="272" y="192">{labels.panelSub}</text>
+    <svg viewBox="0 0 460 260" xmlns="http://www.w3.org/2000/svg">
+      <rect class="svg-surface-brand" x="18" y="88" width="152" height="84" rx="12" />
+      <text class="svg-label-strong" x="94" y="124" text-anchor="middle">{labels.appNode}</text>
+      <text class="svg-label" x="94" y="146" text-anchor="middle">{labels.appSub}</text>
+      <path class="svg-stroke-brand" d="M170 118 H222 V74 H272" />
+      <circle class="svg-dot-brand" cx="222" cy="118" r="5" />
+      <path class="svg-stroke-accent" d="M170 142 H222 V186 H272" />
+      <rect class="svg-surface-brand" x="272" y="34" width="170" height="80" rx="12" />
+      <text class="svg-label-strong" x="357" y="68" text-anchor="middle">{labels.stores}</text>
+      <text class="svg-label" x="357" y="90" text-anchor="middle">{labels.storesSub}</text>
+      <rect class="svg-surface-accent" x="272" y="146" width="170" height="80" rx="12" />
+      <text class="svg-label-strong" x="357" y="180" text-anchor="middle">{labels.panel}</text>
+      <text class="svg-label" x="357" y="202" text-anchor="middle">{labels.panelSub}</text>
     </svg>
   )}
   {id === "sites" && (
-    <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
-      <rect class="svg-surface" x="24" y="28" width="372" height="204" rx="14" />
-      <line class="svg-stroke-muted" x1="24" y1="62" x2="396" y2="62" />
-      <circle class="svg-dot-brand" cx="48" cy="45" r="4" />
-      <circle class="svg-dot-accent" cx="64" cy="45" r="4" />
-      <rect class="svg-surface-brand" x="46" y="84" width="196" height="64" rx="10" />
-      <text class="svg-label-strong" x="64" y="112">{labels.seo}</text>
-      <text class="svg-label" x="64" y="132">{labels.speed}</text>
-      <rect class="svg-surface-accent" x="258" y="84" width="116" height="124" rx="10" />
-      <text class="svg-label-strong" x="276" y="118">{labels.contact}</text>
-      <text class="svg-label" x="276" y="140">WhatsApp</text>
-      <text class="svg-label" x="276" y="160">{labels.diag}</text>
-      <rect class="svg-surface" x="46" y="162" width="196" height="46" rx="10" />
-      <text class="svg-label" x="64" y="190">{labels.mobileDesk}</text>
+    <svg viewBox="0 0 460 260" xmlns="http://www.w3.org/2000/svg">
+      <rect class="svg-surface" x="16" y="88" width="132" height="84" rx="12" />
+      <text class="svg-label-strong" x="82" y="124" text-anchor="middle">{labels.search}</text>
+      <text class="svg-label" x="82" y="146" text-anchor="middle">{labels.searchSub}</text>
+      <path class="svg-stroke-muted" d="M148 130 H176" />
+      <rect class="svg-surface-brand" x="176" y="88" width="132" height="84" rx="12" />
+      <text class="svg-label-strong" x="242" y="124" text-anchor="middle">{labels.siteNode}</text>
+      <text class="svg-label" x="242" y="146" text-anchor="middle">{labels.speed}</text>
+      <path class="svg-stroke-brand" d="M308 118 H326 V74 H342" />
+      <circle class="svg-dot-brand" cx="326" cy="118" r="4" />
+      <path class="svg-stroke-brand" d="M308 142 H326 V186 H342" />
+      <rect class="svg-surface-brand" x="342" y="40" width="104" height="68" rx="10" />
+      <text class="svg-label-strong" x="394" y="79" text-anchor="middle">WhatsApp</text>
+      <rect class="svg-surface-accent" x="342" y="152" width="104" height="68" rx="10" />
+      <text class="svg-label-strong" x="394" y="182" text-anchor="middle">{labels.diag}</text>
+      <text class="svg-label" x="394" y="202" text-anchor="middle">{labels.diagSub}</text>
     </svg>
   )}
   {id === "platforms" && (
-    <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
-      <rect class="svg-surface" x="24" y="34" width="110" height="48" rx="10" />
-      <text class="svg-label" x="40" y="62">{labels.sheetA}</text>
-      <rect class="svg-surface" x="24" y="106" width="110" height="48" rx="10" />
-      <text class="svg-label" x="40" y="134">{labels.msgs}</text>
-      <rect class="svg-surface" x="24" y="178" width="110" height="48" rx="10" />
-      <text class="svg-label" x="40" y="206">{labels.sheetB}</text>
-      <path class="svg-stroke-brand" d="M134 58 L224 130 M134 130 L224 130 M134 202 L224 130" />
-      <rect class="svg-surface-brand" x="224" y="60" width="170" height="140" rx="14" />
-      <circle class="svg-dot-accent" cx="250" cy="92" r="6" />
-      <text class="svg-label-strong" x="266" y="96">{labels.unified}</text>
-      <text class="svg-label" x="244" y="128">{labels.unified1}</text>
-      <text class="svg-label" x="244" y="152">{labels.unified2}</text>
-      <text class="svg-label" x="244" y="176">{labels.unified3}</text>
+    <svg viewBox="0 0 460 260" xmlns="http://www.w3.org/2000/svg">
+      <rect class="svg-surface" x="18" y="30" width="124" height="52" rx="10" />
+      <text class="svg-label" x="80" y="61" text-anchor="middle">{labels.sheetA}</text>
+      <rect class="svg-surface" x="18" y="104" width="124" height="52" rx="10" />
+      <text class="svg-label" x="80" y="135" text-anchor="middle">{labels.msgs}</text>
+      <rect class="svg-surface" x="18" y="178" width="124" height="52" rx="10" />
+      <text class="svg-label" x="80" y="209" text-anchor="middle">{labels.sheetB}</text>
+      <path class="svg-stroke-muted" d="M142 56 H190 V130 M142 204 H190 V130 M142 130 H190" />
+      <path class="svg-stroke-brand" d="M190 130 H232" />
+      <circle class="svg-dot-brand" cx="211" cy="130" r="5" />
+      <rect class="svg-surface-brand" x="232" y="54" width="210" height="152" rx="12" />
+      <circle class="svg-dot-brand" cx="258" cy="88" r="6" />
+      <text class="svg-label-strong" x="274" y="93">{labels.unified}</text>
+      <text class="svg-label" x="252" y="128">{labels.unified1}</text>
+      <text class="svg-label" x="252" y="154">{labels.unified2}</text>
+      <text class="svg-label" x="252" y="180">{labels.unified3}</text>
     </svg>
   )}
   {id === "migration" && (
-    <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
-      <rect class="svg-surface" x="24" y="42" width="144" height="72" rx="10" />
-      <text class="svg-label-strong" x="40" y="74">{labels.oldSys}</text>
-      <text class="svg-label" x="40" y="94">{labels.oldSub}</text>
-      <path class="svg-stroke-brand" d="M168 78 H252" />
-      <circle class="svg-dot-brand" cx="210" cy="78" r="5" />
-      <rect class="svg-surface-brand" x="252" y="42" width="144" height="72" rx="10" />
-      <text class="svg-label-strong" x="268" y="74">{labels.newSys}</text>
-      <text class="svg-label" x="268" y="94">{labels.newSub}</text>
-      <path class="svg-stroke-accent" d="M210 114 V156" />
-      <rect class="svg-surface-accent" x="68" y="156" width="284" height="66" rx="12" />
-      <text class="svg-label-strong" x="92" y="186">{labels.cutover}</text>
-      <text class="svg-label" x="92" y="206">{labels.cutoverSub}</text>
+    <svg viewBox="0 0 460 260" xmlns="http://www.w3.org/2000/svg">
+      <rect class="svg-surface" x="18" y="36" width="166" height="76" rx="12" />
+      <text class="svg-label-strong" x="101" y="70" text-anchor="middle">{labels.oldSys}</text>
+      <text class="svg-label" x="101" y="92" text-anchor="middle">{labels.oldSub}</text>
+      <path class="svg-stroke-brand" d="M184 74 H276" />
+      <circle class="svg-dot-brand" cx="230" cy="74" r="5" />
+      <rect class="svg-surface-brand" x="276" y="36" width="166" height="76" rx="12" />
+      <text class="svg-label-strong" x="359" y="70" text-anchor="middle">{labels.newSys}</text>
+      <text class="svg-label" x="359" y="92" text-anchor="middle">{labels.newSub}</text>
+      <path class="svg-stroke-brand" d="M230 74 V152" />
+      <rect class="svg-surface-accent" x="62" y="152" width="336" height="72" rx="12" />
+      <text class="svg-label-strong" x="230" y="184" text-anchor="middle">{labels.cutover}</text>
+      <text class="svg-label" x="230" y="206" text-anchor="middle">{labels.cutoverSub}</text>
     </svg>
   )}
 </figure>

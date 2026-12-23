@@ -37,14 +37,29 @@ export const techHomeSchema = z.object({
     problemLabel: text,
     whenLabel: text,
     moreLabel: text,
+    modeTodayLabel: text.optional(),
+    modeMarcicLabel: text.optional(),
+    diagnoseLabel: text.optional(),
     /** Exatamente quatro serviços (FR-021). */
-    items: z.array(z.object({ id: text, name: text, problem: text, when: text })).length(4),
+    items: z.array(z.object({
+      id: text,
+      name: text,
+      problem: text,
+      when: text,
+      today: text.optional(),
+      after: text.optional(),
+    })).length(4),
   }),
   process: z.object({
     eyebrow: text,
     title: text,
     intro: text,
-    steps: z.array(z.object({ title: text, text })).length(4),
+    steps: z.array(z.object({
+      title: text,
+      text,
+      approval: text.optional(),
+      diagram: text.optional(),
+    })).length(4),
   }),
   /** Faixa do caso (PicoOrb como produto entregue); `alts` descreve as três telas, na ordem da faixa. */
   products: z.object({
@@ -63,6 +78,10 @@ export const techHomeSchema = z.object({
     text,
     body: text,
     facts: z.array(z.object({ label: text, value: text })).length(4),
+    noteTitle: text.optional(),
+    noteBody: text.optional(),
+    noteSign: text.optional(),
+    testimonials: z.array(z.object({ quote: text, author: text, role: text })).optional(),
   }),
   diagnostic: z.object({
     quickFormLabel: text,
@@ -156,6 +175,8 @@ export const gamesHomeSchema = z.object({
   bosses,
   games: z.object({ title: text, cardText: text, soon: text, cardCta: text }),
   studio: z.object({ title: text, text, linkLabel: text }),
+  manifesto: z.object({ title: text, pillars: z.array(z.object({ title: text, text })).length(3) }).optional(),
+  atelier: z.object({ eyebrow: text, title: text, lead: text, sketches: z.array(z.object({ tag: text, title: text, text })).min(2) }).optional(),
   contact: z.object({ intro: text }),
 });
 

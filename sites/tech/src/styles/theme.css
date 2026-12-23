@@ -1,4 +1,4 @@
-/* Tema da Marcic Tech: "atmosférico escuro" — índigo-noite profundo + luz âmbar-dourada quente + acento menta.
+/* Tema da Marcic Tech: "Daylight Warmth" — papel quente (#FAF8F5) + linho (#F0EBE1) + verde-petróleo profundo (#0B6E75 / #0F2A2C) + laranja pontual (#F26B1D).
    O verificador de contraste (tools/checks) lê este arquivo e garante todos os pares WCAG AA/AAA.
    Instrument Serif tem um único peso (400): ênfase só por itálico e cor, nunca negrito simulado. */
 @font-face {
@@ -27,7 +27,7 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* Fontes */
   --font-heading: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -36,51 +36,54 @@
   --font-weight-medium: 500;
   --font-weight-bold: 600;
   --font-weight-heavy: 400; /* títulos: peso único da Instrument Serif */
+  --font-size-6: clamp(2.85rem, 2.1rem + 3vw, 4.5rem);
 
-  /* Cor (tema único escuro atmosférico: índigo-noite + âmbar quente + menta) */
-  --color-bg: #0c0b16;
-  --color-surface: #151326;
-  --color-surface-sunken: #08070f;
-  --color-text: #f6f2ea;
-  --color-text-muted: #b5b0c7;
-  --color-border: #26233d;
-  --color-border-strong: #8781a4;
-  --color-brand: #eab875;
-  --color-primary: #f6f2ea;
-  --color-primary-hover: #eab875;
-  --color-on-primary: #0c0b16;
-  --color-accent: #7fd8cf;
-  --color-accent-hover: #a3e7e0;
-  --color-on-accent: #0c0b16;
+  /* Paleta Daylight Warmth: papel quente + linho + verde-petróleo + laranja pontual */
+  --color-bg: #faf8f5;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f0ebe1;
+  --color-text: #1c1b1a;
+  --color-text-muted: #5c574e;
+  --color-border: #e2dbcd;
+  --color-border-strong: #857e72;
+  --color-brand: #0b6e75;
+  --color-primary: #f26b1d;
+  --color-primary-hover: #ff8238;
+  --color-on-primary: #1c1b1a;
+  --color-primary-edge: #b84a0b;
+  --color-accent: #0f2a2c;
+  --color-accent-hover: #194245;
+  --color-on-accent: #faf8f5;
   /* Símbolo da marca */
-  --symbol-ink: #f6f2ea;
-  --symbol-1: #f6f2ea;
-  --symbol-2: #eab875;
-  --symbol-3: #0c0b16;
-  --symbol-edge: #eab875;
-  --logo-accent: #eab875;
-  --color-band: #131124;
+  --symbol-ink: #1c1b1a;
+  --symbol-1: #1c1b1a;
+  --symbol-2: #0b6e75;
+  --symbol-3: #faf8f5;
+  --symbol-edge: #0b6e75;
+  --logo-accent: #0b6e75;
+  /* Faixa Dusk (floresta-petróleo profundo) */
+  --color-band: #0f2a2c;
   --color-on-band: #f6f2ea;
-  --color-band-accent: #eab875;
-  --color-on-band-muted: #c3bed4;
-  --color-on-band-subtle: #9e98b8;
-  --color-success: #6ee7a8;
-  --color-warning: #f3c06b;
-  --color-error: #ff8b8b;
-  --color-info: #7fd8cf;
-  --color-focus: #eab875;
+  --color-on-band-muted: #c8d8d6;
+  --color-on-band-subtle: #9cb8b5;
+  --color-band-accent: #7fd8cf;
+  /* Estados */
+  --color-success: #1b7339;
+  --color-warning: #855600;
+  --color-error: #b3261e;
+  --color-info: #0b6e75;
+  --color-focus: #0b6e75;
 
-  /* Forma */
+  /* Forma e relevo tátil */
   --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
   --radius-pill: 999px;
   --border-width: 1px;
   --shadow-none: none;
-  --shadow-raised: 0 18px 48px rgb(0 0 0 / 0.45);
-  --shadow-press: none;
-  --shadow-glow: 0 0 48px rgb(234 184 117 / 0.14);
-  --shadow-device: 0 30px 70px rgb(0 0 0 / 0.65);
-  --press-offset: 0.0625rem;
+  --shadow-raised: 0 12px 32px rgb(28 27 26 / 0.08);
+  --shadow-press: 0 2px 0 var(--color-primary-edge);
+  --shadow-device: 0 24px 56px rgb(15 42 44 / 0.35);
+  --press-offset: 2px;
   --container-wide: 72rem;
 }

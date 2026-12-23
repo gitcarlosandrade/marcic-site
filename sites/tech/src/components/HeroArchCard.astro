@@ -10,9 +10,8 @@ const { badge, title, items } = Astro.props;
 <aside class="arch-card" aria-label={title}>
   <div class="arch-card__head">
     <span class="arch-card__badge">{badge}</span>
-    <span class="arch-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+    <p class="arch-card__title">{title}</p>
   </div>
-  <p class="arch-card__title">{title}</p>
   <ul class="arch-card__list">
     {items.map((item) => (
       <li class="arch-card__item">

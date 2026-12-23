@@ -1,0 +1,548 @@
+/* Marcic Games — Sunlit Artisanal Studio (inspirado em ustwo games).
+   Zero valores soltos críticos; zero opacity:0 ou animation fora das media queries exigidas. */
+
+/* ---------- Cabeçalho compacto e seletor de idioma discreto ---------- */
+.site-header {
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.site-header__inner {
+  padding: var(--space-1) var(--space-3);
+  gap: 0 var(--space-3);
+}
+.site-header__inner .logo {
+  order: 1;
+}
+.site-header__inner .lang-switcher--drop {
+  order: 2;
+  margin-inline-start: auto;
+}
+.site-header__inner .site-nav {
+  order: 3;
+  flex: 1 0 100%;
+}
+.site-header__inner .site-nav ul {
+  gap: 0 var(--space-4);
+}
+@media (min-width: 600px) {
+  .site-header__inner {
+    padding: var(--space-3) var(--space-4);
+    gap: var(--space-3) var(--space-5);
+  }
+  .site-header__inner .site-nav {
+    order: 2;
+    flex: 1 1 auto;
+  }
+  .site-header__inner .lang-switcher--drop {
+    order: 3;
+    margin-inline-start: 0;
+  }
+}
+
+.lang-drop {
+  position: relative;
+}
+.lang-drop__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: var(--target-min);
+  padding: 0.35rem 0.75rem;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.lang-drop__trigger::-webkit-details-marker {
+  display: none;
+}
+.lang-drop__trigger:hover,
+.lang-drop[open] .lang-drop__trigger {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+.lang-drop__caret {
+  font-size: 0.7em;
+  line-height: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lang-drop__caret {
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+}
+.lang-drop[open] .lang-drop__caret {
+  transform: rotate(180deg);
+}
+.lang-switcher .lang-drop__menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + var(--space-2));
+  z-index: calc(var(--z-sticky) + 10);
+  min-width: 8.5rem;
+  padding: var(--space-1);
+  margin: 0;
+  list-style: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  box-shadow: var(--shadow-raised);
+  display: grid;
+  gap: 0.125rem;
+}
+.lang-switcher .lang-drop__menu a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: calc(var(--radius-sm) - 2px);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+.lang-switcher .lang-drop__menu a:hover {
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+}
+.lang-switcher .lang-drop__menu a[aria-current="page"] {
+  color: var(--color-brand);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+/* ---------- Rótulo editorial compartilhado ---------- */
+.studio-eyebrow {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+/* ---------- 1. Sunlit Atelier Hero ---------- */
+.studio-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 86% 18%, rgb(255 214 140 / 0.28), transparent 42%),
+    radial-gradient(circle at 14% 84%, rgb(201 219 196 / 0.34), transparent 46%),
+    var(--color-bg);
+  padding-bottom: var(--space-5);
+}
+.studio-hero__art {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: clamp(11rem, 32vw, 27rem);
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+}
+.studio-hero__inner {
+  position: relative;
+}
+.studio-hero .hero {
+  padding-block: var(--space-4) var(--space-5);
+  max-width: 50rem;
+}
+.studio-hero .hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 0.25rem var(--space-3);
+  box-shadow: 0 4px 12px rgb(26 22 37 / 0.04);
+}
+.studio-hero h1 {
+  font-size: clamp(2.25rem, 6.2vw, 2.75rem);
+  max-width: 16ch;
+  margin-bottom: var(--space-3);
+}
+.studio-hero .hero__lead {
+  font-size: 1.05rem;
+  line-height: 1.45;
+  margin-bottom: 0;
+  color: var(--color-text-muted);
+  max-width: 48ch;
+  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  border-radius: var(--radius-sm);
+}
+.studio-hero .hero__actions {
+  margin-top: var(--space-4);
+  gap: var(--space-2) var(--space-3);
+}
+.studio-hero .btn--secondary {
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+}
+.studio-hero .btn--secondary:hover {
+  background: var(--color-surface);
+}
+@media (min-width: 600px) {
+  .studio-hero .hero__kicker {
+    margin-bottom: var(--space-4);
+    font-size: var(--font-size-xs);
+    padding: var(--space-1) var(--space-4);
+  }
+  .studio-hero h1 {
+    font-size: var(--font-size-6);
+    margin-bottom: var(--space-4);
+  }
+  .studio-hero .hero__lead {
+    font-size: var(--font-size-2);
+    line-height: var(--line-height-normal);
+  }
+  .studio-hero .hero__actions {
+    margin-top: var(--space-5);
+  }
+}
+@media (min-width: 900px) {
+  .studio-hero {
+    padding-bottom: var(--space-8);
+  }
+  .studio-hero .hero {
+    padding-block: var(--space-8) var(--space-8);
+  }
+}
+
+/* ---------- 2. Portal PicoOrb ("Nosso primeiro jogo") ---------- */
+.pico-portal-band {
+  padding-block: var(--space-2) var(--space-7);
+}
+.pico-portal {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-4);
+  color: var(--color-on-band);
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 34%, rgb(61 36 138 / 0.72) 0%, transparent 72%),
+    linear-gradient(168deg, #271a56 0%, var(--color-band) 44%, #120a33 100%);
+  border: var(--border-width) solid color-mix(in srgb, #6c58c8 45%, transparent);
+  box-shadow: 0 24px 56px rgb(26 22 37 / 0.18);
+}
+@media (min-width: 600px) {
+  .pico-portal {
+    padding: var(--space-7) var(--space-6);
+  }
+}
+@media (min-width: 900px) {
+  .pico-portal {
+    border-radius: 2.5rem;
+    padding: var(--space-8) var(--space-7);
+  }
+}
+.pico-portal__head {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  text-align: center;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.pico-portal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.pico-portal__eyebrow {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-on-band-subtle);
+}
+.pico-portal__badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: #38d5ff;
+  color: #120a33;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-heavy);
+}
+.pico-portal__head h2 {
+  margin: 0;
+  font-size: var(--font-size-6);
+  line-height: 1.04;
+  color: var(--color-on-band);
+}
+.pico-portal__lead {
+  margin: 0;
+  font-size: var(--font-size-1);
+  color: var(--color-on-band-muted);
+  text-wrap: pretty;
+}
+
+/* Arena jogável dentro do portal escuro */
+.pico-portal__arena {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, color-mix(in srgb, var(--portal-arena-glow, #3b1978) 65%, #120a33) 0%, rgb(12 7 32 / 0.65) 75%);
+  border: 1px solid color-mix(in srgb, var(--portal-arena-accent, #38d5ff) 32%, rgb(255 255 255 / 0.12));
+}
+.pico-portal .orb-duel[data-arena="orrix"] { --portal-arena-glow: #186475; --portal-arena-accent: #f59e0b; }
+.pico-portal .orb-duel[data-arena="pixel-cat"] { --portal-arena-glow: #5b1866; --portal-arena-accent: #ff4f9a; }
+.pico-portal .orb-duel[data-arena="neon-owl"] { --portal-arena-glow: #28247a; --portal-arena-accent: #fb923c; }
+.pico-portal .orb-duel[data-arena="frost-yeti"] { --portal-arena-glow: #124e78; --portal-arena-accent: #7dd3fc; }
+.pico-portal .orb-duel[data-arena="shadow-ninja"] { --portal-arena-glow: #4a1030; --portal-arena-accent: #f43f5e; }
+.pico-portal .orb-duel[data-arena="mecha-knight"] { --portal-arena-glow: #1a3b7a; --portal-arena-accent: #60a5fa; }
+.pico-portal .orb-duel[data-arena="golden-dragon"] { --portal-arena-glow: #3b1978; --portal-arena-accent: #ffc72c; }
+
+.pico-portal .orb-duel__orb {
+  border-color: color-mix(in srgb, white 70%, var(--portal-arena-accent, #38d5ff));
+  background: radial-gradient(circle at 34% 28%, #ffffff 0%, color-mix(in srgb, var(--portal-arena-accent, #38d5ff) 42%, white) 22%, #38d5ff 58%, #2a1470 100%);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--portal-arena-accent, #38d5ff) 28%, transparent), 0 0 54px 12px rgb(56 213 255 / 0.45);
+}
+.pico-portal .orb-duel__orb:focus-visible {
+  outline-color: var(--color-band-accent);
+}
+.pico-portal .orb-duel__hint {
+  color: var(--color-on-band-muted);
+}
+.pico-portal .orb-duel__hint b {
+  color: var(--color-band-accent);
+}
+.pico-portal .motion-toggle {
+  color: var(--color-on-band);
+  border-color: var(--color-on-band-subtle);
+}
+.pico-portal .motion-toggle:hover {
+  background: color-mix(in srgb, var(--color-on-band) 12%, transparent);
+}
+
+.pico-portal__bosses {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+}
+.pico-portal__bosses-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-4);
+}
+.pico-portal__bosses-head h3 {
+  margin: 0;
+  font-size: var(--font-size-2);
+  color: var(--color-on-band);
+}
+.pico-portal__bosses-head p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-on-band-muted);
+}
+.pico-portal .boss-line__item span {
+  color: var(--color-on-band-muted);
+}
+.pico-portal .boss-line__btn:hover {
+  background: rgb(255 255 255 / 0.08);
+  border-color: var(--color-on-band-subtle);
+}
+.pico-portal .boss-line__btn[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.12);
+  border-color: var(--color-band-accent);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+.pico-portal .boss-line__btn[aria-pressed="true"] span {
+  color: var(--color-on-band);
+}
+
+/* Capturas e destaques no portal */
+.pico-portal__showcase {
+  margin-top: var(--space-7);
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+.pico-portal__showcase > * {
+  min-width: 0;
+}
+.pico-portal .feature-list {
+  grid-template-columns: 1fr;
+  margin: 0;
+  gap: var(--space-4);
+}
+.pico-portal .feature-list li {
+  color: var(--color-on-band-muted);
+}
+.pico-portal .feature-list strong {
+  color: var(--color-on-band);
+}
+.pico-portal .feature-list li::before {
+  background: radial-gradient(circle at 35% 30%, #ffffff, #38d5ff 55%, #2a1470);
+}
+.pico-portal .phone-fan img {
+  border-color: color-mix(in srgb, #6c58c8 70%, transparent);
+}
+.pico-portal__cta {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+@media (min-width: 900px) {
+  .pico-portal__showcase {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: var(--space-7);
+  }
+}
+
+/* ---------- 3. Manifesto do Estúdio ("Como fazemos jogos") ---------- */
+.studio-manifesto {
+  background: var(--color-surface-sunken);
+  border-top: var(--border-width) solid var(--color-border);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.studio-manifesto__head {
+  max-width: 46rem;
+}
+.studio-manifesto__head h2 {
+  font-size: var(--font-size-5);
+  margin-bottom: var(--space-3);
+}
+.studio-manifesto__lead {
+  font-size: var(--font-size-1);
+  color: var(--color-text-muted);
+}
+.pillar-grid {
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  max-width: none;
+  display: grid;
+  gap: var(--space-4);
+}
+@media (min-width: 900px) {
+  .pillar-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+}
+.pillar-card {
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-raised);
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+.pillar-card__toy {
+  width: 3.25rem;
+  height: 3.25rem;
+  display: block;
+}
+.pillar-card h3 {
+  margin: 0;
+  font-size: var(--font-size-2);
+}
+.pillar-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+.studio-manifesto__footer {
+  margin-top: var(--space-6);
+}
+
+/* ---------- 4. "No Ateliê" (Future Worlds Shelf) ---------- */
+.atelier-shelf {
+  background:
+    radial-gradient(circle at 10% 20%, rgb(221 232 218 / 0.45), transparent 44%),
+    radial-gradient(circle at 92% 82%, rgb(249 220 200 / 0.35), transparent 44%),
+    var(--color-bg);
+}
+.atelier-shelf__head {
+  max-width: 44rem;
+}
+.atelier-shelf__head h2 {
+  font-size: var(--font-size-5);
+  margin-bottom: var(--space-3);
+}
+.atelier-shelf__lead {
+  font-size: var(--font-size-1);
+  color: var(--color-text-muted);
+}
+.sketch-grid {
+  margin-top: var(--space-6);
+  display: grid;
+  gap: var(--space-5);
+}
+@media (min-width: 900px) {
+  .sketch-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+}
+.sketch-card {
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-raised);
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.sketch-card__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.sketch-card__body {
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+.sketch-card__tag {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.sketch-card__body h3 {
+  margin: 0;
+  font-size: var(--font-size-3);
+}
+.sketch-card__body p:last-child {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Refino do rodapé e páginas internas claras ---------- */
+.site-footer {
+  margin-top: 0;
+}
+.facts > div {
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+}

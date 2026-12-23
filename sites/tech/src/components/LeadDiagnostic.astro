@@ -48,14 +48,25 @@ interface Props {
   content: DiagnosticContent;
   defaultService?: string;
   placement?: string;
+  bandTone?: "paper" | "linen";
+  sectionTone?: "default" | "sunken";
 }
 
-const { site, lang, services, content, defaultService = services[0]?.id ?? "apps", placement = "contact" } = Astro.props;
+const {
+  site,
+  lang,
+  services,
+  content,
+  defaultService = services[0]?.id ?? "apps",
+  placement = "contact",
+  bandTone,
+  sectionTone = "default",
+} = Astro.props;
 const t = ui[lang];
 const waHref = whatsappLink(site, lang);
 const waNum = whatsappDisplay(site.whatsapp);
 ---
-<section class="section section--default" id="contato" aria-labelledby="contato-title">
+<section class={`section section--${sectionTone}`} id="contato" aria-labelledby="contato-title" data-band-tone={bandTone}>
   <div class="section__inner">
     <div id="diagnostico" class="diag-hub"
       data-lead-hub

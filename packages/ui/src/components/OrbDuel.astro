@@ -14,6 +14,7 @@ const t = ui[lang];
   <div class="orb-duel__stage">
     <img class="orb-duel__pico" data-duel-pico src={pico.src} alt={pico.alt} width={pico.width} height={pico.height} decoding="async" fetchpriority="high" />
     <button class="orb-duel__orb" type="button" data-orb aria-label={t.orbLabel}></button>
+    <span class="orb-duel__burst" data-orb-burst data-burst-label={t.orbBurst} aria-hidden="true"></span>
     <img class="orb-duel__boss" data-duel-boss src={boss.src} alt={boss.alt} width={boss.width} height={boss.height} decoding="async" fetchpriority="high" />
   </div>
   <p class="orb-duel__hint">

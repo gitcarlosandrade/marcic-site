@@ -52,21 +52,21 @@ const jsonLd = [
 ];
 ---
 <Base site={site} lang={lang} title={page.title} description={page.description} path={path} ogKey={`service-${page.id}`} jsonLd={jsonLd}>
-  <section class="tech-stage" aria-labelledby="service-hero-title">
+  <section class="tech-hero" aria-labelledby="service-hero-title">
     <div class="container">
       <Breadcrumbs label={page.breadcrumbs.label} items={trail} />
       <div class="service-hero-grid">
         <div class="tech-hero__copy">
           <p class="tech-kicker">{page.hero.kicker}</p>
-          <SplitText tag="h1" id="service-hero-title" text={page.hero.title} immediate />
+          <SplitText tag="h1" id="service-hero-title" text={page.hero.title} />
           <p class="tech-hero__lead">{page.hero.lead}</p>
           <div class="hero__actions">
             <Button href="#diagnostico" variant="primary" track={trackAttrs("contact_click", { service: page.id, channel: "diagnostic", placement: "service_hero" })}>
               {page.hero.cta}
             </Button>
-            <Button href={localizedPath(lang, "/casos/picoorb/")} variant="secondary">
-              {home.products.caseLabel}
-            </Button>
+            <a class="hero__secondary-link" href={localizedPath(lang, "/casos/picoorb/")}>
+              {home.products.caseLabel} <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
         <ServiceDiagram id={page.id} lang={lang} />
@@ -86,43 +86,56 @@ const jsonLd = [
     </div>
   </Section>
 
-  <Section id="cenarios" title={page.scenarios.title}>
-    <ul class="scenarios-grid">
-      {page.scenarios.items.map((sc) => (
-        <li class="scenario-card">
-          <h3>{sc.title}</h3>
-          <p>{sc.text}</p>
-        </li>
-      ))}
-    </ul>
-  </Section>
+  <section class="section section--default" id="cenarios" aria-labelledby="service-tab-0">
+    <div class="section__inner" data-service-tabs>
+      <div class="service-tablist" role="tablist" aria-label={page.name}>
+        <button type="button" role="tab" class="service-tab" id="service-tab-0" aria-selected="true" aria-controls="service-panel-0" tabindex={0}>
+          {page.scenarios.title}
+        </button>
+        <button type="button" role="tab" class="service-tab" id="service-tab-1" aria-selected="false" aria-controls="service-panel-1" tabindex={-1}>
+          {page.deliverables.title}
+        </button>
+      </div>
 
-  <Section id="entregaveis" title={page.deliverables.title} tone="sunken">
-    <ul class="deliverables-grid">
-      {page.deliverables.items.map((item) => (
-        <li class="deliverable-item">{item}</li>
-      ))}
-    </ul>
-  </Section>
+      <div class="service-panel" role="tabpanel" id="service-panel-0" aria-labelledby="service-tab-0">
+        <ul class="scenarios-list">
+          {page.scenarios.items.map((sc) => (
+            <li class="scenario-row">
+              <h3>{sc.title}</h3>
+              <p>{sc.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-  <Section id="como-trabalhamos" title={page.steps.title}>
-    <ol class="process-grid">
+      <div class="service-panel" role="tabpanel" id="service-panel-1" aria-labelledby="service-tab-1" hidden>
+        <ul class="deliverables-list">
+          {page.deliverables.items.map((item) => (
+            <li class="deliverable-row">{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Section id="como-trabalhamos" title={page.steps.title} tone="sunken">
+    <ol class="steps-rail">
       {page.steps.items.map((s) => (
-        <li class="process-card">
-          <h3 class="process-card__title">{s.title}</h3>
-          <p class="process-card__text">{s.text}</p>
+        <li class="steps-rail__item">
+          <h3 class="steps-rail__title">{s.title}</h3>
+          <p class="steps-rail__text">{s.text}</p>
         </li>
       ))}
     </ol>
   </Section>
 
-  <Section id="perguntas" title={page.faq.title} tone="sunken">
+  <Section id="perguntas" title={page.faq.title}>
     <FaqList items={page.faq.items} />
   </Section>
 
-  <LeadDiagnostic site={site} lang={lang} services={serviceOptions} content={home.diagnostic} defaultService={page.id} placement="service_contact" />
+  <LeadDiagnostic site={site} lang={lang} services={serviceOptions} content={home.diagnostic} defaultService={page.id} placement="service_contact" sectionTone="sunken" />
 
-  <Section id="relacionados" title={page.relatedTitle} tone="sunken">
+  <Section id="relacionados" title={page.relatedTitle}>
     <div class="related-grid">
       {otherServices.map((s) => (
         <a class="related-card" href={localizedPath(lang, `/servicos/${s.slug}/`)}>
@@ -137,3 +150,6 @@ const jsonLd = [
     </div>
   </Section>
 </Base>
+<script>
+  import "../scripts/tech-workbench.js";
+</script>

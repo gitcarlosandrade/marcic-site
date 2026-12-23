@@ -2,14 +2,30 @@
 // Fileira dos chefes: o nome é texto e a imagem é decorativa (alt vazio), para o leitor de tela não repetir.
 // Imagens abaixo da primeira tela carregam sob demanda; largura e altura declaradas evitam salto de layout.
 interface Boss { id: string; name: string; src: string }
-interface Props { label: string; bosses: Boss[]; size?: number }
-const { label, bosses, size = 256 } = Astro.props;
+interface Props { label: string; bosses: Boss[]; size?: number; interactive?: boolean; activeBoss?: string }
+const { label, bosses, size = 256, interactive = true, activeBoss = "golden-dragon" } = Astro.props;
 ---
 <ul class="boss-line" aria-label={label} data-reveal-line>
   {bosses.map((b) => (
     <li class="boss-line__item" data-boss={b.id}>
-      <img src={b.src} alt="" width={size} height={size} loading="lazy" decoding="async" />
-      <span>{b.name}</span>
+      {interactive ? (
+        <button
+          type="button"
+          class="boss-line__btn"
+          data-boss-select={b.id}
+          data-boss-name={b.name}
+          data-boss-src={b.src}
+          aria-pressed={b.id === activeBoss ? "true" : "false"}
+        >
+          <img src={b.src} alt="" width={size} height={size} loading="lazy" decoding="async" />
+          <span>{b.name}</span>
+        </button>
+      ) : (
+        <>
+          <img src={b.src} alt="" width={size} height={size} loading="lazy" decoding="async" />
+          <span>{b.name}</span>
+        </>
+      )}
     </li>
   ))}
 </ul>

@@ -17,6 +17,8 @@ import { breadcrumbs, faqPage, videoGame } from "@marcic/ui/seo/jsonld.ts";
 import { ogImageFor } from "@marcic/ui/seo/meta.ts";
 import gameData from "../data/picoorb.json";
 import "../styles/theme.css";
+import "../styles/studio.css";
+import "../styles/picoorb-arena.css";
 import { site } from "../site.ts";
 import { bosses, character } from "../lib/characters.ts";
 
@@ -48,62 +50,79 @@ const jsonLd = [
 ];
 ---
 <Base site={site} lang={lang} title={game.title} description={game.description} path={path} ogKey="picoorb" jsonLd={jsonLd}>
-  <div class="stage">
-    <div class="container">
-      <Hero variant="stage" split kicker={game.state.label} title={game.hero.title} lead={game.hero.lead}>
-        <StoreButtons lang={lang} data={store} labels={game.install} placement="hero" />
-        <Button href={downloadPath} variant="secondary">{game.install.downloadLink}</Button>
-      </Hero>
-    </div>
-    <OrbDuel lang={lang} pico={character("pico", lang)} boss={character("golden-dragon", lang)} />
-  </div>
-  <div class="container"><p class="state-note">{game.state.text}</p></div>
-  <Section id="chefes" title={game.bosses.title} split>
-    <p data-reveal>{game.bosses.lead}</p>
-    <BossLine label={game.bosses.label} bosses={bosses()} />
-  </Section>
-  <Section id="sobre" title={game.about.title} tone="sunken">
-    <div class="prose">
-      <p>{game.about.intro}</p>
-      <p>{game.about.how}</p>
-    </div>
-    <h3>{game.about.featuresTitle}</h3>
-    <ul class="feature-list">
-      {game.about.features.map((f) => (<li><strong>{f.title}</strong>{f.text}</li>))}
-    </ul>
-    <div class="prose"><p>{game.about.closing}</p></div>
-  </Section>
-  <Section id="capturas" title={game.gallery.title}>
-    <ul class="shots">
-      {shots.map((scene, i) => (
-        <li>
-          <img
-            src={`/img/picoorb/${scene}_${fileLang}_360.webp`}
-            srcset={`/img/picoorb/${scene}_${fileLang}_360.webp 360w, /img/picoorb/${scene}_${fileLang}_720.webp 720w`}
-            sizes="(min-width: 600px) 12rem, 45vw"
-            width="360" height="782"
-            alt={game.gallery.alts[i]}
-            loading="lazy" decoding="async"
-          />
-        </li>
-      ))}
-    </ul>
-  </Section>
-  {store.video && game.video && (
-    <Section id="video" title={game.video.title} tone="sunken">
-      <VideoPlayer video={store.video} posterAlt={game.video.posterAlt} transcript={game.video.transcript} title={game.video.title} />
+  <div class="picoorb-world" data-world="picoorb" data-arena="golden-dragon">
+    <section class="picoorb-stage">
+      <div class="container picoorb-stage__inner">
+        <div class="picoorb-hero-col">
+          <Hero variant="plain" split kicker={game.state.label} title={game.hero.title} lead={game.hero.lead}>
+            <div class="store-dock">
+              <StoreButtons lang={lang} data={store} labels={game.install} placement="hero" />
+              <p class="store-dock__note">{game.state.text}</p>
+              <p class="store-dock__link-wrap">
+                <a class="store-dock__qr" href={downloadPath}>{game.install.downloadLink} →</a>
+              </p>
+            </div>
+          </Hero>
+        </div>
+        <div class="picoorb-duel-col">
+          <OrbDuel lang={lang} pico={character("pico", lang)} boss={character("golden-dragon", lang)} />
+        </div>
+      </div>
+    </section>
+
+    <Section id="chefes" title={game.bosses.title} split>
+      <p data-reveal>{game.bosses.lead}</p>
+      <BossLine label={game.bosses.label} bosses={bosses()} />
     </Section>
-  )}
-  <Section id="perguntas" title={game.faq.title}>
-    <FaqList items={game.faq.items} />
-  </Section>
-  <Section id="instalar" title={game.install.sectionTitle} tone="sunken">
-    <StoreButtons lang={lang} data={store} labels={game.install} placement="footer" />
-  </Section>
-  <Section id="ajuda" title={game.links.title}>
-    <div class="link-row">
-      <Button href="/picoorb/privacy/" variant="secondary">{game.links.privacy}</Button>
-      <Button href="/picoorb/support/" variant="secondary">{game.links.support}</Button>
-    </div>
-  </Section>
+
+    <Section id="sobre" title={game.about.title} tone="sunken">
+      <div class="prose">
+        <p>{game.about.intro}</p>
+        <p>{game.about.how}</p>
+      </div>
+      <h3>{game.about.featuresTitle}</h3>
+      <ul class="feature-list">
+        {game.about.features.map((f) => (<li><strong>{f.title}</strong>{f.text}</li>))}
+      </ul>
+      <div class="prose"><p>{game.about.closing}</p></div>
+    </Section>
+
+    <Section id="capturas" title={game.gallery.title}>
+      <ul class="shots">
+        {shots.map((scene, i) => (
+          <li>
+            <img
+              src={`/img/picoorb/${scene}_${fileLang}_360.webp`}
+              srcset={`/img/picoorb/${scene}_${fileLang}_360.webp 360w, /img/picoorb/${scene}_${fileLang}_720.webp 720w`}
+              sizes="(min-width: 600px) 12rem, 45vw"
+              width="360" height="782"
+              alt={game.gallery.alts[i]}
+              loading="lazy" decoding="async"
+            />
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    {store.video && game.video && (
+      <Section id="video" title={game.video.title} tone="sunken">
+        <VideoPlayer video={store.video} posterAlt={game.video.posterAlt} transcript={game.video.transcript} title={game.video.title} />
+      </Section>
+    )}
+
+    <Section id="perguntas" title={game.faq.title}>
+      <FaqList items={game.faq.items} />
+    </Section>
+
+    <Section id="instalar" title={game.install.sectionTitle} tone="sunken">
+      <StoreButtons lang={lang} data={store} labels={game.install} placement="footer" />
+    </Section>
+
+    <Section id="ajuda" title={game.links.title}>
+      <div class="link-row">
+        <Button href="/picoorb/privacy/" variant="secondary">{game.links.privacy}</Button>
+        <Button href="/picoorb/support/" variant="secondary">{game.links.support}</Button>
+      </div>
+    </Section>
+  </div>
 </Base>

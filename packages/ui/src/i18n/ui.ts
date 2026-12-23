@@ -25,6 +25,7 @@ export interface UiDict {
   orbLabel: string;
   orbHint: string;
   orbHitsLabel: string;
+  orbBurst: string;
 }
 
 export const ui: Record<Lang, UiDict> = {
@@ -51,6 +52,7 @@ export const ui: Record<Lang, UiDict> = {
     orbLabel: "Orbe do PicoOrb: ative para acelerar",
     orbHint: "Toque no orbe para acelerar",
     orbHitsLabel: "Devoluções",
+    orbBurst: "+50% FAST!",
   },
   en: {
     skipToContent: "Skip to content",
@@ -75,6 +77,7 @@ export const ui: Record<Lang, UiDict> = {
     orbLabel: "PicoOrb orb: activate to speed it up",
     orbHint: "Tap the orb to speed it up",
     orbHitsLabel: "Returns",
+    orbBurst: "+50% FAST!",
   },
   es: {
     skipToContent: "Saltar al contenido",
@@ -99,5 +102,6 @@ export const ui: Record<Lang, UiDict> = {
     orbLabel: "Orbe de PicoOrb: actívalo para acelerar",
     orbHint: "Toca el orbe para acelerar",
     orbHitsLabel: "Devoluciones",
+    orbBurst: "+50% FAST!",
   },
 };
