@@ -24,7 +24,7 @@ export function expectedLang(file) {
 
 /** Política e suporte: uma URL só com três seções (#pt, #en, #es); o idioma do <html> é o da página-base, sem hreflang. */
 export function isSingleUrlPage(file) {
-  return /^picoorb\/(privacy|support)\/index\.html$/.test(file);
+  return /^(picoorb|lanternas)\/(privacy|support)\/index\.html$/.test(file);
 }
 
 export function routeOf(file) {

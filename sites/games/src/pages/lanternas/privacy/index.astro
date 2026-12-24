@@ -1,0 +1,17 @@
+---
+import Base from "@marcic/ui/layouts/Base.astro";
+import LegalDocument from "@marcic/ui/components/LegalDocument.astro";
+import pt from "../../../../../../shared/legal/lanternas-privacy.pt.html?raw";
+import en from "../../../../../../shared/legal/lanternas-privacy.en.html?raw";
+import es from "../../../../../../shared/legal/lanternas-privacy.es.html?raw";
+import "../../../styles/theme.css";
+import "../../../styles/studio.css";
+import { site } from "../../../site.ts";
+
+// Texto legal travado por hash (legal.lock.json): vem de shared/legal e não é reescrito aqui.
+const title = "Lantern Solitaire Privacy Policy — Marcic Games";
+const description = "Privacy policy of Lantern Solitaire (Paciência das Lanternas) in Português, English and Español.";
+---
+<Base site={site} lang="en" title={title} description={description} path="/lanternas/privacy/" singleUrl>
+  <LegalDocument html={{ pt, en, es }} />
+</Base>

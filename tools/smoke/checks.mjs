@@ -13,6 +13,7 @@ export const SITES = {
       ["/", 200], ["/en/", 200], ["/es/", 200],
       ["/picoorb/", 200], ["/en/picoorb/", 200], ["/es/picoorb/", 200],
       ["/picoorb/privacy/", 200], ["/picoorb/support/", 200],
+      ["/lanternas/privacy/", 200], ["/lanternas/support/", 200],
     ],
   },
 };

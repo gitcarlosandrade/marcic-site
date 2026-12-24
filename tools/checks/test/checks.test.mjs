@@ -199,6 +199,8 @@ test("página de URL única: canonical próprio, sem hreflang, três seções", 
   const sections = ["pt", "en", "es"].map((id) => `<section id="${id}"></section>`).join("");
   const single = `<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="${CSP}"><title>T</title><meta name="description" content="d"><link rel="canonical" href="${ORIGIN}/picoorb/privacy/"></head><body><main>${sections}</main></body></html>`;
   assert.deepEqual(auditPage("picoorb/privacy/index.html", single, ORIGIN), []);
+  const lanternas = single.replace("/picoorb/", "/lanternas/");
+  assert.deepEqual(auditPage("lanternas/privacy/index.html", lanternas, ORIGIN), []);
   const comHreflang = single.replace("</head>", '<link rel="alternate" hreflang="en" href="https://x/"></head>');
   assert.match(auditPage("picoorb/privacy/index.html", comHreflang, ORIGIN).join(), /não deve declarar hreflang/);
   assert.match(auditPage("picoorb/privacy/index.html", single.replace('<section id="es"></section>', ""), ORIGIN).join(), /falta a seção #es/);

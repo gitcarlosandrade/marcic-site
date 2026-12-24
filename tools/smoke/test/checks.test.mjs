@@ -8,6 +8,7 @@ test("o plano de cada site cobre páginas, 404, app-ads e HTTP→HTTPS", () => {
   const kinds = (s) => new Set(plan(s).map((c) => c.kind));
   for (const s of ["tech", "games"]) assert.deepEqual([...kinds(s)].sort(), ["app-ads", "http-redirect", "page"]);
   assert.ok(plan("games").some((c) => c.url === "https://games.marcic.tech/picoorb/privacy/"));
+  assert.ok(plan("games").some((c) => c.url === "https://games.marcic.tech/lanternas/privacy/"));
   assert.ok(plan("tech").some((c) => c.url === "https://marcic.tech/picoorb/support/"));
 });
 test("tudo certo: sem falhas", async () => {

@@ -4,5 +4,11 @@
   "shared/legal/privacy.es.html": "ae6675e5908bc131cffa2712ddb9c24efeeb70a695b601544b09b88e9b7729e9",
   "shared/legal/support.en.html": "662402b82bef5503079221ab93d135999700484c8c590cfe5bbb52c86643f0a4",
   "shared/legal/support.pt.html": "355a2b11bf69c9b0d6475226c5cdb60185ef698e309cec421c762cb155af31e8",
-  "shared/legal/support.es.html": "679ed4c115c9ed418246821094e98aa542b3fafaf427ad0b01d678129be14501"
+  "shared/legal/support.es.html": "679ed4c115c9ed418246821094e98aa542b3fafaf427ad0b01d678129be14501",
+  "shared/legal/lanternas-privacy.en.html": "1c2baa89fd2bda2ca6a4b04a1f8e7da857659b48efecfe5244ab247248982e45",
+  "shared/legal/lanternas-privacy.pt.html": "e728fa72255201df7fb408712701b8e7e51169c247d730a3447ca08c9fb3581c",
+  "shared/legal/lanternas-privacy.es.html": "8e9f575ae658a7fafc40a103cb4bf0792b79e9b9a3eb6a1f51b481a3ad9cbe27",
+  "shared/legal/lanternas-support.en.html": "cc1fb4d16fa3288cc04a9e6fb9a89fd3e21ece2f4b6251e41128e80f661b44bd",
+  "shared/legal/lanternas-support.pt.html": "625ad744aeda81c94004cbb1a64a14493aa6477581422df3c47fe3caa5258638",
+  "shared/legal/lanternas-support.es.html": "5ffc82704f8b46cc0fd0255f8f548d3325a470d3622185784dd8375052aa0e7f"
 }

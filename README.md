@@ -9,7 +9,7 @@ Monorepo dos dois sites estáticos (Astro), em português, inglês e espanhol:
 
 Código comum (layout, componentes, estilos, consentimento, SEO): `packages/ui`. Ferramentas: `tools/` (verificações, mídia, marca, publicação, fumaça). Documentação viva: `docs/` (comece por `docs/sdd-status.md`).
 
-> A Política de Privacidade e o suporte do PicoOrb (`/picoorb/privacy/`, `/picoorb/support/`) são textos legais travados por hash em `legal.lock.json`. Não edite `shared/legal/*` sem decisão do proprietário.
+> A Política de Privacidade e o suporte dos jogos (`/picoorb/privacy/`, `/picoorb/support/`, `/lanternas/privacy/`, `/lanternas/support/`) são textos legais travados por hash em `legal.lock.json`. Não edite `shared/legal/*` sem decisão do proprietário.
 
 Os arquivos soltos na raiz e a pasta `legacy/` são o site anterior de `marcic.tech`: as páginas antigas de `/picoorb/` seguem servidas dali enquanto apps publicados dependem delas (`tools/publish/assemble-tech.mjs`; `techSource` em `shared/release-mode.json`).
 
